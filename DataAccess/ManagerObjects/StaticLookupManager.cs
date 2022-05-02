@@ -1,0 +1,102 @@
+﻿using System.Collections.Generic;
+using Acurus.Capella.Core.DomainObjects;
+using NHibernate;
+using NHibernate.Criterion;
+using System.Collections;
+using System;
+using MySql.Data.MySqlClient;
+
+namespace Acurus.Capella.DataAccess.ManagerObjects
+{
+    public interface IStaticLookupManager : IManagerBase<StaticLookup, ulong>
+    {
+        IList<StaticLookup> getStaticLookupByFieldName(string Field_Name, string sOrder);
+        //IList<StaticLookup> getStaticLookupByFieldName(string Field_Name);
+
+        IList<StaticLookup> getStaticLookupByFieldName(string sApplication);
+    }
+    public partial class StaticLookupManager : ManagerBase<StaticLookup, ulong>, IStaticLookupManager
+    {
+        public StaticLookupManager()
+            : base()
+        {
+
+        }
+        public StaticLookupManager(INHibernateSession session)
+            : base(session)
+        {
+
+        }
+
+        public IList<StaticLookup> getStaticLookupByFieldName(string Field_Name, string sOrder)
+        {
+            
+            IList<StaticLookup> staticList = new List<StaticLookup>();
+            using (ISession iMySession = NHibernateSessionManager.Instance.CreateISession())
+            {
+                ICriteria criteria = iMySession.CreateCriteria(typeof(StaticLookup)).Add(Expression.Eq("Field_Name", Field_Name.ToUpper())).AddOrder(Order.Asc(sOrder));
+
+                staticList = criteria.List<StaticLookup>();
+                iMySession.Close();
+            }
+            return staticList;
+        }
+        
+        //public IList<StaticLookup> getStaticLookupByFieldName(string Field_Name)
+        //{
+        //    //ISession iMySession = NHibernateSessionManager.Instance.CreateISession();
+        //    IList<StaticLookup> staticList = new List<StaticLookup>();
+        //    using (ISession iMySession = NHibernateSessionManager.Instance.CreateISession())
+        //    {
+        //        ICriteria criteria = iMySession.CreateCriteria(typeof(StaticLookup)).Add(Expression.Eq("Field_Name", Field_Name.ToUpper()));
+
+        //        staticList = criteria.List<StaticLookup>();
+        //        iMySession.Close();
+        //    }
+        //    return staticList;
+        //}
+        public IList<StaticLookup> getStaticLookupByFieldName(string sApplication)
+        {
+            IList<StaticLookup> staticList = new List<StaticLookup>();
+                
+            string connectionString = string.Empty;
+            connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + sApplication.ToUpper()].ToString();
+            try
+            {
+                using (MySqlConnection con = new MySqlConnection(connectionString))
+                {
+                    con.Open();
+                    string query = "select Static_Lookup_Id, Field_Name, Value, Description, Sort_Order, Default_Value, Doc_Type, Doc_Sub_Type from Static_Lookup where field_name in ('EHR REPORTS','APPOINTMENTSREPORT','YEAR','AGE','GENDER','INSURANCES','REPORT CLASIFICATION','TIN','OFFICE MANGER SUMMARY REPORT','ICD DIFFERENCE','MACRA_MEASURES','ELIGIBILITY_VERIFICATION_PAYER') order by Sort_Order ";
+                   
+                        using (MySqlCommand cmd = new MySqlCommand(query, con))
+                        {
+                            cmd.CommandText = query;
+                            cmd.CommandType = System.Data.CommandType.Text;
+                            try
+                            {
+                                MySqlDataReader objReader = cmd.ExecuteReader();
+                                while (objReader.Read())
+                                {
+                                    StaticLookup st = new StaticLookup();
+                                    st.Field_Name = Convert.ToString(objReader["Field_Name"]);
+                                    st.Value = Convert.ToString(objReader["Value"]);
+                                    st.Description = Convert.ToString(objReader["Description"]);
+                                    staticList.Add(st);
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                throw;
+                            }                   
+                        }                                          
+                }
+            }
+            catch (Exception e)
+            {
+                throw;
+            } 
+            return staticList;
+        }
+        
+    }
+}
