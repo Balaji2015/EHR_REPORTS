@@ -11,11 +11,9 @@ before_script:
 build:
  
  stage: build
- only:
-   - developer #this branch will run on GitLab Runner and can change it.  
  script:  
     - echo "Building"
-    - '& "$env:MSBUILD_PATH" sourcecode\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /P:PublishProfile=FolderProfile.pubxml'        
+    - '& "$env:MSBUILD_PATH" sourcecode\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /  P:PublishProfile=FolderProfile.pubxml'        
  
  artifacts:
    expire_in: 365 days  #artifcats will be stored only 365 days after this it will expire  
