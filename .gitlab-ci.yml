@@ -30,7 +30,7 @@ build:
 
    
  dependencies:
-   - build_job
+   - build
 
 deploy_job:
  stage: deploy
@@ -41,4 +41,4 @@ deploy_job:
  
      
  dependencies:    #after successfully build, only test stage will run  
-   - build_job
+   - build
