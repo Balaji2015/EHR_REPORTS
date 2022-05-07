@@ -10,7 +10,7 @@ stages:
 before_script:  
      - '& "$env:NUGET_PATH" restore sourcecode\EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
          
-build_job:
+build:
  
  stage: build
  only:
