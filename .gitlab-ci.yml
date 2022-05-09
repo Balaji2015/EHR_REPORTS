@@ -4,7 +4,7 @@ variables:
 
 stages:
  - build
- -  deploy
+ - deploy
 
 before_script:  
      - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0\EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
@@ -24,7 +24,9 @@ build:
      - '$env:TEST_FOLDER'
      - '.\$env:MSTEST_PATH\*.*'
 
-deploy_job:
+
+
+deploy:
  stage: deploy
  script:
     - 'xcopy /y /s ".\EHR_REPORTS2.0\project.sln\bin\Release\Publish\*.*" "E:\solutionDir"'  #Path where you want to store the solution
