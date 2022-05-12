@@ -18,7 +18,7 @@ build Job:
  script:  
     - echo "Building..strat"
   #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /  P:PublishProfile=FolderProfile.pubxml'    
-    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release'    
+    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:Platform="Any CPU" /P:PublishProfile=FolderProfile.pubxml'    
     - echo "Building..Completed"
  
  artifacts:
