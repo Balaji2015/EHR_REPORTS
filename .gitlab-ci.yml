@@ -1,5 +1,5 @@
 variables:
- NUGET_PATH: "E:\Nuget\nuget.exe"
+ NUGET_PATH: "C:\Nuget\nuget.exe"
  MSBUILD_PATH: 'C:\Program Files\MSBuild\15.0\Bin\MSBuild.exe'
  
 #MSBUILD_PATH: 'C:\Program Files(x86)\MSBuild\15.0\Bin\MSBuild.exe'
@@ -7,8 +7,8 @@ stages:
  - build
  - deploy
 
-#before_script:  
- #   - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
+before_script:  
+    - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
 
 build Job:
  
