@@ -7,8 +7,8 @@ stages:
  - build
  - deploy
 
-#before_script:  
- #    - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0\EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
+before_script:  
+    - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
 
 build Job:
  
