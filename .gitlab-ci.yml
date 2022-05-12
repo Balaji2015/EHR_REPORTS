@@ -17,6 +17,7 @@ build Job:
     - echo "Building.."
   #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /  P:PublishProfile=FolderProfile.pubxml'    
     - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release'    
+    - echo "Building..Completed"
  
  artifacts:
    expire_in: 365 days  #artifcats will be stored only 365 days after this it will expire  
