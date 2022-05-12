@@ -35,4 +35,4 @@ build Job:
 deploy Job:
  stage: deploy
  script:
-    - 'xcopy /y /s ".\EHR_REPORTS2.0\project.sln\bin\Release\Publish\*.*" "E:\solutionDir"'  #Path where you want to store the solution
+    - 'xcopy /y /s ".\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Release\Publish\*.*" "E:\solutionDir"'  #Path where you want to store the solution
