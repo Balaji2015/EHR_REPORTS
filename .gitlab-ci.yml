@@ -14,7 +14,7 @@ build Job:
  
  stage: build
  script:  
-    - echo "Building.."
+    - echo "Building..strat"
   #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /  P:PublishProfile=FolderProfile.pubxml'    
     - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release'    
     - echo "Building..Completed"
