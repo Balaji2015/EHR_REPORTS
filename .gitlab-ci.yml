@@ -10,4 +10,4 @@ build_job:
 #  only:
 #    - tags  # the build process will only be started by git tag commits
   script:
-    - '& "$env:MSBUILD_PATH" EHR-Reports2.0\EHR-Reports2.0.0.sln /p:Configuration=Release'  # build the project
+    - '& "$env:MSBUILD_PATH" EHR-REPORTS2.0.sln /p:Configuration=Release'  # build the project
