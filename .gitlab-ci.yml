@@ -1,0 +1,38 @@
+variables:
+ NUGET_PATH: 'C:\Program Files\Nuget\nuget.exe'
+ MSBUILD_PATH: 'C:\Program Files\MSBuild\15.0\Bin\MSBuild.exe'
+ 
+#MSBUILD_PATH: 'C:\Program Files(x86)\MSBuild\15.0\Bin\MSBuild.exe'
+stages:
+ - build
+ - deploy
+
+before_script:  
+    - echo "Nuget script..strat"
+    - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
+    - echo "Nuget script..Completed"
+
+build Job:
+ 
+ stage: build
+ script:  
+    - echo "Building..strat"
+  #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /p:BuildInParallel=false/  P:PublishProfile=FolderProfile.pubxml'    
+    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:Platform="Any CPU" /P:PublishProfile=FolderProfile.pubxml'    
+    - echo "Building..Completed"
+ 
+ artifacts:
+   expire_in: 365 days  #artifcats will be stored only 365 days after this it will expire  
+   paths:
+     - '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
+     - '.\EHR_REPORTS2.0.sln\bin\Publish\'
+     #- '$env:TEST_FOLDER'
+     #- '.\$env:MSTEST_PATH\*.*'
+
+     #- '.\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Release\Publish\'
+     #- '.\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Publish\'
+
+deploy Job:
+ stage: deploy
+ script:
+    - 'xcopy /y /s ".\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Release\Publish\*.*" "E:\solutionDir"'  #Path where you want to store the solution
