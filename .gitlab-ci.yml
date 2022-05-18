@@ -17,7 +17,7 @@ build Job:
  stage: build
  script:  
     - echo "Core Building..start"
-    - '& "$env:MSBUILD_PATH" ehr_reports2.0/Core/Core.csproj/p:DeployOnBuild=true /p:Configuration=Release' 
+    - '& "$env:MSBUILD_PATH" Core/Core.csproj/p:DeployOnBuild=true /p:Configuration=Release' 
     - echo "Core Building..Completed"   
   #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /p:BuildInParallel=false/  P:PublishProfile=FolderProfile.pubxml'  
     - echo "UI Building..start"  
