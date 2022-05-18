@@ -8,7 +8,7 @@ stages:
  - deploy
 
 before_script:  
-    - echo "Nuget script..strat"
+    - echo "Nuget script..start"
     - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
     - echo "Nuget script..Completed"
 
@@ -16,8 +16,11 @@ build Job:
  
  stage: build
  script:  
-    - echo "Building..strat"
-  #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /p:BuildInParallel=false/  P:PublishProfile=FolderProfile.pubxml'    
+    - echo "Core Building..start"
+    - '& "$env:MSBUILD_PATH" ehr_reports2.0/Core/Core.csproj/p:DeployOnBuild=true /p:Configuration=Release' 
+    - echo "Core Building..Completed"   
+  #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /p:BuildInParallel=false/  P:PublishProfile=FolderProfile.pubxml'  
+    - echo "UI Building..start"  
     - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:Platform="Any CPU" /P:PublishProfile=FolderProfile.pubxml'    
     - echo "Building..Completed"
  
