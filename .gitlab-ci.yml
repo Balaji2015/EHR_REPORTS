@@ -27,9 +27,10 @@ build Job:
  
  artifacts:
    expire_in: 365 days  #artifcats will be stored only 365 days after this it will expire  
-   paths:
-     - '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
-     - '.\EHR_REPORTS2.0.sln\bin\Publish\'
+   #paths:
+     #- '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
+     #- '.\EHR_REPORTS2.0.sln\bin\Publish\'
+
      #- '$env:TEST_FOLDER'
      #- '.\$env:MSTEST_PATH\*.*'
 
