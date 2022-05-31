@@ -1,5 +1,5 @@
 variables:
- NUGET_PATH: 'C:\Program Files\Nuget\nuget.exe'
+ #NUGET_PATH: 'C:\Program Files\Nuget\nuget.exe'
  MSBUILD_PATH: 'C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\MSBuild.exe'
  #MSBUILD_PATH: 'C:\Program Files\MSBuild\15.0\Bin\MSBuild.exe'
  
@@ -10,7 +10,7 @@ stages:
 
 before_script:  
     - echo "Nuget script..start"
-    - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
+    #- '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'  # sourcecode\project.sln-This path includes project solution where is available and restoring
     - echo "Nuget script..Completed"
 
 build Job:
