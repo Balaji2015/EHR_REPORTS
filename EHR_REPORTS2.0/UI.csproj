@@ -187,6 +187,7 @@
     <Content Include="JScripts\JSErrorMessage.js" />
     <Content Include="JScripts\jsMessage.js" />
     <Content Include="JScripts\JSReport.js" />
+    <Content Include="Properties\PublishProfiles\FolderProfile.pubxml.user" />
     <Content Include="Resources\1286960053_resultset_first.ico" />
     <Content Include="Resources\16_16.ico" />
     <Content Include="Resources\Arrow Down.png" />
@@ -338,6 +339,13 @@
     <Content Include="bin\roslyn\VBCSCompiler.exe.config" />
     <Content Include="Resources\Thumbs.db" />
     <None Include="packages.config" />
+    <Content Include="Properties\PublishProfiles\CVS\Entries" />
+    <Content Include="Properties\PublishProfiles\CVS\Entries.Extra" />
+    <Content Include="Properties\PublishProfiles\CVS\Entries.Extra.Old" />
+    <Content Include="Properties\PublishProfiles\CVS\Entries.Old" />
+    <Content Include="Properties\PublishProfiles\CVS\Repository" />
+    <Content Include="Properties\PublishProfiles\CVS\Root" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
