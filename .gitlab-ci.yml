@@ -16,11 +16,9 @@ build Job:
  
  stage: build
  script:  
-   
-  #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /p:BuildInParallel=false/  P:PublishProfile=FolderProfile.pubxml'  
+    
     - echo "UI Building..start"  
-     
-    #- '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:PublishProfile=.\EHR_REPORTS2.0\Properties\PublishProfiles\FolderProfile.pubxml /p:publishUrl=.\EHR_REPORTS2.0\bin\Release\Publish\ /p:TargetFramework=v4.8'  
+    
    # - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:PublishProfile=C:\Users\Acurus\Desktop\Git\EHRREPORTS\EHR_REPORTS2.0\Properties\PublishProfiles\FolderProfile.pubxml /p:publishUrl=E:\builds\Reports_publish2\ /p:TargetFramework=v4.8'  
 
     - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln 
@@ -38,17 +36,11 @@ build Job:
  artifacts:
    expire_in: 365 days  #artifcats will be stored only 365 days after this it will expire  
    paths:
-     #- 'EHR_REPORTS2.0\bin\Release\Publish\'
      - 'EHR_REPORTS2.0\'
      #- 'EHR_REPORTS2.0\bin\Publish\'
      #- '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
-     #- '.\EHR_REPORTS2.0.sln\bin\Publish\'
+    
 
-     #- '$env:TEST_FOLDER'
-     #- '.\$env:MSTEST_PATH\*.*'
-
-     #- '.\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Release\Publish\'
-     #- '.\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Publish\'
 
 #deploy Job:
  #stage: deploy
