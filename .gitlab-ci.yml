@@ -1,9 +1,7 @@
 variables:
  NUGET_PATH: 'C:\Program Files\Nuget\nuget.exe'
  MSBUILD_PATH: 'C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\MSBuild.exe'
- #MSBUILD_PATH: 'C:\Program Files\MSBuild\15.0\Bin\MSBuild.exe'
  
-#MSBUILD_PATH: 'C:\Program Files(x86)\MSBuild\15.0\Bin\MSBuild.exe'
 stages:
  - build
  - deploy
@@ -22,7 +20,8 @@ build Job:
   #  - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release  /p:Platform="Any CPU" /p:BuildInParallel=false/  P:PublishProfile=FolderProfile.pubxml'  
     - echo "UI Building..start"  
     #- '& "$env:MSBUILD_PATH" /p:Configuration=Release /clp:ErrorsOnly'
-    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:publishUrl=E:\builds\Reports_publish\ /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:TargetFramework=v4.8'  
+    #- '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:publishUrl=E:\builds\Reports_publish\ /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:TargetFramework=v4.8'  
+    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:PublishProfile=C:\Users\Acurus\Desktop\Git\ehr_reports\ehr_reports2.0\EHR_REPORTS2.0\Properties\PublishProfiles\FolderProfile.pubxml /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:TargetFramework=v4.8'  
     
     #- '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\UI.csproj /p:DeployOnBuild=true /p:Configuration=Release /P:PublishProfile=FolderProfile.pubxml' 
     - echo "Building..Completed"
