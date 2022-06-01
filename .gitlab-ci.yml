@@ -25,9 +25,9 @@ build Job:
     /p:DeployOnBuild=true 
     /p:Configuration=Release 
     /p:DeleteExistingFiles=True 
-    /p:Platform="Any CPU" 
-    /p:publishUrl=E:\builds\Reports_publish2\ 
+    /p:Platform="Any CPU"  
     /p:PublishProfile=FolderProfile.pubxml
+    /p:publishUrl=E:\builds\Reports_publish2\
     ' 
     
     
