@@ -21,7 +21,7 @@ build Job:
     - echo "UI Building..start"  
     #- '& "$env:MSBUILD_PATH" /p:Configuration=Release /clp:ErrorsOnly'
     #- '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:publishUrl=E:\builds\Reports_publish\ /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:TargetFramework=v4.8'  
-    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:PublishProfile=C:\Users\Acurus\Desktop\Git\EHRREPORTS\EHR_REPORTS2.0\Properties\PublishProfiles\FolderProfile.pubxml /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:TargetFramework=v4.8'  
+    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:PublishProfile=.\EHR_REPORTS2.0\Properties\PublishProfiles\FolderProfile.pubxml /p:publishUrl=.\EHR_REPORTS2.0\bin\Release\Publish\ /p:TargetFramework=v4.8'  
     
     #- '& "$env:MSBUILD_PATH" EHR_REPORTS2.0\UI.csproj /p:DeployOnBuild=true /p:Configuration=Release /P:PublishProfile=FolderProfile.pubxml' 
     - echo "Building..Completed"
@@ -41,7 +41,7 @@ build Job:
      #- '.\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Release\Publish\'
      #- '.\EHR_REPORTS2.0\EHR_REPORTS2.0.sln\bin\Publish\'
 
-deploy Job:
- stage: deploy
- script:
-    - 'xcopy /y /s ".\EHR_REPORTS2.0\*.*" "E:\DEPLOYEE-EHR_REPORTS"'  #Path where you want to store the solution
+#deploy Job:
+ #stage: deploy
+ #script:
+  #  - 'xcopy /y /s ".\EHR_REPORTS2.0\*.*" "E:\DEPLOYEE-EHR_REPORTS"'  #Path where you want to store the solution
