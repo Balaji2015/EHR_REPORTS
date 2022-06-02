@@ -37,18 +37,18 @@ build Job:
  artifacts:
    expire_in: 365 days  #artifcats will be stored only 365 days after this it will expire  
    paths:
-     - 'EHR_REPORTS2.0/'
+     - 'EHR_REPORTS2.0/CSS/'
    exclude:
      #- 'EHR_REPORTS2.0/CSS/*'
-      - 'EHR_REPORTS2.0/Resources/*.css'
+      - 'EHR_REPORTS2.0/CSS/*.css'
      #- 'EHR_REPORTS2.0/Resources/*'
      #- 'EHR_REPORTS2.0\bin\Publish\'
      #- '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
     
 
 
-deploy Job:
- stage: deploy
- script:
+#deploy Job:
+ #stage: deploy
+ #script:
     #- 'xcopy /y /s ".\EHR_REPORTS2.0\*.*" "E:\DEPLOYEE-EHR_REPORTS"'  #Path where you want to store the solution
-    - 'xcopy /y /s "E:\builds\Reports_publish2\*.*" "E:\DEPLOYEE-EHR_REPORTS"'  #Path where you want to store the solution
+    #- 'xcopy /y /s "E:\builds\Reports_publish2\*.*" "E:\DEPLOYEE-EHR_REPORTS"'  #Path where you want to store the solution
