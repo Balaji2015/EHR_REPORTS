@@ -27,8 +27,8 @@ build Job:
     /p:DeleteExistingFiles=True 
     /p:Platform="Any CPU"  
     /p:PublishProfile=FolderProfile.pubxml
-    /p:ExcludeFilesFromDeployment=EHR_REPORTS2.0/CSS/*.css 
-    /p:CopyToOutputDirectory=never
+    #/p:ExcludeFilesFromDeployment=EHR_REPORTS2.0/CSS/*.css 
+    #/p:CopyToOutputDirectory=never
     /p:publishUrl=E:\builds\Reports_publish2\
     #/p:publishUrl=.\EHR_REPORTS2.0\bin\Publish\
     ' 
