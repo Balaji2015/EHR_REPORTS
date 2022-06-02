@@ -39,8 +39,8 @@ build Job:
    paths:
      - 'EHR_REPORTS2.0/'
    exclude:
-     - 'EHR_REPORTS2.0/CSS/**/*'
-     - 'EHR_REPORTS2.0/Resources/**/*'
+     - 'EHR_REPORTS2.0/CSS/*'
+     - 'EHR_REPORTS2.0/Resources/*'
      #- 'EHR_REPORTS2.0\bin\Publish\'
      #- '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
     
