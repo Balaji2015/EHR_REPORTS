@@ -42,8 +42,8 @@ build Job:
      - 'EHR_REPORTS2.0/'
    exclude:
 
-     - 'EHR_REPORTS2.0/CSS/*'
-     - 'EHR_REPORTS2.0/Resources/*'
+     - 'EHR_REPORTS2.0/CSS/'
+     - 'EHR_REPORTS2.0/Resources/'
       #- 'EHR_REPORTS2.0/CSS/*.css'
       #- 'EHR_REPORTS2.0/Resources/*.png'
      #- 'EHR_REPORTS2.0\bin\Publish\'
