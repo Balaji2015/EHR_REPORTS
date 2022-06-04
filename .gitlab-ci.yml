@@ -27,9 +27,11 @@ build Job:
     /p:DeleteExistingFiles=True 
     /p:Platform="Any CPU"  
     /p:PublishProfile=FolderProfile.pubxml
-    /p:publishUrl=E:\builds\Reports_publish2\
     /p:ExcludeFilesFromDeployment=web.config;
-    /p:ExcludeFilesFromDeployment=hibernate.cfg.xml;
+    /p:ExcludeFilesFromDeployment=\EHR_REPORTS2.0\bin\hibernate.cfg.xml;
+    /p:publishUrl=E:\builds\Reports_publish2\
+   
+    
     #/p:publishUrl=EHR_REPORTS2.0/bin/Publish
     #/p:publishUrl=E:\builds\Reports_publish2\
      #/p:ExcludeFilesFromDeployment=EHR_REPORTS2.0/CSS/*.css 
