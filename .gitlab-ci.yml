@@ -28,8 +28,8 @@ build Job:
     /p:Platform="Any CPU"  
     /p:PublishProfile=FolderProfile.pubxml
     /p:publishUrl=E:\builds\Reports_publish2\
-    /p:ExcludeFilesFromDeployment=htmlReportGenerator.htm;
-    
+    /p:ExcludeFilesFromDeployment=web.config;
+    /p:ExcludeFilesFromDeployment=CSS;
     
     
     #/p:publishUrl=EHR_REPORTS2.0/bin/Publish
