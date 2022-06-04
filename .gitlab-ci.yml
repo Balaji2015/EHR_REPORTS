@@ -22,14 +22,14 @@ build Job:
    # - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln /p:DeployOnBuild=true /p:Configuration=Release /p:DeleteExistingFiles=True /p:Platform="Any CPU" /p:PublishProfile=C:\Users\Acurus\Desktop\Git\EHRREPORTS\EHR_REPORTS2.0\Properties\PublishProfiles\FolderProfile.pubxml /p:publishUrl=E:\builds\Reports_publish2\ /p:TargetFramework=v4.8'  
 
     - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln 
-    - exclude "EHR_REPORTS2.0/CSS/"
     /p:DeployOnBuild=true 
     /p:Configuration=Release 
     /p:DeleteExistingFiles=True 
     /p:Platform="Any CPU"  
     /p:PublishProfile=FolderProfile.pubxml
     /p:publishUrl=E:\builds\Reports_publish2\
-    
+    /p:ExcludeFilesFromDeployment=web.config;
+    /p:ExcludeFilesFromDeployment=/EHR_REPORTS2.0/CSS/**;
     
     
     #/p:publishUrl=EHR_REPORTS2.0/bin/Publish
