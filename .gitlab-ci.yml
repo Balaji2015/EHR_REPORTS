@@ -29,7 +29,7 @@ build Job:
     /p:PublishProfile=FolderProfile.pubxml
     /p:publishUrl=E:\builds\Reports_publish2\
     /p:ExcludeFilesFromDeployment=web.config;
-    /p:ExcludeFilesFromDeployment=/EHR_REPORTS2.0/CSS/**;
+    /p:ExcludeFilesFromDeployment=/EHR_REPORTS2.0/CSS/;
     
     
     #/p:publishUrl=EHR_REPORTS2.0/bin/Publish
