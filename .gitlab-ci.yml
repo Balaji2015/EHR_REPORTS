@@ -28,7 +28,7 @@ build Job:
     /p:Platform="Any CPU"  
     /p:PublishProfile=FolderProfile.pubxml
     /p:publishUrl=E:\builds\Reports_publish2\
-    /p:ExcludeFilesFromDeployment=web.config;EHR_REPORTS2.0\bin\hibernate.cfg;
+    /p:ExcludeFilesFromDeployment=web.config;EHR_REPORTS2.0/bin/hibernate.cfg.xml;
     #/p:publishUrl=EHR_REPORTS2.0/bin/Publish
     #/p:publishUrl=E:\builds\Reports_publish2\
      #/p:ExcludeFilesFromDeployment=EHR_REPORTS2.0/CSS/*.css 
