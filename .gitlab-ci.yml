@@ -24,7 +24,7 @@ build Job:
     - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln 
     /p:DeployOnBuild=true 
     /p:Configuration=Release 
-    /p:DeleteExistingFiles=True 
+    
     /p:Platform="Any CPU"  
     /p:PublishProfile=FolderProfile.pubxml  
     /p:publishUrl=E:\builds\Reports_publish2\
