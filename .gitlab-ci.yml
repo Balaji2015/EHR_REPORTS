@@ -29,7 +29,7 @@ build Job:
     /p:PublishProfile=FolderProfile.pubxml
     /p:IgnoreDeployManagedRuntimeVersion=True    
     /p:publishUrl=E:\builds\Reports_publish2\
-    /p:ExcludeFoldersFromDeployment="EHR_REPORTS2.0\CSS;EHR_REPORTS2.0\Resources;"
+    #/p:ExcludeFoldersFromDeployment="EHR_REPORTS2.0\CSS;EHR_REPORTS2.0\Resources;"
     #/p:ExcludeFoldersFromDeployment="Content\dist\css\skins;Content\dist\js"
     #/p:ExcludeFilesFromDeployment="Web.config;EHR_REPORTS2.0\Bin\hibernate.cfg"
     #/p:ExcludeFilesFromDeployment=web.config;
