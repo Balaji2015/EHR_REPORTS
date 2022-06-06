@@ -25,16 +25,16 @@ build Job:
     /p:DeployOnBuild=true 
     /p:Configuration=Release 
     /p:Platform="Any CPU"
-    /p:DeployOnBuild=true
-    /p:WebPublishMethod=Package
-    /p:PackageAsSingleFile=true
-    /p:PackageLocation="E:\builds\Reports_publish2\ehr.zip"  
-    #/p:PublishProfile=FolderProfile.pubxml  
-    #/p:publishUrl=E:\builds\Reports_publish2\
-    #/P:DeleteExistingFiles=True
+    /p:PublishProfile=FolderProfile.pubxml  
+    /p:publishUrl=E:\builds\Reports_publish2\
+    /P:DeleteExistingFiles=True
     #/p:ExcludeFoldersFromDeployment="EHR_REPORTS2.0/CSS;"
     #/p:IgnoreDeployManagedRuntimeVersion=True  
-   
+    #/p:DeployOnBuild=true
+    #/p:WebPublishMethod=Package
+    #/p:PackageAsSingleFile=true
+    #/p:PackageLocation="E:\builds\Reports_publish2\ehr.zip" 
+
     #/p:ExcludeFoldersFromDeployment="EHR_REPORTS2.0\CSS;EHR_REPORTS2.0\Resources;"
     #/p:ExcludeFoldersFromDeployment="Content\dist\css\skins;Content\dist\js"
     #/p:ExcludeFilesFromDeployment="Web.config;EHR_REPORTS2.0\Bin\hibernate.cfg"
