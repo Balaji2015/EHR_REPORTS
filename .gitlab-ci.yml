@@ -79,4 +79,4 @@ deploy Job:
  stage: deploy
  script:
     #- 'xcopy /y /s ".\EHR_REPORTS2.0\*.*" "E:\DEPLOYEE-EHR_REPORTS"'  #Path where you want to store the solution
-    - 'xcopy /y /s "E:\builds\Reports_publish2\*.*" "E:\DEPLOYEE-EHR_REPORTS\Test1"'  #Path where you want to store the solution
+    - 'xcopy /y /s "E:\builds\Reports_publish2\*.*" "E:\DEPLOYEE-EHR_REPORTS\"'  #Path where you want to store the solution
