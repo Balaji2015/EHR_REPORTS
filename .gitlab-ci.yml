@@ -6,6 +6,12 @@ stages:
  - build
  - deploy
 
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: never  # Prevent pipeline run for push event
+    - when: always # Run pipeline for all other cases
+
 before_script:  
     - echo "Nuget script..start"
     
@@ -50,7 +56,9 @@ build Job:
     ' 
     
     
+    
     - echo "Building..Completed"
+   
  
  artifacts:
    expire_in: 365 days  #artifcats will be stored only 365 days after this it will expire  
@@ -64,7 +72,7 @@ build Job:
       #- 'EHR_REPORTS2.0/Resources/*.png'
      #- 'EHR_REPORTS2.0\bin\Publish\'
      #- '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
-    
+   
 
 
 deploy Job:
