@@ -24,10 +24,14 @@ build Job:
     - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln 
     /p:DeployOnBuild=true 
     /p:Configuration=Release 
-    /p:Platform="Any CPU"  
-    /p:PublishProfile=FolderProfile.pubxml  
-    /p:publishUrl=E:\builds\Reports_publish2\
-    /P:DeleteExistingFiles=True
+    /p:Platform="Any CPU"
+    /p:DeployOnBuild=true
+    /p:WebPublishMethod=Package
+    /p:PackageAsSingleFile=true
+    /p:PackageLocation="E:\builds\Reports_publish2\ehr.zip"  
+    #/p:PublishProfile=FolderProfile.pubxml  
+    #/p:publishUrl=E:\builds\Reports_publish2\
+    #/P:DeleteExistingFiles=True
     #/p:ExcludeFoldersFromDeployment="EHR_REPORTS2.0/CSS;"
     #/p:IgnoreDeployManagedRuntimeVersion=True  
    
