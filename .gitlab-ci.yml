@@ -71,7 +71,7 @@ build Job:
       #- 'EHR_REPORTS2.0/CSS/*.css'
       #- 'EHR_REPORTS2.0/Resources/*.png'
      #- 'EHR_REPORTS2.0\bin\Publish\'
-     #- '.\EHR_REPORTS2.0.sln\bin\Release\Publish\'
+     
    
 
 
