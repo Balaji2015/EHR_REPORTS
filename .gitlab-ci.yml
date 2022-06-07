@@ -32,7 +32,7 @@ build Job:
     /p:Configuration=Release 
     /p:Platform="Any CPU"
     /p:PublishProfile=FolderProfile.pubxml  
-    /p:publishUrl=E:\builds\Reports_publish2\
+    /p:publishUrl=E:\builds\Reports_publish\
     /P:DeleteExistingFiles=True
     #/p:ExcludeFoldersFromDeployment="EHR_REPORTS2.0/CSS;"
     #/p:IgnoreDeployManagedRuntimeVersion=True  
