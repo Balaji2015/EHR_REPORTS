@@ -78,6 +78,12 @@ build Job:
 deploy Job:
  stage: deploy
  script:
-    - 'xcopy /y /s "E:\builds\Reports_publish2\*.*" "E:\DEPLOYEE-EHR_REPORTS\"'
+   - echo "Backup..start ...."
+   - 'xcopy /y /s "E:\IIS\EHR_REPORTS\*.*" "E:\BackupFolder\EHR_REPORTS"'
+   - echo "Backup..Completed."
+
+   - echo "Deployment..start ..."
+   - 'xcopy /y /s "E:\builds\Reports_publish\*.*" "E:\IIS\EHR_REPORTS\"'
+   - echo "Deployment..Completed"
     #- 'xcopy /y /s ".\EHR_REPORTS2.0\*.*" "E:\DEPLOYEE-EHR_REPORTS"'  #Path where you want to store the solution
     #- 'xcopy /y /s "E:\builds\Reports_publish2\*.*" "E:\DEPLOYEE-EHR_REPORTS\"'  #Path where you want to store the solution
