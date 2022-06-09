@@ -51,7 +51,11 @@ build Job:
 deploy Job:
  stage: deploy
  script:
-   - mkdir -p ./publish
-   #- cp ./*.html ./E:/EHR_REPORTS2.0/publish
+   - echo "Backup..start ...."
+   - 'xcopy /y /s "E:\IIS\EHR_REPORTS\*.*" "E:\BackupFolder\EHR_REPORTS"' #Path where you want to store the solution
+   - echo "Backup..Completed."
 
+   - echo "Deployment..start ..."
+   - 'xcopy /y /s "E:\builds\Reports_publish\*.*" "E:\IIS\EHR_REPORTS\"' #Path where you want to store the solution
+   - echo "Deployment..Completed"
    
