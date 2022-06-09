@@ -51,7 +51,7 @@ build Job:
 deploy Job:
  stage: deploy
  script:
-   - mkdir -p ./E:/EHR_REPORTS2.0
-   - cp ./*.html ./E:/EHR_REPORTS2.0/publish
+   - mkdir -p ./publish
+   #- cp ./*.html ./E:/EHR_REPORTS2.0/publish
 
    
