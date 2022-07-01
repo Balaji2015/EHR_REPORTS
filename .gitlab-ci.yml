@@ -54,6 +54,9 @@ build Job:
 include:
   - template: Security/SAST.gitlab-ci.yml
 
+variables:
+  SAST_EXCLUDED_ANALYZERS: "eslint"
+
 deploy Job:
  stage: deploy
  script:
