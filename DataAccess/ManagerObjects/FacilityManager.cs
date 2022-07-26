@@ -68,7 +68,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                 using (MySqlConnection con = new MySqlConnection(connectionString))
                 {
                     con.Open();
-                    string query = "select Facility_Name, Facility_Primary_Code_Type, Facility_Primary_ID_Code, Facility_Address1, Facility_Address2, Facility_City, Facility_State, Facility_Zip, Facility_Specality_Code, Facility_Telephone, Facility_Fax, Facility_Email, Facility_Type, Facility_Notes, Facility_NPI, Facility_Qual, Facility_Other_ID, Slot_Length, Start_Time, End_Time, Time_Zone, Is_Room_In_Needed, POS, POS_Description, Created_By, Created_Date_And_Time, Modified_By, Modified_Date_And_Time, Version, LabCorp_Account_Number, Quest_Account_Number, HosporClinic, County, Sort_Order, Short_Name, Fac_Type_Abbr from Facility_Library";
+                    string query = "select Facility_Name, Facility_Primary_Code_Type, Facility_Primary_ID_Code, Facility_Address1, Facility_Address2, Facility_City, Facility_State, Facility_Zip, Facility_Specality_Code, Facility_Telephone, Facility_Fax, Facility_Email, Facility_Type, Facility_Notes, Facility_NPI, Facility_Qual, Facility_Other_ID, Slot_Length, Start_Time, End_Time, Time_Zone, Is_Room_In_Needed, POS, POS_Description, Created_By, Created_Date_And_Time, Modified_By, Modified_Date_And_Time, Version, LabCorp_Account_Number, Quest_Account_Number, HosporClinic, County, Sort_Order, Short_Name, Fac_Type_Abbr from Facility_Library where Legal_Org ='" + sApplication + "'";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
                     {

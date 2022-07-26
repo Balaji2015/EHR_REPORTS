@@ -26,7 +26,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
         Human GetHumanFromHumanID(ulong HumanID, string sApplication);
         Human GetHumanFromHumanID(ulong HumanID);
         IList<Human_Token> GetHumanFromTokens(string _Token, string account_status, string patient_status, string patient_type, out double DBTime);
-        IList<Human_Token> GetHumanFromTokens(string _Token, string account_status, string patient_status, string patient_type, out double DBTime, string sApplication);
+        IList<Human_Token> GetHumanFromTokens(string _Token, string account_status, string patient_status, string patient_type, out double DBTime, string sApplication, string UserCarrier);
         #endregion
     }
     public partial class HumanManager : ManagerBase<Human, ulong>, IHumanMananger
@@ -122,7 +122,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
         }
         public Human GetHumanFromHumanID(ulong HumanID, string sApplication)
         {
-            string sQuery = "select Human_ID, Medical_Record_Number, Prefix, Last_Name, First_Name, MI, Suffix, Birth_Date, Sex, Marital_Status, Employment_Status, Employer_Name, SSN, Street_Address1, Street_Address2, City, State, ZipCode, Home_Phone_No, Work_Phone_No, Work_Phone_Ext, Cell_Phone_Number, EMail, Driver_License_Num, Driver_State, Race_No, Race, Ethnicity_No, Ethnicity, Preferred_Language, Guarantor_Is_Patient, Guarantor_Last_Name, Guarantor_First_Name, Guarantor_MI, Guarantor_Birth_Date, Guarantor_Sex, Guarantor_Street_Address1, Guarantor_Street_Address2, Guarantor_City, Guarantor_State, Guarantor_Zip_Code, Guarantor_Home_Phone_Number, Guarantor_CellPhone_Number, Guarantor_Relationship, Guarantor_Relationship_No, Emergency_Cnt_Last_Name, Emergency_Cnt_First_Name, Emergency_Cnt_MI, Emergency_Cnt_Sex, Emergency_BirthDate, Emergency_Cnt_StreetAddr1, Emergency_Cnt_StreetAddr2, Emergency_Cnt_City, Emergency_Cnt_State, Emergency_Cnt_ZipCode, Emergency_Cnt_Home_Phone_Number, Emergency_Cnt_CellPhone_Number, Emergency_Relation, Encounter_Provider_ID, Facility_Name, Batch_ID, Patient_Notes, Patient_Statement_Format, Patient_Date_Last_Billed, Patient_UnApplied_Payments, Past_Due, Photo_Path, Is_Sent_To_Rcopia, People_In_Collection, SigOn_File, Pharmacy_Location_ID, Pharmacy_ID, Account_Status, ACO_Is_Eligible_Patient, ACO_Patient_Discussed, ACO_Patient_Discussed_By, ACO_Patient_Accepted, Demo_Status, Demo_Update_Time_Stamp, Patient_Account_External, Created_By, Created_Date_And_Time, Modified_By, Modified_Date_And_Time, Version, Is_Mail_Sent, Mail_Sent_Date, Preferred_Confidential_Correspodence_Mode, Password, Fax_Number, Reminder_Date, Race_Alias, Patient_Status, Date_Of_Death, Reason_For_Death, Human_Type, Declared_Bankruptcy, PCP_Name, PCP_NPI, Security_Question1, Answer1, Security_Question2, Answer2, Mothers_Maiden_Name, Immunization_Registry_Status, Publicity_Code, Representative_Email, Representative_Password, Representative_Security_Question1, Representative_Answer1, Representative_Security_Question2, Representative_Answer2, Guarantor_Email from human  where human_id ='" + HumanID + "'";           
+            string sQuery = "select Human_ID, Medical_Record_Number, Prefix, Last_Name, First_Name, MI, Suffix, Birth_Date, Sex, Marital_Status, Employment_Status, Employer_Name, SSN, Street_Address1, Street_Address2, City, State, ZipCode, Home_Phone_No, Work_Phone_No, Work_Phone_Ext, Cell_Phone_Number, EMail, Driver_License_Num, Driver_State, Race_No, Race, Ethnicity_No, Ethnicity, Preferred_Language, Guarantor_Is_Patient, Guarantor_Last_Name, Guarantor_First_Name, Guarantor_MI, Guarantor_Birth_Date, Guarantor_Sex, Guarantor_Street_Address1, Guarantor_Street_Address2, Guarantor_City, Guarantor_State, Guarantor_Zip_Code, Guarantor_Home_Phone_Number, Guarantor_CellPhone_Number, Guarantor_Relationship, Guarantor_Relationship_No, Emergency_Cnt_Last_Name, Emergency_Cnt_First_Name, Emergency_Cnt_MI, Emergency_Cnt_Sex, Emergency_BirthDate, Emergency_Cnt_StreetAddr1, Emergency_Cnt_StreetAddr2, Emergency_Cnt_City, Emergency_Cnt_State, Emergency_Cnt_ZipCode, Emergency_Cnt_Home_Phone_Number, Emergency_Cnt_CellPhone_Number, Emergency_Relation, Encounter_Provider_ID, Facility_Name, Batch_ID, Patient_Notes, Patient_Statement_Format, Patient_Date_Last_Billed, Patient_UnApplied_Payments, Past_Due, Photo_Path, Is_Sent_To_Rcopia, People_In_Collection, SigOn_File, Pharmacy_Location_ID, Pharmacy_ID, Account_Status, ACO_Is_Eligible_Patient, ACO_Patient_Discussed, ACO_Patient_Discussed_By, ACO_Patient_Accepted, Demo_Status, Demo_Update_Time_Stamp, Patient_Account_External, Created_By, Created_Date_And_Time, Modified_By, Modified_Date_And_Time, Version, Is_Mail_Sent, Mail_Sent_Date, Preferred_Confidential_Correspodence_Mode, Password, Fax_Number, Reminder_Date, Race_Alias, Patient_Status, Date_Of_Death, Reason_For_Death, Human_Type, Declared_Bankruptcy, PCP_Name, PCP_NPI, Security_Question1, Answer1, Security_Question2, Answer2, Mothers_Maiden_Name, Immunization_Registry_Status, Publicity_Code, Representative_Email, Representative_Password, Representative_Security_Question1, Representative_Answer1, Representative_Security_Question2, Representative_Answer2, Guarantor_Email from human  where Legal_Org='"+ sApplication + "' and human_id ='" + HumanID + "'";           
             string connectionString = string.Empty;
             Human MatchingHuman = new Human();
             connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + sApplication.ToUpper()].ToString();
@@ -268,12 +268,17 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
 
             return MatchingHuman;
         }
-        public IList<Human_Token> GetHumanFromTokens(string _Token, string account_status, string patient_status, string patient_type, out double DBTime, string sApplication)
+        public IList<Human_Token> GetHumanFromTokens(string _Token, string account_status, string patient_status, string patient_type, out double DBTime, string sApplication, string UserCarrier)
         {
             IList<Human_Token> lstMatchingHuman = new List<Human_Token>();
             Stopwatch watch = new Stopwatch();
             watch.Start();
-            string sQuery = "select human_id,result,Patient_Status,account_status from human_token where ";
+            string sQuery = string.Empty;
+            if(UserCarrier =="0")
+            sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='"+ sApplication + "' and  ";
+            else
+                sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='" + sApplication + "' and Primary_Carrier_ID in (" + UserCarrier + ") and  ";
+
             if (patient_type != "REGULAR")
             {
                 if (patient_type != "ALL")
@@ -308,7 +313,17 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
             }
             else
                 sQuery += "token like '%" + _Token + "%' and account_status='active' and patient_status = 'alive' and human_type ='REGULAR' ";
-           
+
+            //if (user_carrier != "0")
+            //{
+            //    sQuery += " and legal_org ='" + legal_org + "' and Primary_Carrier_ID in (" + user_carrier + ")  order by result";
+            //}
+            //else
+            //{
+            //    sQuery += " and legal_org ='" + legal_org + "'  order by result";
+            //}
+
+            sQuery += "group by human_id";
             string connectionString = string.Empty;
             connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + sApplication.ToUpper()].ToString();
             try

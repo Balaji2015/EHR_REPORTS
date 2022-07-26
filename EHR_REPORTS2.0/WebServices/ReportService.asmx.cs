@@ -55,6 +55,7 @@ namespace Acurus.Capella.UI.WebServices
             //IList<string> CurrentOwnerList = new List<string>();
           
             IList<StaticLookup> StaticLookUpList = new List<StaticLookup>();
+            IList<StaticLookup> UserLookUpList = new List<StaticLookup>();
             IList<StaticLookup> StaticLookUpTINList = new List<StaticLookup>();
             IList<StaticLookup> GenderList = new List<StaticLookup>();
             IList<StaticLookup> AGEList = new List<StaticLookup>();
@@ -71,9 +72,16 @@ namespace Acurus.Capella.UI.WebServices
             //ReportNameList = StaticLookupMngr.getStaticLookupByFieldName("EHR_REPORTS", "Sort_Order");
             //ApptCurrentProcessList = StaticLookupMngr.getStaticLookupByFieldName("APPOINTMENTSREPORT");
             StaticLookUpList = StaticLookupMngr.getStaticLookupByFieldName(ProjectType);
-           // LBatchID = FacilityMngr.GetBatchID(ProjectType);
+            UserLookUpList = StaticLookupMngr.getUserLookupByFieldName(ProjectType, UserName);
+            
+            // LBatchID = FacilityMngr.GetBatchID(ProjectType);
             StaticLookUpTINList = StaticLookUpList.Where(a => a.Field_Name == "TIN").OrderBy(a => a.Sort_Order).ToList();
-            ReportNameList = StaticLookUpList.Where(a => a.Field_Name == "EHR REPORTS").OrderBy(a => a.Sort_Order).ToList();
+            ReportNameList = StaticLookUpList.Where(a => a.Field_Name == "EHR REPORTS-"+ ProjectType).OrderBy(a => a.Sort_Order).ToList();
+            if (UserLookUpList.Count() > 0 && UserLookUpList[0].Value != "ALL")
+            {
+                ReportNameList = new List<StaticLookup>();
+                ReportNameList = UserLookUpList.ToList();
+            }
             ApptCurrentProcessList = StaticLookUpList.Where(a => a.Field_Name == "APPOINTMENTSREPORT").ToList();
             HttpContext.Current.Session["APPOINTMENTSREPORT"] = ApptCurrentProcessList;
             GenderList = StaticLookUpList.Where(a => a.Field_Name == "GENDER").OrderBy(a => a.Sort_Order).ToList();
@@ -239,7 +247,7 @@ namespace Acurus.Capella.UI.WebServices
             return JsonConvert.SerializeObject(result);
         }
         [WebMethod(EnableSession = true)]
-        public string GetPatientDetailsByTokens(string text_searched, string account_status, string patient_status, string human_type,string ProjectType)
+        public string GetPatientDetailsByTokens(string text_searched, string account_status, string patient_status, string human_type,string ProjectType,string UserCarrier)
         {
             //if (ClientSession.UserName == string.Empty)
             //{
@@ -274,7 +282,7 @@ namespace Acurus.Capella.UI.WebServices
                 {
                     IList<Human_Token> lstHumans = new List<Human_Token>();
                     HumanManager objHumanManager = new HumanManager();
-                    lstHumans = objHumanManager.GetHumanFromTokens(text_searched, account_status, patient_status, human_type, out DB_Time, ProjectType);
+                    lstHumans = objHumanManager.GetHumanFromTokens(text_searched, account_status, patient_status, human_type, out DB_Time, ProjectType, UserCarrier);
 
                     var lstResult = (from Hum in lstHumans
                                      select new

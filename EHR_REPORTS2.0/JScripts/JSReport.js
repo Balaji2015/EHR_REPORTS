@@ -55,7 +55,9 @@ var intArrLength = -1;
 var Emparry = [];
 var emparryUnique = [];
 var sBIRTHTTPUrl;
-var subProjectType = "wish"
+var subProjectType = "WC"
+var legal_org;
+var UserCarrier;
 //function RadWindowClose() {
 //    var oWindow = null;
 //    if (window.radWindow)
@@ -1436,6 +1438,7 @@ function Report_Click(event) {
         sCurrentProcess = "'" + $("#sltCurrentProcess option:selected").val().replace("#", "%23") + "'";
     }
     if (sCurrentProcess == "%25") {
+        debugger;
         pCurrentProcess = "Current Process: ALL";
         sCurrentProcess = sAllCurrentProcess;
     }
@@ -1630,12 +1633,12 @@ function Report_Click(event) {
         if (ReportTempalteName == "Audit_Log_Report") {
             var rp_SortOrder = $('#sOrderBy').val();
             var SortOrder = $('#sltSortOrder').val();
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&Sort=" + rp_SortOrder + "&SortOrder=" + SortOrder + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&Sort=" + rp_SortOrder + "&SortOrder=" + SortOrder + "&legal_org=" + legal_org + "&__title=" + sReportName;
         }
         else if (ReportTempalteName == "Coders_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report") {
             sParameters = "";
             sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org +  "&__title=" + sReportName;
         }
         else if (ReportTempalteName == "CODERS_REPORT_FOR_PATIENTS_SEEN_REPORT") {
             //var Typeofvisit;
@@ -1651,10 +1654,10 @@ function Report_Click(event) {
             sParameters = "";
             sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
             var unknownFacilityName = "''";
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + unknownFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&Typeofvisit=" + Typeofvisit + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + unknownFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&Typeofvisit=" + Typeofvisit + "&legal_org=" + legal_org + "&__title=" + sReportName;
         }
         else {
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
         }
 
     }
@@ -1662,7 +1665,7 @@ function Report_Click(event) {
         sParameters = "";
         var vsltStatus = $("#sltStatus option:selected").val()
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&Status=" + vsltStatus + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&Status=" + vsltStatus + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
 
     else if (ReportTempalteName == "Appointment_Report" && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
@@ -1684,7 +1687,7 @@ function Report_Click(event) {
         }
         var PCPID = "%25";
         debugger;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&__title=" + sReportName;
 
     }
     else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
@@ -1696,15 +1699,15 @@ function Report_Click(event) {
         else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
             sfuture = 'Y';
         }
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&future=" + sfuture + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "CHF_Status_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Internal_Appointment_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&EncProID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&EncProID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "EHR_Measure_Calculation") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
@@ -1714,17 +1717,17 @@ function Report_Click(event) {
         var vslGroup = 1;//$('#slGroup').val();
         if ($('#sltin').val() != "0" && $("#sltPhysician option:selected").val() == "0")
 
-            sPhysicianID = phy_id;
+            sPhysicianID = phy_id.replace("|", "%7C");
 
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&Stage=" + vstage + "&tin=" + vsltin + "&Group=" + vslGroup + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&Stage=" + vstage + "&tin=" + vsltin + "&Group=" + vslGroup + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "COPD_Report" || ReportTempalteName == "PHONE_ENCOUNTER_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&PatientID=" + sPatientID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&PatientID=" + sPatientID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "test_performed_report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     if (ReportTempalteName == "Outpatient_Lab_Order_Report") {
         var sltlabId = "%25";
@@ -1740,7 +1743,7 @@ function Report_Click(event) {
         }
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + sltlab;
 
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&PatientID=" + sPatientID + "&LabID=" + sltlabId; + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&PatientID=" + sPatientID + "&LabID=" + sltlabId + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "efax_report" || ReportTempalteName == "efax_received_report") {
         var ssentby = "%25";
@@ -1753,7 +1756,7 @@ function Report_Click(event) {
         }
 
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&sentby=" + ssentby + "&status=" + sstatus + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&sentby=" + ssentby + "&status=" + sstatus + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Patient_Financial_Statement_Report") {
         var arc = "";
@@ -1763,29 +1766,29 @@ function Report_Click(event) {
             arc = 'Y';
         }
         //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&Arc=" + arc + "&PatientID=" + sPatientID + "&__title=" + sReportName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PatientID=" + sPatientID + "&FacilityName=" + sFacilityName + "&Arc=" + arc + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PatientID=" + sPatientID + "&FacilityName=" + sFacilityName + "&Arc=" + arc + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "eRx_Refill_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pPhysician;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Office_Manager_Summary_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pCurrentProcess + ", " + pCurrentOwner;
         //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentProcess=" + sCurrentProcess + "&CurrentOwner=" + sCurrentOwner + "&UserName=" + UserName + "&__title=" + sReportName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentProcess=" + sCurrentProcess + "&CurrentOwner=" + sCurrentOwner + "&UserName=" + UserName + "&__title=" + sReportName + "&FacilityName=" + sFacilityName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentProcess=" + sCurrentProcess + "&CurrentOwner=" + sCurrentOwner + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName + "&FacilityName=" + sFacilityName;
     }
     else if (ReportTempalteName == "Icd_Difference_Report" || ReportTempalteName == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || ReportTempalteName == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pCurrentProcess;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentList=" + sCurrentProcess + "&FacilityName=" + sFacilityName + "&EncProID=" + sPhysicianID + "&UserName=" + UserName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentList=" + sCurrentProcess + "&FacilityName=" + sFacilityName + "&EncProID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Patient_Seen_and_Not_Seen_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pReportFor + ", " + pIncludeVisit + ", " + pShowActive;
         var fac = "";
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&ReportFor=" + sReportFor + "&IncludeVisit=" + sIncludeVisit + "&ShowActive=" + sShowActive + "&UserName=" + UserName + "&__title=" + sReportName + "&FacilityName=" + fac; // + "&FacilityName=" + FacilityList1
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&ReportFor=" + sReportFor + "&IncludeVisit=" + sIncludeVisit + "&ShowActive=" + sShowActive + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName + "&FacilityName=" + fac; // + "&FacilityName=" + FacilityList1
     }
     else if (ReportTempalteName == "Phone_Encounter_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pPatientName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PatientID=" + sPatientID + "&UserName=" + UserName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PatientID=" + sPatientID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
 
     else if (ReportTempalteName == "DCP_RAF_Report") {
@@ -1798,31 +1801,31 @@ function Report_Click(event) {
             vsGenderFor = 'All'
         }
         sParameters = "Year: " + sYearFor + "," + "Insurance: " + sInsuranceFor + "," + "Gender: " + $("#sltGenderFor option:selected").text() + "," + "Age: " + $("#sltAgeFor option:selected").text();
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&Year=" + sYearFor + "&Age=" + $("#sltAgeFor option:selected").text() + "&Gender=" + vsGenderFor + "&Insurance=" + sInsuranceFor + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&Year=" + sYearFor + "&Age=" + $("#sltAgeFor option:selected").text() + "&Gender=" + vsGenderFor + "&Insurance=" + sInsuranceFor + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "DCP_Patient_Classification_Report" || ReportTempalteName == "DCP_Group_Classification_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + "Report Classification: " + $("#sltReportClassificationFor option:selected").val() + "," + "Insurance: " + sInsuranceFor;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&ReportClassification=" + sReportClassification + "&Insurance=" + sInsuranceFor + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&ReportClassification=" + sReportClassification + "&Insurance=" + sInsuranceFor + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "DCP_Visit_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + "Insurance: " + sInsuranceFor;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&Insurance=" + sInsuranceFor + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&Insurance=" + sInsuranceFor + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Incomplete_Appointment_report") {
         sParameters = pFromDate + ", " + pToDate + ", " + "Insurance: " + sInsuranceFor;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&MachineName=" + sMachineName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&MachineName=" + sMachineName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Ancillary_Appointments_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + "Insurance: " + sInsuranceFor;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&MachineName=" + sMachineName + "&PhysicianName=" + sTechnicianName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&MachineName=" + sMachineName + "&PhysicianName=" + sTechnicianName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "test_change_report") {
         sParameters = pFromDate + ", " + pToDate + ", " + "Insurance: " + sInsuranceFor;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&TechnicianName=" + sTechnicianName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&TechnicianName=" + sTechnicianName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Nuclear_Summary_report" || ReportTempalteName == "Nuclear_Medicine_Usage_Report" || ReportTempalteName == "MACRA_SUMMARY_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + "Insurance: " + sInsuranceFor;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "MACRA_MEASURE_WISE_SUMMARY_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + "Insurance: " + sInsuranceFor;
@@ -1834,16 +1837,16 @@ function Report_Click(event) {
             vsMeasureName = $("#sltMeasure option:selected").text();
         }
 
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&Measureid=" + vsMeasureid + "&MeasureName=" + vsMeasureName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&Measureid=" + vsMeasureid + "&MeasureName=" + vsMeasureName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "MACRA_PROVIDER_SUMMARY_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "CPT_Report") {
         $('#dvAlerts').hide(300).empty();
         var CPT = $("#txtCPT").val()
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&CPT=" + CPT + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&CPT=" + CPT + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "ELIGIBILITY_VERIFICATION_REPORT") {
         var sPayer_Name = $("#slcarrier option:selected").val();
@@ -1854,16 +1857,16 @@ function Report_Click(event) {
         //}
         sParameters = '';
         sParameters = pFromDate + ", " + pToDate + ", " + pPatientName;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PatientID=" + sPatientID + "&Payer_Name=" + sPayer_Name + "&__title=" + sReportName + "&Batch_ID=" + Batch_ID;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PatientID=" + sPatientID + "&Payer_Name=" + sPayer_Name + "&legal_org=" + legal_org + "&__title=" + sReportName + "&Batch_ID=" + Batch_ID;
     }
     else if (ReportTempalteName == "OPEN_CHARTS_DUE_FOR_ARCHIVING_PHY_Q_REPORT") {
         sPhysicianID = $("#sltPhysician option:selected").val();
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "OPEN_CHARTS_DUE_FOR_ARCHIVING_MA_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Supervising_Provider_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility;
@@ -1874,7 +1877,7 @@ function Report_Click(event) {
             sPhysicianID = "%25";
         }
 
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&legal_org=" + legal_org + "&__title=" + sReportName;
 
     }
     else if (ReportTempalteName == "Task_Status_Report") {
@@ -1904,7 +1907,7 @@ function Report_Click(event) {
         pAssignedTo = vAssignedTo != "" ? vAssignedTo : "";
         var vfacility = sFacilityName != "%25" ? sFacilityName : "";
         sParameters = pFromDate + ", " + pToDate + ", " + "Facility: " + vfacility + ", " + "Status: " + pstatus + ", " + "AssignedTo: " + pAssignedTo;
-        document.getElementById("iReportFrame").src = ReportUrl + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&Status=" + vsstatus + "&AssignedTo=" + vcAssignedTo + "&Parameters=" + sParameters + "&ReportName=" + sReportName + "&__title=" + sReportName;
+        document.getElementById("iReportFrame").src = ReportUrl + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&Status=" + vsstatus + "&AssignedTo=" + vcAssignedTo + "&Parameters=" + sParameters + "&ReportName=" + sReportName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
 
     return false;
@@ -1971,29 +1974,34 @@ function GetPhysicianbyTIN() {
 $(document).ready(function () {
     debugger;
 
-    //var UserNames = "CO_WELL";
+    ////var UserNames = "CO_WELL";
     ////ProjectType = "CMG";
-    //ProjectType = "WISH_TEST";
-    //var UserNames = "phy_Well";
+    //ProjectType = "WC";
+    ////var UserNames = "PHY_WELL";
+    //var UserNames = "BFOYE";
+    ////var UserNames = "CO_WELL";
     ////ProjectType = "CAREPOINTE";
     //////projecttype = "wish";
     //////projecttype = "cmg_hit";
-    //FacilityName = "WELLNESS CENTER";
-    //var sUserRole = "Coder";
-    //scurrphyid = "0";
+    //FacilityName = "WC TEST FACILITY";
+    //var sUserRole = "Physician";
+    //scurrphyid = "515";
     //publicsCurrPhyId = "515";
+    UserCarrier = 0;
+    ////UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
 
-    var UserNames = "phy_1";
+    var UserNames = "PHY_5";
     ProjectType = "CMG";
     //ProjectType = "WISH_TEST";
     //var UserNames = "phy_Well";
     //ProjectType = "CAREPOINTE";
     ////projecttype = "wish";
-    ////projecttype = "cmg_hit";
-    FacilityName = "1904 N OG AVE";
+    ////projecttype = "cmg_hit";RJ 1866 N OG AVE # 102
+    FacilityName = "TEST FACILITY";
+    //FacilityName = "1904 N OG AVE";
     var sUserRole = "physician";
-    scurrphyid = "2854";
-    publicsCurrPhyId = "2854";
+    scurrphyid = "4844";
+    publicsCurrPhyId = "4844";
 
     //sCurrPhyId = "";
     //var UserNames = "";
@@ -2011,6 +2019,8 @@ $(document).ready(function () {
     //        FacilityName = vlocation[l].split("=")[1];
     //    if (vlocation[l].indexOf("ProjectType=") > -1)
     //        ProjectType = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("UserCarrier=") > -1)
+    //        UserCarrier = vlocation[l].split("=")[1];
     //    if (vlocation[l].indexOf("CurrPhyId=") > -1) {
     //        sCurrPhyId = vlocation[l].split("=")[1];
     //        publicsCurrPhyId = vlocation[l].split("=")[1];
@@ -2019,6 +2029,7 @@ $(document).ready(function () {
     //}
     //FacilityName = FacilityName.replace(re, ' ');
     FacilityName2 = FacilityName
+    legal_org = ProjectType;
 
     var sltReportType = ""; //$("#sltReportType option:selected").val();
     StartLoadingImage();
@@ -2032,7 +2043,8 @@ $(document).ready(function () {
             "FacilityName": FacilityName,
             "sUserRole": sUserRole,
             "PhyId": publicsCurrPhyId,
-            "ReportType": sltReportType,
+            "ReportType": sltReportType
+
         }),
         datatype: "json",
         success: function success(data) {
@@ -2308,7 +2320,8 @@ $(document).ready(function () {
                             account_status: account_status,
                             patient_status: patient_status,
                             human_type: patient_type,
-                            ProjectType: ProjectType
+                            ProjectType: ProjectType,
+                            UserCarrier: UserCarrier
                         };
 
                         $.ajax({
@@ -2764,6 +2777,7 @@ function PreventTyping(e) {
 }
 function chkSelectAll_Click() {
     //{ sessionStorage.setItem('StartLoading', 'true'); StartLoadFromPatChart(); }
+    debugger;
     StartLoadingImage();
     if ($("#chkSelectAll")[0].checked == true) {
         $("#sltPhysician option").remove();

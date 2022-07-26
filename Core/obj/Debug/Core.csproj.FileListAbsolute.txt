@@ -1,0 +1,6 @@
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\Core\bin\Debug\Acurus.Capella.Core.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\Core\bin\Debug\Acurus.Capella.Core.pdb
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\Core\obj\Debug\Core.csproj.AssemblyReference.cache
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\Core\obj\Debug\Core.csproj.CoreCompileInputs.cache
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\Core\obj\Debug\Acurus.Capella.Core.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\Core\obj\Debug\Acurus.Capella.Core.pdb

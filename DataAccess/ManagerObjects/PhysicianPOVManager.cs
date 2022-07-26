@@ -47,7 +47,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                 using (MySqlConnection con = new MySqlConnection(connectionString))
                 {
                     con.Open();
-                    string query = "select Purpose_of_Visit from physician_pov p  group by p.purpose_of_visit order by p.purpose_of_visit";
+                    string query = "select Purpose_of_Visit from physician_pov p where p.Legal_Org='"+ sApplication + "'  group by p.purpose_of_visit order by p.purpose_of_visit";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
                     {

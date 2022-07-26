@@ -54,7 +54,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                 {
                     con.Open();
 
-                    string query = "select User_Name from user where Status ='A'";
+                    string query = "select User_Name from user where Status ='A' and  Legal_Org ='" + sApplication + "'";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
                     {
@@ -99,9 +99,9 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
 
                     if (sFacilityName == "SHOW ALL")
                         //query = "select  concat(us.user_name ,'|',us.person_name) UserName from user where Status ='A'";
-                        query = "select  us.user_name as UserName,us.person_name as person_name  from user us where Status ='A'";
+                        query = "select  us.user_name as UserName,us.person_name as person_name  from user us where Status ='A' and Legal_Org ='"+ sApplication + "'";
                     else
-                        query = "select  us.user_name as UserName,us.person_name as person_name from Map_facility_user f inner join map_facility_physician p on (f.facility_Name=p.facility_Name) inner join user us on (if(us.Physician_library_Id=0,us.user_Name=f.User_name,us.Physician_library_Id=p.Physician_Id)) where f.facility_Name='" + sFacilityName + "' group by UserName";
+                        query = "select  us.user_name as UserName,us.person_name as person_name from Map_facility_user f inner join map_facility_physician p on (f.facility_Name=p.facility_Name) inner join user us on (if(us.Physician_library_Id=0,us.user_Name=f.User_name,us.Physician_library_Id=p.Physician_Id)) where p.Legal_Org ='"+ sApplication + "' and us.Legal_Org ='" + sApplication + "' and f.facility_Name='" + sFacilityName + "' group by UserName";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
                     {
@@ -146,9 +146,9 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                 {
                     con.Open();
                     if (sDefaultFacility !="0")
-                    query = "select User_Name, Person_Name from user where Default_Facility = '" + sDefaultFacility + "' and status='A'";
+                    query = "select User_Name, Person_Name from user where Legal_Org ='"+ sApplication + "' and Default_Facility = '" + sDefaultFacility + "' and status='A'";
                     else
-                        query = "select User_Name, Person_Name from user where  status='A'";
+                        query = "select User_Name, Person_Name from user where  status='A' and Legal_Org ='" + sApplication + "'";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
                     {
@@ -197,9 +197,9 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
 
                     //string query = "select User_Name from user where Status ='A' and  Default_Facility ='" + sfacility + "' ";
                     if (sfacility == "SHOW ALL")
-                        query = "select us.user_name as User_Name,us.person_name as person_name from user us where Status ='A'";
+                        query = "select us.user_name as User_Name,us.person_name as person_name  from user us where us.Status ='A' and us.Legal_Org='" + sApplication+"'";
                     else
-                        query = "select user_name as User_Name,facility_name from map_facility_user where user_name in (select user_name from user where status='A' and facility_name='" + sfacility + "') union select u.user_name as User_Name,m.facility_name from map_facility_physician m left join user u on m.physician_id=u.physician_library_id and u.status='A' where m.facility_name='" + sfacility + "' and user_name !='' group by user_name ORDER BY user_name";
+                        query = "select user_name as User_Name,facility_name from map_facility_user where user_name in (select user_name from user where Legal_Org='" + sApplication + "' and status='A' and facility_name='" + sfacility + "') union select u.user_name as User_Name,m.facility_name from map_facility_physician m left join user u on m.physician_id=u.physician_library_id and u.status='A' where m.Legal_Org='" + sApplication + "' and u.Legal_Org='" + sApplication + "'  and m.facility_name='" + sfacility + "' and user_name !='' group by user_name ORDER BY user_name";
 
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
                     {
