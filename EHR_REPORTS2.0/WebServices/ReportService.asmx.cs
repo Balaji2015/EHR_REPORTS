@@ -66,6 +66,7 @@ namespace Acurus.Capella.UI.WebServices
             IList<StaticLookup> LCarrier = new List<StaticLookup>();
             IList<StaticLookup> LMEASURES = new List<StaticLookup>();
             IList<FacilityLibrary> LBatchID = new List<FacilityLibrary>();
+            IList<StaticLookup> LUSERACCESS = new List<StaticLookup>();
             HttpContext.Current.Session["ReportClassification"] = null;
            
             
@@ -95,7 +96,9 @@ namespace Acurus.Capella.UI.WebServices
             HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"] = offcList;
             ICDList =StaticLookUpList.Where(a => a.Field_Name == "ICD DIFFERENCE").OrderBy(a => a.Sort_Order).ToList();
             HttpContext.Current.Session["ICDDIFFERENCE"] = ICDList;
-            
+            LUSERACCESS = StaticLookUpList.Where(a => a.Field_Name == "USER-ACCESS-"+ ProjectType).OrderBy(a => a.Sort_Order).ToList();
+            //HttpContext.Current.Session["ICDDIFFERENCE"] = ICDList;
+
             string sApptCPName = string.Empty;
             for (int iCurr = 0; iCurr < ApptCurrentProcessList.Count(); iCurr++)
             {
@@ -198,7 +201,7 @@ namespace Acurus.Capella.UI.WebServices
             string sodaPassword = sPassword;
             string sDBConnection = "&odaURL=" + sodaURL + "&odaUser=" + sodaUser + "&odaPassword=" + sodaPassword;
 
-            var result = new { ReportNameList = ReportNameList, FacilityList = FacilityList, PhysicianList = PhyUserList.PhyList, AllPhysicianList = AllPhyUserList.PhyList, FacilityName = sFacilityName, UserRole = ClientSession.UserRole, UserID = ClientSession.PhysicianId, UserName = ClientSession.UserName, CurrentOwnerList = CurrentOwnerList, CurrentProcessList = CurrentProcessList, BIRTUrl = sBIRTReportUrl, DBConnection = sDBConnection, sPSFacilityList = sPSFacilityList.TrimEnd(','), ApptCurrentProcessList = sApptCPName.TrimEnd(','), Gender = GenderList, Age = AGEList, Year = YEARList, Insurance = INSURANCESList, MapTinGroupList = StaticLookUpTINList, MachineTECHNICIAN = MachineTechnicianList, TECHNICIAN = TECHNICIANphylist, Carrier = LCarrier, Measure = LMEASURES, BIRTHTTPUrl = sBIRTHTTPUrl }; //, 
+            var result = new { ReportNameList = ReportNameList, FacilityList = FacilityList, PhysicianList = PhyUserList.PhyList, AllPhysicianList = AllPhyUserList.PhyList, FacilityName = sFacilityName, UserRole = ClientSession.UserRole, UserID = ClientSession.PhysicianId, UserName = ClientSession.UserName, CurrentOwnerList = CurrentOwnerList, CurrentProcessList = CurrentProcessList, BIRTUrl = sBIRTReportUrl, DBConnection = sDBConnection, sPSFacilityList = sPSFacilityList.TrimEnd(','), ApptCurrentProcessList = sApptCPName.TrimEnd(','), Gender = GenderList, Age = AGEList, Year = YEARList, Insurance = INSURANCESList, MapTinGroupList = StaticLookUpTINList, MachineTECHNICIAN = MachineTechnicianList, TECHNICIAN = TECHNICIANphylist, Carrier = LCarrier, Measure = LMEASURES, BIRTHTTPUrl = sBIRTHTTPUrl, USERACCESS = LUSERACCESS }; //, 
             return JsonConvert.SerializeObject(result);
         }
         [WebMethod(EnableSession = true)]

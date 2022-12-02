@@ -1,0 +1,13 @@
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\hibernate.cfg.xml
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\Acurus.Capella.DataAccess.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\Acurus.Capella.DataAccess.pdb
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\Acurus.Capella.Core.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\mysql.data.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\NHibernate.ByteCode.LinFu.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\NHibernate.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\bin\Release\Acurus.Capella.Core.pdb
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\obj\Release\DataAccess.csproj.AssemblyReference.cache
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\obj\Release\DataAccess.csproj.CoreCompileInputs.cache
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\obj\Release\DataAccess.csproj.CopyComplete
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\obj\Release\Acurus.Capella.DataAccess.dll
+E:\Acurus_Web\BRANCH\Branch_EHR_REPORTS2_0_20220418 -live\Git\DataAccess\obj\Release\Acurus.Capella.DataAccess.pdb
