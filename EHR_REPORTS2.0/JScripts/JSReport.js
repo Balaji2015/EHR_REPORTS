@@ -1852,11 +1852,19 @@ function Report_Click(event) {
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Office_Manager_Summary_Report") {
+        /*Temporary*/
+        if (sCurrentProcess == '' || sCurrentProcess == null || sCurrentProcess == undefined) {
+            sCurrentProcess = "'BILLING_WAIT','CANCELLED','BILLING_COMPLETE','MA_PROCESS','NO_SHOW','PHYSICIAN_CORRECTION','PROVIDER_PROCESS','PROVIDER_REVIEW','RESCHEDULED','REVIEW_CODING','REVIEW_CODING_2','SCHEDULED','TECHNICIAN_PROCESS','WALKED_AWAY','CHECK_OUT_COMPLETE','DOCUMENT_COMPLETE'";
+        }
         sParameters = pFromDate + ", " + pToDate + ", " + pCurrentProcess + ", " + pCurrentOwner;
         //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentProcess=" + sCurrentProcess + "&CurrentOwner=" + sCurrentOwner + "&UserName=" + UserName + "&__title=" + sReportName;
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentProcess=" + sCurrentProcess + "&CurrentOwner=" + sCurrentOwner + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName + "&FacilityName=" + sFacilityName;
     }
     else if (ReportTempalteName == "Icd_Difference_Report" || ReportTempalteName == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || ReportTempalteName == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT") {
+        /*Temporary*/
+        if (sCurrentProcess == '' || sCurrentProcess == null || sCurrentProcess == undefined) {            
+            sCurrentProcess = "'PROVIDER_PROCESS','REVIEW_CODING','PHYSICIAN_CORRECTION','REVIEW_CODING_2','BILLING_WAIT','BILLING_COMPLETE','DOCUMENT_COMPLETE','CHECK_OUT_COMPLETE'";
+        }
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pCurrentProcess;
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentList=" + sCurrentProcess + "&FacilityName=" + sFacilityName + "&EncProID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
@@ -2056,21 +2064,21 @@ function GetPhysicianbyTIN() {
 $(document).ready(function () {
     debugger;
 
-    ////var UserNames = "CO_WELL";
-    ////ProjectType = "CMG";
-    //ProjectType = "WC";
-    ////var UserNames = "PHY_WELL";
-    //var UserNames = "BFOYE";
-    ////var UserNames = "CO_WELL";
-    ////ProjectType = "CAREPOINTE";
-    //////projecttype = "wish";
-    //////projecttype = "cmg_hit";
-    //FacilityName = "WC TEST FACILITY";
-    //var sUserRole = "Physician";
-    //scurrphyid = "515";
-    //publicsCurrPhyId = "515";
-    //UserCarrier = 0;
-    ////UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
+    //var UserNames = "CO_WELL";
+    //ProjectType = "CMG";
+    ProjectType = "WC";
+    //var UserNames = "PHY_WELL";
+    var UserNames = "BFOYE";
+    //var UserNames = "CO_WELL";
+    //ProjectType = "CAREPOINTE";
+    ////projecttype = "wish";
+    ////projecttype = "cmg_hit";
+    FacilityName = "WC TEST FACILITY";
+    var sUserRole = "Physician";
+    scurrphyid = "515";
+    publicsCurrPhyId = "515";
+    UserCarrier = 0;
+    //UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
 
     //var UserNames = "PHY_7";
     //ProjectType = "CMG";
@@ -2086,31 +2094,31 @@ $(document).ready(function () {
     //publicsCurrPhyId = "4844";
     
 
-    sCurrPhyId = "";
-    var UserNames = "";
-    var FacilityName = "";
-    var sUserRole = "";
-    var re = /%20/gi;
-    var vlocation = window.location.href.split('&');
-    window.location.href.split('&')[1].indexOf("CUserRole=")
-    for (var l = 0; l < vlocation.length; l++) {
-        if (vlocation[l].indexOf("CUserRole=") > -1)
-            sUserRole = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("CUserName=") > -1)
-            UserNames = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("CFacilityName=") > -1)
-            FacilityName = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("ProjectType=") > -1)
-            ProjectType = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("UserCarrier=") > -1)
-            UserCarrier = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("CurrPhyId=") > -1) {
-            sCurrPhyId = vlocation[l].split("=")[1];
-            publicsCurrPhyId = vlocation[l].split("=")[1];
-        }
+    //sCurrPhyId = "";
+    //var UserNames = "";
+    //var FacilityName = "";
+    //var sUserRole = "";
+    //var re = /%20/gi;
+    //var vlocation = window.location.href.split('&');
+    //window.location.href.split('&')[1].indexOf("CUserRole=")
+    //for (var l = 0; l < vlocation.length; l++) {
+    //    if (vlocation[l].indexOf("CUserRole=") > -1)
+    //        sUserRole = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("CUserName=") > -1)
+    //        UserNames = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("CFacilityName=") > -1)
+    //        FacilityName = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("ProjectType=") > -1)
+    //        ProjectType = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("UserCarrier=") > -1)
+    //        UserCarrier = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("CurrPhyId=") > -1) {
+    //        sCurrPhyId = vlocation[l].split("=")[1];
+    //        publicsCurrPhyId = vlocation[l].split("=")[1];
+    //    }
 
-    }
-    FacilityName = FacilityName.replace(re, ' ');
+    //}
+    //FacilityName = FacilityName.replace(re, ' ');
     FacilityName2 = FacilityName
     legal_org = ProjectType;
 
