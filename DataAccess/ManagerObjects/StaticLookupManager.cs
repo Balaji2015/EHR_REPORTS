@@ -68,7 +68,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                     con.Open();
                     string proj = "EHR REPORTS-" + sApplication;
                     string RWT = "USER-ACCESS-" + sApplication;
-                    string query = "select Static_Lookup_Id, Field_Name, Value, Description, Sort_Order, Default_Value, Doc_Type, Doc_Sub_Type from Static_Lookup where field_name in ('"+ proj + "','APPOINTMENTSREPORT','YEAR','AGE','GENDER','INSURANCES','REPORT CLASIFICATION','TIN','OFFICE MANGER SUMMARY REPORT','ICD DIFFERENCE','MACRA_MEASURES','ELIGIBILITY_VERIFICATION_PAYER','" + RWT + "') order by Sort_Order ";
+                    string query = "select Static_Lookup_Id, Field_Name, Value, Description, Sort_Order, Default_Value, Doc_Type, Doc_Sub_Type from Static_Lookup where field_name in ('"+ proj + "','APPOINTMENTSREPORT','YEAR','AGE','GENDER','INSURANCES','REPORT CLASIFICATION','TIN','OFFICE MANGER SUMMARY REPORT','ICD DIFFERENCE','MACRA_MEASURES','ELIGIBILITY_VERIFICATION_PAYER','" + RWT + "','ENCOUNTERCURRENTPROCESS') order by Sort_Order ";
                    
                         using (MySqlCommand cmd = new MySqlCommand(query, con))
                         {

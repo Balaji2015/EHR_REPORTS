@@ -20,7 +20,9 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
         FillPhysicianUser GetPhysicianandUser(Boolean bFacilityBasis, string sFacName, string sApplication, string ReportType);
         IList<PhysicianLibrary> GetPhysicianList(string sApplication);
         IList<PhysicianLibrary> GetPhysicianpanpList(string sApplication);
-       
+        FillPhysicianUser GetInActivePhysicianandUser(Boolean bFacilityBasis, string sFacName, string sApplication, string ReportType);
+
+
     }
 
     public partial class PhysicianManager : ManagerBase<PhysicianLibrary, ulong>, IPhysicianManager
@@ -100,6 +102,70 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                 throw;
             } 
            
+            PhyUserList.PhyList = PhyList;
+            return PhyUserList;
+        }
+        public FillPhysicianUser GetInActivePhysicianandUser(Boolean bFacilityBasis, string sFacName, string sApplication, string ReportType)
+        {
+            FillPhysicianUser PhyUserList = new FillPhysicianUser();
+
+            IList<PhysicianLibrary> PhyList = new List<PhysicianLibrary>();
+            IList<User> UserList = new List<User>();
+
+            string connectionString = string.Empty;
+            connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + sApplication.ToUpper()].ToString();
+            try
+            {
+                using (MySqlConnection con = new MySqlConnection(connectionString))
+                {
+                    con.Open();
+                    string query = string.Empty;
+                    if (bFacilityBasis == false)
+                        query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'D' and u.Legal_Org='" + sApplication + "' order by p.Physician_Last_Name asc";
+                    else
+                    {
+                        if (ReportType == "outstanding_orders_report")
+                        {
+                            query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u  where u.role <>'Technician' and p.Physician_Library_ID=u.Physician_Library_ID  and u.status = 'D' and Default_Facility = '" + sFacName + "' and u.Legal_Org='" + sApplication + "'  order by p.Physician_Last_Name asc";
+                            //query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u,map_facility_physician m where u.role <>'Technician' and p.Physician_Library_ID=u.Physician_Library_ID and m.Physician_ID=p.Physician_Library_ID  and u.status = 'D' and m.Facility_Name = '" + sFacName + "' and u.Legal_Org='" + sApplication + "' and m.Legal_Org='" + sApplication + "'  order by p.Physician_Last_Name asc";
+                        }
+                        else
+                        {
+                            query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where  p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'D' and Default_Facility = '" + sFacName + "' and u.Legal_Org='" + sApplication + "'   order by p.Physician_Last_Name asc";
+                            //query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u,map_facility_physician m where  p.Physician_Library_ID=u.Physician_Library_ID and m.Physician_ID=p.Physician_Library_ID and u.status = 'D' and m.Facility_Name = '" + sFacName + "' and u.Legal_Org='" + sApplication + "'  and m.Legal_Org='" + sApplication + "'   order by p.Physician_Last_Name asc";
+                        }
+                    }
+                    using (MySqlCommand cmd = new MySqlCommand(query, con))
+                    {
+                        cmd.CommandText = query;
+                        cmd.CommandType = System.Data.CommandType.Text;
+                        try
+                        {
+                            MySqlDataReader objReader = cmd.ExecuteReader();
+                            while (objReader.Read())
+                            {
+                                PhysicianLibrary pl = new PhysicianLibrary();
+                                pl.Id = Convert.ToUInt32(objReader["Physician_Library_ID"]);
+                                pl.PhyPrefix = Convert.ToString(objReader["Physician_Prefix"]);
+                                pl.PhyFirstName = Convert.ToString(objReader["Physician_First_Name"]);
+                                pl.PhyMiddleName = Convert.ToString(objReader["Physician_Middle_Name"]);
+                                pl.PhyLastName = Convert.ToString(objReader["Physician_Last_Name"]);
+                                pl.PhySuffix = Convert.ToString(objReader["Physician_Suffix"]);
+                                PhyList.Add(pl);
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            throw;
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw;
+            }
+
             PhyUserList.PhyList = PhyList;
             return PhyUserList;
         }
