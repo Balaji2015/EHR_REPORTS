@@ -1902,8 +1902,11 @@ function Report_Click(event) {
             vsltin = TIN_Id;
         var vslGroup = 1;//$('#slGroup').val();
         if ($('#sltin').val() != "0" && $("#sltPhysician option:selected").val() == "0")
-
-            sPhysicianID = phy_id.replace("|", "%7C");
+            sPhysicianID = "%7C";
+        else if ($('#sltin').val() != "0" && $("#sltPhysician option:selected").val() != "0")
+            sPhysicianID = $("#sltPhysician option:selected").val();
+            //Comment by balaji.tj 2024-03-15
+            //sPhysicianID = phy_id.replace("|", "%7C");
 
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&Stage=" + vstage + "&tin=" + vsltin + "&Group=" + vslGroup + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }

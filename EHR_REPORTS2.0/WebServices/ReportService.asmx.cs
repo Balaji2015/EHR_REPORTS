@@ -30,10 +30,10 @@ namespace Acurus.Capella.UI.WebServices
         [WebMethod(EnableSession = true)]
         public string LoadReport(string ProjectType, string UserName, string FacilityName, string sUserRole, string ReportType)
         {
-          
+
             ClientSession.UserName = UserName; //"PHY_1";//UserName.Trim().ToUpper();
             ClientSession.FacilityName = FacilityName;//"1904 N OG AVE";
-            ClientSession.UserRole =sUserRole ;//"Physician";
+            ClientSession.UserRole = sUserRole;//"Physician";
 
             //if (ClientSession.UserName == string.Empty)
             //{
@@ -50,10 +50,11 @@ namespace Acurus.Capella.UI.WebServices
 
             IList<StaticLookup> ReportNameList = new List<StaticLookup>();
             IList<StaticLookup> ApptCurrentProcessList = new List<StaticLookup>();
+            IList<StaticLookup> EncCurrentProcessList = new List<StaticLookup>();
             IList<FacilityLibrary> FacilityList = new List<FacilityLibrary>();
             IList<WorkFlow> CurrentProcessList = new List<WorkFlow>();
             //IList<string> CurrentOwnerList = new List<string>();
-          
+
             IList<StaticLookup> StaticLookUpList = new List<StaticLookup>();
             IList<StaticLookup> UserLookUpList = new List<StaticLookup>();
             IList<StaticLookup> StaticLookUpTINList = new List<StaticLookup>();
@@ -68,21 +69,23 @@ namespace Acurus.Capella.UI.WebServices
             IList<FacilityLibrary> LBatchID = new List<FacilityLibrary>();
             IList<StaticLookup> LUSERACCESS = new List<StaticLookup>();
             HttpContext.Current.Session["ReportClassification"] = null;
-           
-            
+
+
             //ReportNameList = StaticLookupMngr.getStaticLookupByFieldName("EHR_REPORTS", "Sort_Order");
             //ApptCurrentProcessList = StaticLookupMngr.getStaticLookupByFieldName("APPOINTMENTSREPORT");
             StaticLookUpList = StaticLookupMngr.getStaticLookupByFieldName(ProjectType);
             UserLookUpList = StaticLookupMngr.getUserLookupByFieldName(ProjectType, UserName);
-            
+
             // LBatchID = FacilityMngr.GetBatchID(ProjectType);
             StaticLookUpTINList = StaticLookUpList.Where(a => a.Field_Name == "TIN").OrderBy(a => a.Sort_Order).ToList();
-            ReportNameList = StaticLookUpList.Where(a => a.Field_Name == "EHR REPORTS-"+ ProjectType).OrderBy(a => a.Sort_Order).ToList();
+            ReportNameList = StaticLookUpList.Where(a => a.Field_Name == "EHR REPORTS-" + ProjectType).OrderBy(a => a.Sort_Order).ToList();
             if (UserLookUpList.Count() > 0 && UserLookUpList[0].Value != "ALL")
             {
                 ReportNameList = new List<StaticLookup>();
                 ReportNameList = UserLookUpList.ToList();
             }
+            EncCurrentProcessList = StaticLookUpList.Where(a => a.Field_Name == "ENCOUNTERCURRENTPROCESS").ToList();
+            HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"] = EncCurrentProcessList;
             ApptCurrentProcessList = StaticLookUpList.Where(a => a.Field_Name == "APPOINTMENTSREPORT").ToList();
             HttpContext.Current.Session["APPOINTMENTSREPORT"] = ApptCurrentProcessList;
             GenderList = StaticLookUpList.Where(a => a.Field_Name == "GENDER").OrderBy(a => a.Sort_Order).ToList();
@@ -91,12 +94,12 @@ namespace Acurus.Capella.UI.WebServices
             INSURANCESList = StaticLookUpList.Where(a => a.Field_Name == "INSURANCES").OrderBy(a => a.Sort_Order).ToList();
             LCarrier = StaticLookUpList.Where(a => a.Field_Name == "ELIGIBILITY_VERIFICATION_PAYER").OrderBy(a => a.Sort_Order).ToList();
             LMEASURES = StaticLookUpList.Where(a => a.Field_Name == "MACRA_MEASURES").OrderBy(a => a.Sort_Order).ToList();
-            HttpContext.Current.Session["ReportClassification"] = StaticLookUpList.Where(a => a.Field_Name == "REPORT CLASIFICATION").OrderBy(a => a.Sort_Order).ToList();            
+            HttpContext.Current.Session["ReportClassification"] = StaticLookUpList.Where(a => a.Field_Name == "REPORT CLASIFICATION").OrderBy(a => a.Sort_Order).ToList();
             offcList = StaticLookUpList.Where(a => a.Field_Name == "OFFICE MANGER SUMMARY REPORT").OrderBy(a => a.Sort_Order).ToList();
             HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"] = offcList;
-            ICDList =StaticLookUpList.Where(a => a.Field_Name == "ICD DIFFERENCE").OrderBy(a => a.Sort_Order).ToList();
+            ICDList = StaticLookUpList.Where(a => a.Field_Name == "ICD DIFFERENCE").OrderBy(a => a.Sort_Order).ToList();
             HttpContext.Current.Session["ICDDIFFERENCE"] = ICDList;
-            LUSERACCESS = StaticLookUpList.Where(a => a.Field_Name == "USER-ACCESS-"+ ProjectType).OrderBy(a => a.Sort_Order).ToList();
+            LUSERACCESS = StaticLookUpList.Where(a => a.Field_Name == "USER-ACCESS-" + ProjectType).OrderBy(a => a.Sort_Order).ToList();
             //HttpContext.Current.Session["ICDDIFFERENCE"] = ICDList;
 
             string sApptCPName = string.Empty;
@@ -104,9 +107,14 @@ namespace Acurus.Capella.UI.WebServices
             {
                 sApptCPName += "'" + ApptCurrentProcessList[iCurr].Value + "',";
             }
+            string sEncCPName = string.Empty;
+            for (int iCurr = 0; iCurr < EncCurrentProcessList.Count(); iCurr++)
+            {
+                sEncCPName += "'" + EncCurrentProcessList[iCurr].Value + "',";
+            }
             string sFacilityName = ClientSession.FacilityName;
             FacilityList = FacilityMngr.GetFacilityList(ProjectType);
-           // FacilityList = FacilityMngr.GetFacilityList();
+            // FacilityList = FacilityMngr.GetFacilityList();
             //pending 
             FillPhysicianUser PhyUserList = PhysicianMngr.GetPhysicianandUser(true, sFacilityName, ProjectType, ReportType);
             FillPhysicianUser AllPhyUserList = PhysicianMngr.GetPhysicianandUser(false, string.Empty, ProjectType, ReportType);
@@ -114,9 +122,9 @@ namespace Acurus.Capella.UI.WebServices
             //comments by balaji
             TECHNICIANphylist = PhysicianMngr.GetPhysicianList(ProjectType);
 
-            IList<MachineTechnicianLibrary> MachineTechnicianList = new List<MachineTechnicianLibrary>();            
+            IList<MachineTechnicianLibrary> MachineTechnicianList = new List<MachineTechnicianLibrary>();
             MachineTechnicianLibraryManager mTmgr = new MachineTechnicianLibraryManager();
-            MachineTechnicianList = mTmgr.getMachineTechnicianLibrary(ProjectType);            
+            MachineTechnicianList = mTmgr.getMachineTechnicianLibrary(ProjectType);
             //FillPhysicianUser PhyUserList = PhysicianMngr.GetPhysicianandUser(true, sFacilityName);
             //FillPhysicianUser AllPhyUserList = PhysicianMngr.GetPhysicianandUser(false, string.Empty);
 
@@ -128,20 +136,20 @@ namespace Acurus.Capella.UI.WebServices
             //        CurrentOwnerList.Add(UserElement.Attribute("User_Name").Value);
             //    }
             //}
-            IList<User> userlist = new List<User>();         
+            IList<User> userlist = new List<User>();
             UserManager usermgr = new UserManager();
             userlist = usermgr.getCurrentProcessList(ProjectType, FacilityName);
             var CurrentOwnerList = userlist.Select(h => new { h.user_name }).ToList();
             // CurrentOwnerList = 
 
-             //CurrentProcessList = EncounterMngr.GetWorkFlowMapListForReports();
+            //CurrentProcessList = EncounterMngr.GetWorkFlowMapListForReports();
 
-             //comments by balaji 2018-03-08
-             //CurrentProcessList = EncounterMngr.GetWorkFlowMapListForReports(ProjectType);
+            //comments by balaji 2018-03-08
+            //CurrentProcessList = EncounterMngr.GetWorkFlowMapListForReports(ProjectType);
 
             //IList<FacilityLibrary> PatientSeenFacilityName = FacilityMngr.GetFacilityNameByFacilityType();
-             IList<FacilityLibrary> PatientSeenFacilityName = FacilityList.Where(e => e.Fac_Type == "HOME_VISIT").ToList();
-             //IList<FacilityLibrary> PatientSeenFacilityName =FacilityList.whw
+            IList<FacilityLibrary> PatientSeenFacilityName = FacilityList.Where(e => e.Fac_Type == "HOME_VISIT").ToList();
+            //IList<FacilityLibrary> PatientSeenFacilityName =FacilityList.whw
 
             string sPSFacilityList = string.Empty;
 
@@ -151,13 +159,13 @@ namespace Acurus.Capella.UI.WebServices
             }
             //string connectionString = string.Empty;
             string[] conString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + ProjectType.ToUpper()].ToString().Split(';');
-           
-            //string sProjectType = System.Configuration.ConfigurationManager.AppSettings["ProjectType"].ToString();
-            string sBIRTReportUrl = string.Empty;          
-                sBIRTReportUrl = System.Configuration.ConfigurationManager.AppSettings["BIRTReportUrl_" + ProjectType].ToString() + "CAPELLA_" + ProjectType;
 
-                string sBIRTHTTPUrl = string.Empty;
-                sBIRTHTTPUrl = System.Configuration.ConfigurationManager.AppSettings["BIRTReportUrl_HTTP"].ToString();
+            //string sProjectType = System.Configuration.ConfigurationManager.AppSettings["ProjectType"].ToString();
+            string sBIRTReportUrl = string.Empty;
+            sBIRTReportUrl = System.Configuration.ConfigurationManager.AppSettings["BIRTReportUrl_" + ProjectType].ToString() + "CAPELLA_" + ProjectType;
+
+            string sBIRTHTTPUrl = string.Empty;
+            sBIRTHTTPUrl = System.Configuration.ConfigurationManager.AppSettings["BIRTReportUrl_HTTP"].ToString();
 
             NHibernate.Cfg.Configuration cfg = new NHibernate.Cfg.Configuration().Configure();
             //string[] conString = cfg.GetProperty(NHibernate.Cfg.Environment.ConnectionString).ToString().Split(';');
@@ -201,7 +209,7 @@ namespace Acurus.Capella.UI.WebServices
             string sodaPassword = sPassword;
             string sDBConnection = "&odaURL=" + sodaURL + "&odaUser=" + sodaUser + "&odaPassword=" + sodaPassword;
 
-            var result = new { ReportNameList = ReportNameList, FacilityList = FacilityList, PhysicianList = PhyUserList.PhyList, AllPhysicianList = AllPhyUserList.PhyList, FacilityName = sFacilityName, UserRole = ClientSession.UserRole, UserID = ClientSession.PhysicianId, UserName = ClientSession.UserName, CurrentOwnerList = CurrentOwnerList, CurrentProcessList = CurrentProcessList, BIRTUrl = sBIRTReportUrl, DBConnection = sDBConnection, sPSFacilityList = sPSFacilityList.TrimEnd(','), ApptCurrentProcessList = sApptCPName.TrimEnd(','), Gender = GenderList, Age = AGEList, Year = YEARList, Insurance = INSURANCESList, MapTinGroupList = StaticLookUpTINList, MachineTECHNICIAN = MachineTechnicianList, TECHNICIAN = TECHNICIANphylist, Carrier = LCarrier, Measure = LMEASURES, BIRTHTTPUrl = sBIRTHTTPUrl, USERACCESS = LUSERACCESS }; //, 
+            var result = new { ReportNameList = ReportNameList, FacilityList = FacilityList, PhysicianList = PhyUserList.PhyList, AllPhysicianList = AllPhyUserList.PhyList, FacilityName = sFacilityName, UserRole = ClientSession.UserRole, UserID = ClientSession.PhysicianId, UserName = ClientSession.UserName, CurrentOwnerList = CurrentOwnerList, CurrentProcessList = CurrentProcessList, BIRTUrl = sBIRTReportUrl, DBConnection = sDBConnection, sPSFacilityList = sPSFacilityList.TrimEnd(','), ApptCurrentProcessList = sApptCPName.TrimEnd(','), EncCurrentProcessList = sEncCPName.TrimEnd(','), Gender = GenderList, Age = AGEList, Year = YEARList, Insurance = INSURANCESList, MapTinGroupList = StaticLookUpTINList, MachineTECHNICIAN = MachineTechnicianList, TECHNICIAN = TECHNICIANphylist, Carrier = LCarrier, Measure = LMEASURES, BIRTHTTPUrl = sBIRTHTTPUrl, USERACCESS = LUSERACCESS }; //, 
             return JsonConvert.SerializeObject(result);
         }
         [WebMethod(EnableSession = true)]
@@ -234,7 +242,7 @@ namespace Acurus.Capella.UI.WebServices
             var result = new { BatchIDValList = lst };
             return JsonConvert.SerializeObject(result);
         }
-          [WebMethod(EnableSession = true)]
+        [WebMethod(EnableSession = true)]
         public string GetPhysicianByTIN(string ProjectType, string tin)
         {
 
@@ -250,7 +258,7 @@ namespace Acurus.Capella.UI.WebServices
             return JsonConvert.SerializeObject(result);
         }
         [WebMethod(EnableSession = true)]
-        public string GetPatientDetailsByTokens(string text_searched, string account_status, string patient_status, string human_type,string ProjectType,string UserCarrier)
+        public string GetPatientDetailsByTokens(string text_searched, string account_status, string patient_status, string human_type, string ProjectType, string UserCarrier)
         {
             //if (ClientSession.UserName == string.Empty)
             //{
@@ -389,7 +397,7 @@ namespace Acurus.Capella.UI.WebServices
             return jsonString;
         }
         [WebMethod(EnableSession = true)]
-        public string GetHumanDetails(ulong HumanID,string ProjectType)
+        public string GetHumanDetails(ulong HumanID, string ProjectType)
         {
             //if (ClientSession.UserName == string.Empty)
             //{
@@ -399,7 +407,7 @@ namespace Acurus.Capella.UI.WebServices
             //    return "Session Expired";
             //}
             HumanManager humanMngr = new HumanManager();
-           // Human selectedPatient = humanMngr.GetHumanFromHumanID(HumanID);
+            // Human selectedPatient = humanMngr.GetHumanFromHumanID(HumanID);
             Human selectedPatient = humanMngr.GetHumanFromHumanID(HumanID, ProjectType);
             //PatientInsuredPlanManager InsPlanMngr = new PatientInsuredPlanManager();
             string policy_holder_id = "";//InsPlanMngr.GetPolicyHolderIdFromHumanId(HumanID);
@@ -449,7 +457,7 @@ namespace Acurus.Capella.UI.WebServices
             ProcUserManager Prmgr = new ProcUserManager();
             IList<ProcUser> lstProcess = new List<ProcUser>();
             //lstProcess = Prmgr.GetProcUserList(CurrentProcess);
-            lstProcess = Prmgr.GetProcUserList(CurrentProcess,ProjectType);
+            lstProcess = Prmgr.GetProcUserList(CurrentProcess, ProjectType);
             var vusername = lstProcess.Select(a => a.User_Name).ToList();
             string json = new JavaScriptSerializer().Serialize(vusername);
             jsons = "{\"CurrentOwner\" :" + json + " }";
@@ -471,7 +479,7 @@ namespace Acurus.Capella.UI.WebServices
             {
                 IList<User> userlist = new List<User>();
                 UserManager usermgr = new UserManager();
-                userlist = usermgr.getCurrentProcessList(ProjectType, sFacilityName);              
+                userlist = usermgr.getCurrentProcessList(ProjectType, sFacilityName);
                 var result = new { PhysicianList = userlist.Select(h => new { h.user_name }).ToList() };
                 return JsonConvert.SerializeObject(result);
             }
@@ -480,20 +488,30 @@ namespace Acurus.Capella.UI.WebServices
                 FillPhysicianUser PhyUserList = PhysicianMngr.GetPhysicianandUser(true, sFacilityName, ProjectType, ReportType);
                 var result = new { PhysicianList = PhyUserList.PhyList };
                 return JsonConvert.SerializeObject(result);
-            }             
+            }
             else
             {
                 FillPhysicianUser PhyUserList = PhysicianMngr.GetPhysicianandUser(true, sFacilityName, ProjectType, ReportType);
                 var result = new { PhysicianList = PhyUserList.PhyList };
                 return JsonConvert.SerializeObject(result);
             }
-                                           
+
+        }
+        [WebMethod(EnableSession = true)]
+        public string InActivePhysicaianNameList(string sFacilityName, string ProjectType, string ReportType, bool bFacilityBasis)
+        {
+            PhysicianManager PhysicianMngr = new PhysicianManager();
+
+            FillPhysicianUser PhyUserList = PhysicianMngr.GetInActivePhysicianandUser(bFacilityBasis, sFacilityName, ProjectType, ReportType);
+            var result = new { PhysicianList = PhyUserList.PhyList };
+            return JsonConvert.SerializeObject(result);
+
         }
 
         [WebMethod(EnableSession = true)]
         public string ReportClassification(string sReportName)
         {
-           
+
             StaticLookupManager StaticLookupMngr = new StaticLookupManager();
             IList<StaticLookup> ClassificationList = new List<StaticLookup>();
             IList<StaticLookup> sessionclassificationList = new List<StaticLookup>();
@@ -503,13 +521,13 @@ namespace Acurus.Capella.UI.WebServices
             }
             if (sReportName == "DCP_Group_Classification_Report")
             {
-                ClassificationList = sessionclassificationList.Where(c => c.Value == "GROUP CLASIFICATION").ToList();                
+                ClassificationList = sessionclassificationList.Where(c => c.Value == "GROUP CLASIFICATION").ToList();
             }
             else if (sReportName == "DCP_Patient_Classification_Report")
             {
-                ClassificationList = sessionclassificationList.Where(c => c.Value == "SUMMARY REPORT" || c.Value == "SUM_DET REPORT").ToList();                
+                ClassificationList = sessionclassificationList.Where(c => c.Value == "SUMMARY REPORT" || c.Value == "SUM_DET REPORT").ToList();
             }
-           
+
             var result = new { ClassificationList = ClassificationList };
             return JsonConvert.SerializeObject(result);
         }
@@ -529,7 +547,10 @@ namespace Acurus.Capella.UI.WebServices
             {
                 sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["APPOINTMENTSREPORT"]);
             }
-            
+            if (sReportName == "ENCOUNTERREPORT" && HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"] != null)
+            {
+                sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"]);
+            }
             //if (sReportName == "Office_Manager_Summary_Report")
             //{
             //    IList<User> userlist = new List<User>();
@@ -567,7 +588,7 @@ namespace Acurus.Capella.UI.WebServices
             PhysicianPOVManager pvMngr = new PhysicianPOVManager();
             IList<PhysicianPOV> lstPOV = new List<PhysicianPOV>();
             lstPOV = pvMngr.GetPhysicianPOV(ProjectType);
-            var result = new { LPOV = lstPOV };           
+            var result = new { LPOV = lstPOV };
             return JsonConvert.SerializeObject(result);
 
 
@@ -587,7 +608,7 @@ namespace Acurus.Capella.UI.WebServices
         }
 
         [WebMethod]
-        public string GetAssignedTo(string chkshowall, string facility,string ProjectType)
+        public string GetAssignedTo(string chkshowall, string facility, string ProjectType)
         {
             IList<User> userlist = new List<User>();
             UserManager usermgr = new UserManager();
@@ -597,7 +618,7 @@ namespace Acurus.Capella.UI.WebServices
                 userlist = usermgr.MapPhysicianUserListForFacility(facility, ProjectType);
             else
                 userlist = usermgr.MapPhysicianUserListForFacility("SHOW ALL", ProjectType);
-                 
+
             var result = new { AssignedTo = userlist };
             return JsonConvert.SerializeObject(result);
         }
@@ -607,7 +628,7 @@ namespace Acurus.Capella.UI.WebServices
             //string[] FacilityList;
             string DefaultFacility = string.Empty;
             IList<User> userlist = new List<User>();
-             IList<ActivityLog>  activitylist = new List<ActivityLog>();
+            IList<ActivityLog> activitylist = new List<ActivityLog>();
             UserManager usermgr = new UserManager();
             ActivityLogManager mgr = new ActivityLogManager();
             if (efax == "sent")
@@ -616,7 +637,7 @@ namespace Acurus.Capella.UI.WebServices
                 //userlist = usermgr.EfaxUser(DefaultFacility, ProjectType);
                 activitylist = mgr.getActivityLog(ProjectType);
                 //FacilityList = DefaultFacility.Split('$'); user = userlist, 
-               
+
                 userlist = usermgr.EfaxUser(facility, ProjectType);
             }
             else if (efax == "Received")
@@ -630,11 +651,11 @@ namespace Acurus.Capella.UI.WebServices
 
         [WebMethod]
         public string funEfaxsentby(string ProjectType, string facility)
-        {                      
-            IList<User> userlist = new List<User>();           
-            UserManager usermgr = new UserManager();                  
-                userlist = usermgr.EfaxUser(facility, ProjectType);
-                         
+        {
+            IList<User> userlist = new List<User>();
+            UserManager usermgr = new UserManager();
+            userlist = usermgr.EfaxUser(facility, ProjectType);
+
             var result = new { user = userlist };
             return JsonConvert.SerializeObject(result);
         }
@@ -646,7 +667,7 @@ namespace Acurus.Capella.UI.WebServices
             UserManager usermgr = new UserManager();
             userlist = usermgr.getCurrentProcessList(ProjectType, sFacilityName);
             var CurrentOwnerList = userlist.Select(h => new { h.user_name }).ToList();
-           var result = new {CurrentOwnerList = CurrentOwnerList }; 
+            var result = new { CurrentOwnerList = CurrentOwnerList };
             return JsonConvert.SerializeObject(result);
         }
     }
