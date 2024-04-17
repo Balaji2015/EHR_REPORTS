@@ -59,7 +59,8 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                     con.Open();
                      string query =string.Empty;
                      if (bFacilityBasis == false)
-                         query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'A' and u.Legal_Org='" + sApplication + "' order by p.Physician_Last_Name asc";
+                        //query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'A' and u.Legal_Org='" + sApplication + "'  order by p.Physician_Last_Name asc";
+                          query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'A' and u.Legal_Org='" + sApplication + "' and u.Role not in ('Technician','Machine')  order by p.Physician_Last_Name asc";
                      else
                      {
                          if (ReportType == "outstanding_orders_report")
@@ -121,7 +122,8 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                     con.Open();
                     string query = string.Empty;
                     if (bFacilityBasis == false)
-                        query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'D' and u.Legal_Org='" + sApplication + "' order by p.Physician_Last_Name asc";
+                        query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'D' and u.Legal_Org='" + sApplication + "' and u.Role not in ('Technician','Machine') order by p.Physician_Last_Name asc";
+                    //query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'D' and u.Legal_Org='" + sApplication + "' order by p.Physician_Last_Name asc";
                     else
                     {
                         if (ReportType == "outstanding_orders_report")
