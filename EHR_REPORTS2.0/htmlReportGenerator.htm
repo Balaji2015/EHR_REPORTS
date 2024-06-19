@@ -650,7 +650,7 @@
     </div>
     <!--CAP-2181-->
     <script>
-        ["jsMessage.js", "JSReport.js"].forEach(script => document.write(`<script src="JScripts/${script}?version=${sessionStorage.getItem("ScriptVersion")}"><\/script>`));
+        ["jsMessage.js", "JSReport.js"].forEach(script => document.write(`<script src="JScripts/${script}?version=${sessionStorage.getItem("ScriptVersion").split('|')[0].trim() }"><\/script>`));
     </script>
     <!--<script src="JScripts/jsMessage.js?v=v102.0"></script>
     <script src="JScripts/JSReport.js?v=v102.0"></script>-->
