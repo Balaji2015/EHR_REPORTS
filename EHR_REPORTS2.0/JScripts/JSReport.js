@@ -1815,22 +1815,30 @@ function Report_Click(event) {
             PlanName = $("#sltInsurancePlan option:selected").val();
         }
         var wishcurrentlist = ApptCurrentProcessList;
-        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
-            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+        //if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        //    if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
 
+        //        wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
+        //    }
+        //    else {
+        //        wishcurrentlist = '%25'
+        //    }
+        //}
+        //else if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        //    wishcurrentlist = EncCurrentProcessList;
+        //    if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+
+        //        wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
+        //    }
+        //}
+
+        if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName != "APPOINTMENT_REFERRAL_REPORT") {
+            wishcurrentlist = ApptCurrentProcessList;
+            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
                 wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
             }
-            else {
-                wishcurrentlist = '%25'
-            }
         }
-        else if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
-            wishcurrentlist = EncCurrentProcessList;
-            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
 
-                wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
-            }
-        }
 
         var PCPID = "%25";
         var IsActive;
@@ -1846,15 +1854,26 @@ function Report_Click(event) {
         else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
             sfuture = 'Y';
         }
-        var Encountercurrentlist = '%25';
-        if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+        //var Encountercurrentlist = '%25';
+        //if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
 
-            Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
+        //    Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
+        //}
+        var vEncountercurrentlist = '%25';
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+                vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
+            }
+            else {
+                vEncountercurrentlist = EncCurrentProcessList;
+            }
         }
+
         debugger;
         if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
             debugger
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+            //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + vEncountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
         }
         else
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&IsActive=" + IsActive + "&__title=" + sReportName;
@@ -1875,14 +1894,26 @@ function Report_Click(event) {
         } else {
             IsActive = "Y"
         }
-        var Encountercurrentlist = '%25';
-        if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+        //var Encountercurrentlist = '%25';
+        //if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
 
-            Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
+        //    Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
+        //}
+        var vEncountercurrentlist = '%25';
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+
+                vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
+            }
+            else {
+                vEncountercurrentlist = EncCurrentProcessList;
+            }
         }
+
         if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
             debugger
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+            //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + vEncountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
         }
         else
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
