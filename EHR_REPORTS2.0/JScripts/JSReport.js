@@ -1547,8 +1547,10 @@ function Report_Click(event) {
         pPhysician = "Physician Name: " + $("#sltPhysician option:selected").text();
     }
 
-    var senPhysicianID = "%25";    
-    if (parseInt($("#sltencPhysician option:selected").val() != null) && parseInt($("#sltencPhysician option:selected").val()) > 0) {    
+    var senPhysicianID = "%25"; 
+    //CAP-2217
+    //if (parseInt($("#sltencPhysician option:selected").val() != null) && parseInt($("#sltencPhysician option:selected").val()) > 0) {    
+    if ($("#sltencPhysician option:selected").val() != undefined && $("#sltencPhysician option:selected").val() != 0) {
         senPhysicianID = $("#sltencPhysician option:selected").val();
     }
 
