@@ -1547,8 +1547,8 @@ function Report_Click(event) {
         pPhysician = "Physician Name: " + $("#sltPhysician option:selected").text();
     }
 
-    var senPhysicianID = "%25";
-    if (parseInt($("#sltencPhysician option:selected").val() != null) && parseInt($("#sltencPhysician option:selected").val()) > 0) {
+    var senPhysicianID = "%25";    
+    if (parseInt($("#sltencPhysician option:selected").val() != null) && parseInt($("#sltencPhysician option:selected").val()) > 0) {    
         senPhysicianID = $("#sltencPhysician option:selected").val();
     }
 
@@ -1864,9 +1864,9 @@ function Report_Click(event) {
             if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
                 vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
             }
-            else {
-                vEncountercurrentlist = EncCurrentProcessList;
-            }
+            //else {
+            //    vEncountercurrentlist = EncCurrentProcessList;
+            //}
         }
 
         debugger;
@@ -1905,9 +1905,9 @@ function Report_Click(event) {
 
                 vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
             }
-            else {
-                vEncountercurrentlist = EncCurrentProcessList;
-            }
+            //else {
+            //    vEncountercurrentlist = EncCurrentProcessList;
+            //}
         }
 
         if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
