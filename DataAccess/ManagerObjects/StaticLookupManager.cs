@@ -14,6 +14,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
         //IList<StaticLookup> getStaticLookupByFieldName(string Field_Name);
         IList<StaticLookup> getStaticLookupByFieldName(string sApplication);
         IList<StaticLookup> getUserLookupByFieldName(string sApplication, string Username);
+        IList<StaticLookup> GetlistStaticLookupByFieldName(string sApplication, string FieldName);
     }
     public partial class StaticLookupManager : ManagerBase<StaticLookup, ulong>, IStaticLookupManager
     {
@@ -41,7 +42,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
             }
             return staticList;
         }
-        
+
         //public IList<StaticLookup> getStaticLookupByFieldName(string Field_Name)
         //{
         //    //ISession iMySession = NHibernateSessionManager.Instance.CreateISession();
@@ -55,6 +56,48 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
         //    }
         //    return staticList;
         //}
+        public IList<StaticLookup> GetlistStaticLookupByFieldName(string sApplication,string FieldName)
+        {
+            IList<StaticLookup> staticList = new List<StaticLookup>();
+
+            string connectionString = string.Empty;
+            connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + sApplication.ToUpper()].ToString();
+            try
+            {
+                using (MySqlConnection con = new MySqlConnection(connectionString))
+                {
+                    con.Open();                   
+                    string query = "select Static_Lookup_Id, Field_Name, Value, Description, Sort_Order, Default_Value, Doc_Type, Doc_Sub_Type from Static_Lookup where field_name = '" + FieldName + "' order by Sort_Order ";
+
+                    using (MySqlCommand cmd = new MySqlCommand(query, con))
+                    {
+                        cmd.CommandText = query;
+                        cmd.CommandType = System.Data.CommandType.Text;
+                        try
+                        {
+                            MySqlDataReader objReader = cmd.ExecuteReader();
+                            while (objReader.Read())
+                            {
+                                StaticLookup st = new StaticLookup();
+                                st.Field_Name = Convert.ToString(objReader["Field_Name"]);
+                                st.Value = Convert.ToString(objReader["Value"]);
+                                st.Description = Convert.ToString(objReader["Description"]);
+                                staticList.Add(st);
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            throw;
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw;
+            }
+            return staticList;
+        }
         public IList<StaticLookup> getStaticLookupByFieldName(string sApplication)
         {
             IList<StaticLookup> staticList = new List<StaticLookup>();

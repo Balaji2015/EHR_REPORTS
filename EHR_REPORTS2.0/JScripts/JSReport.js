@@ -2226,6 +2226,7 @@ $(document).ready(function () {
 
     //var UserNames = "PHY_7";
     //ProjectType = "CMG";
+    ////ProjectType = "WC";
     ////ProjectType = "WISH_TEST";
     ////var UserNames = "phy_Well";
     ////ProjectType = "CAREPOINTE";
@@ -3774,6 +3775,8 @@ function slGroupChange() {
 }
 function FunReportCurrent(sReportName, facil) {
     //var facil = $("#sltFacility option:selected").val();
+    //url: "WebServices/ReportService.asmx /GetReportCurrentProcess",
+    StartLoadingImage();
     $.ajax({
         type: "POST",
         url: "WebServices/ReportService.asmx/ReportCurrentProcess",
@@ -3784,13 +3787,13 @@ function FunReportCurrent(sReportName, facil) {
             "ProjectType": ProjectType,
         }),
         datatype: "json",
-        success: function success(data) {
-            //
+        success: function success(data) {            
             var ReportLoadList = JSON.parse(data.d);
             CurrentProcessList = ReportLoadList.CurrentProcessList;
             $("#sltCurrentProcess option").remove();
             sAllCurrentProcess = "";
             $("#sltCurrentProcess").append('<option value="' + '0' + '">' + "--Select Current Process --" + '</option>');
+            debugger;
             for (i = 0; i < CurrentProcessList.length; i++) {
                 var arrCPName = CurrentProcessList[i].Description;
                 $("#sltCurrentProcess").append('<option value="' + arrCPName + '">' + arrCPName + '</option>');
@@ -3810,6 +3813,7 @@ function FunReportCurrent(sReportName, facil) {
             //}
 
             sAllCurrentProcess = sAllCurrentProcess.slice(0, -1);
+            StopLoadingImage();
 
         },
         error: function onerror(xhr) {

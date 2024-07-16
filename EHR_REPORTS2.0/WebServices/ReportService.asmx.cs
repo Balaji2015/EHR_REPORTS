@@ -531,9 +531,39 @@ namespace Acurus.Capella.UI.WebServices
             var result = new { ClassificationList = ClassificationList };
             return JsonConvert.SerializeObject(result);
         }
+        //[WebMethod(EnableSession = true)]
+        //public string ReportCurrentProcess(string sReportName, string facility, string ProjectType)
+        //{
+        //    IList<StaticLookup> sessionProcess = new List<StaticLookup>();
+        //    if (sReportName == "Icd_Difference_Report" || sReportName == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || sReportName == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT" && HttpContext.Current.Session["ICDDIFFERENCE"] != null)
+        //    {
+        //        sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ICDDIFFERENCE"]);
+        //    }
+        //    if (sReportName == "Office_Manager_Summary_Report" && HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"] != null)
+        //    {
+        //        sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"]);
+        //    }
+        //    if (sReportName == "Appointment_Report" && HttpContext.Current.Session["APPOINTMENTSREPORT"] != null)
+        //    {
+        //        sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["APPOINTMENTSREPORT"]);
+        //    }
+        //    if (sReportName == "ENCOUNTERREPORT" && HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"] != null)
+        //    {
+        //        sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"]);
+        //    }
+        //    //if (sReportName == "Office_Manager_Summary_Report")
+        //    //{
+        //    //    IList<User> userlist = new List<User>();
+        //    //    UserManager usermgr = new UserManager();
+        //    //    userlist = usermgr.getCurrentProcessList(ProjectType, facility);
+        //    //    var CurrentOwnerList = userlist.Select(h => new { h.user_name }).ToList();
+        //    //}
+        //    var result = new { CurrentProcessList = sessionProcess };
+        //    return JsonConvert.SerializeObject(result);
+        //}
         [WebMethod(EnableSession = true)]
         public string ReportCurrentProcess(string sReportName, string facility, string ProjectType)
-        {
+        {            
             IList<StaticLookup> sessionProcess = new List<StaticLookup>();
             if (sReportName == "Icd_Difference_Report" || sReportName == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || sReportName == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT" && HttpContext.Current.Session["ICDDIFFERENCE"] != null)
             {
@@ -543,21 +573,20 @@ namespace Acurus.Capella.UI.WebServices
             {
                 sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"]);
             }
-            if (sReportName == "Appointment_Report" && HttpContext.Current.Session["APPOINTMENTSREPORT"] != null)
+            
+            if (sReportName == "Appointment_Report")
             {
-                sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["APPOINTMENTSREPORT"]);
+                StaticLookupManager StaticLookupMngr = new StaticLookupManager();
+                sessionProcess = StaticLookupMngr.GetlistStaticLookupByFieldName(ProjectType, "APPOINTMENTSREPORT");
+                //sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["APPOINTMENTSREPORT"]);
             }
-            if (sReportName == "ENCOUNTERREPORT" && HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"] != null)
+            if (sReportName == "ENCOUNTERREPORT")
             {
-                sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"]);
+                //sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"]);
+                StaticLookupManager StaticLookupMngr = new StaticLookupManager();
+                sessionProcess = StaticLookupMngr.GetlistStaticLookupByFieldName(ProjectType, "ENCOUNTERCURRENTPROCESS");
             }
-            //if (sReportName == "Office_Manager_Summary_Report")
-            //{
-            //    IList<User> userlist = new List<User>();
-            //    UserManager usermgr = new UserManager();
-            //    userlist = usermgr.getCurrentProcessList(ProjectType, facility);
-            //    var CurrentOwnerList = userlist.Select(h => new { h.user_name }).ToList();
-            //}
+           
             var result = new { CurrentProcessList = sessionProcess };
             return JsonConvert.SerializeObject(result);
         }
