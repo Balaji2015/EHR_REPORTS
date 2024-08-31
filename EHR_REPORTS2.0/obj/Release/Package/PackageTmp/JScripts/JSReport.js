@@ -38,6 +38,7 @@ var Carrier;
 var CurrentOwnerList;
 var CurrentProcessList;
 var ApptCurrentProcessList;
+var EncCurrentProcessList;
 var sAllCurrentProcess;
 var FacilityName;
 var FacilityName2;
@@ -59,6 +60,8 @@ var subProjectType = "WC"
 var legal_org;
 var UserCarrier;
 var USERACCESS;
+var RWTYear;
+var RWTYearList = [];
 //function RadWindowClose() {
 //    var oWindow = null;
 //    if (window.radWindow)
@@ -426,6 +429,7 @@ function Date_Change() {
 }
 function Report_Type() {
     ClearAlert();
+    debugger;
     $(".clyeartx").css({ "display": "none" });
     $(".clyear").css({ "display": "none" });
     $("#appyeartx").removeClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
@@ -434,7 +438,7 @@ function Report_Type() {
     $(".currentprocess").css({ "display": "none" });
     $(".currentowner").css({ "display": "none" });
     $(".Insplan").css({ "display": "none" });
-    
+
     $("#iReportFrame").attr("src", "about:blank");
     $('#dtpFromDate')[0].value = date;
     $('#dtpToDate')[0].value = date;
@@ -445,6 +449,7 @@ function Report_Type() {
     $('#sltReportFor option[value="0"]').prop("selected", true);
     $("#chkIncludeVisit")[0].checked = false;
     $("#chkShowActive")[0].checked = false;
+    $("#chkInActive")[0].checked = false;
 
     $('#txtPatientSearch').val('');
     $("#txtPatientSearch").css("color", "black").attr({ "data-human-id": "0", "data-human-details": "" });
@@ -501,7 +506,8 @@ function Report_Type() {
             $('#sltPhysician option[value="' + sCurrPhyId + '"]').prop("selected", true);
         }
     }
-    if (report_type == "Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT") {
+    debugger;
+    if (report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
         $(".app").css({ "display": "block" });
         $(".comapp").css({ "display": "block" });
         $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -510,7 +516,7 @@ function Report_Type() {
         $("#app4").addClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
         $("#app5").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
 
-
+        $("input[name='optradio'][value='Current']").prop('checked', true);
         $("#dtpFromDate").prop("disabled", true);
         $("#dtpToDate").prop("disabled", true);
 
@@ -570,6 +576,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -677,6 +684,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -769,6 +777,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -800,7 +809,7 @@ function Report_Type() {
             $("#f4").addClass("col-xs-8 col-sm-8 col-md-8 col-lg-8");
         }
     }
-    if (report_type == "Audit_Log_Report" || report_type == "Coders_Report" || report_type == "Transportation_Report" || report_type == "outstanding_orders_report" || report_type == "test_performed_report" || report_type == "APPOINTMENTS_SCHEDULED_REPORT" || report_type == "efax_report" || report_type == "efax_received_report" || report_type == "OPEN_CHARTS_DUE_FOR_ARCHIVING_PHY_Q_REPORT" || report_type == "OPEN_CHARTS_DUE_FOR_ARCHIVING_MA_REPORT" || report_type == "Task_Status_Report" || report_type == "Copay_Report" || report_type == "Patient_Financial_Statement_Report") {
+    if (report_type == "Audit_Log_Report" || report_type == "Coders_Report" || report_type == "Transportation_Report" || report_type == "outstanding_orders_report" || report_type == "test_performed_report" || report_type == "APPOINTMENTS_SCHEDULED_REPORT" || report_type == "efax_report" || report_type == "efax_received_report" || report_type == "OPEN_CHARTS_DUE_FOR_ARCHIVING_PHY_Q_REPORT" || report_type == "OPEN_CHARTS_DUE_FOR_ARCHIVING_MA_REPORT" || report_type == "Task_Status_Report" || report_type == "Copay_Report" || report_type == "Block_Calendar_Report" || report_type == "Patient_Financial_Statement_Report") {
         $(".Task").css({ "display": "none" });
         $('.report_batch').css("display", "none");
         $('#divReport').css("display", "block");
@@ -817,6 +826,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -835,7 +845,7 @@ function Report_Type() {
             $(".orderby").css({ "display": "none" });
             $(".SortOrder").css({ "display": "none" });
         }
-        if (report_type == "Coders_Report" || report_type == "test_performed_report" || report_type == "APPOINTMENTS_SCHEDULED_REPORT" || report_type == "OPEN_CHARTS_DUE_FOR_ARCHIVING_PHY_Q_REPORT" || report_type == "Copay_Report") {
+        if (report_type == "Coders_Report" || report_type == "test_performed_report" || report_type == "APPOINTMENTS_SCHEDULED_REPORT" || report_type == "OPEN_CHARTS_DUE_FOR_ARCHIVING_PHY_Q_REPORT" || report_type == "Copay_Report" || report_type == "Block_Calendar_Report") {
             $(".facility").css({ "display": "block" });
             $(".facility").attr("disabled", false);
             $(".physician").css({ "display": "block" });
@@ -859,8 +869,8 @@ function Report_Type() {
 
         }
         if (report_type == "efax_report") {
-
-            $(".Efax").css({ "display": "block", "padding-bottom": "3px" });
+            debugger;
+            $(".Efax").css({ "display": "none", "padding-bottom": "3px" });
             $("#f16").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
             $("#f17").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
             $("#f18").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -933,7 +943,7 @@ function Report_Type() {
                 $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         }
     }
-    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT") {
+    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT") {
         $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         //Facility();
         $(".app1").css({ "display": "block" });
@@ -945,6 +955,10 @@ function Report_Type() {
         $(".facility").css({ "display": "block" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "block" });
+        $(".physicianActive").css({ "display": "none" });
+        if (report_type == "Appointment_Report") {
+            $(".physicianActive").css({ "display": "block" });
+        }
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -971,23 +985,28 @@ function Report_Type() {
             $(".stageFor").css({ "display": "block" });
             $(".stageFor").attr("disabled", true);
             $(".patientname").css({ "display": "none" });
+            $(".Ephysician").css({ "display": "none" });
             $(".app1").css({ "display": "none" });
             var e = new Date();
             $('#dtpFromDate')[0].value = "01-Jan-" + e.getFullYear();
 
             $(".stagetinFor").css({ "display": "block" });
+            $(".physicianActive").css({ "display": "none" });
         }
         if (report_type == "CPT_Report") {
-            
+            $(".physicianActive").css({ "display": "none" });
             $(".physician").css({ "display": "block" });
             $(".CPT").css({ "display": "block" });
             $(".patientname").css({ "display": "none" });
+            $(".Ephysician").css({ "display": "none" });
             $(".app1").css({ "display": "none" });
             $("#labshowall")[0].innerHTML = "";
             $("#labshowall")[0].innerHTML = "<input type='checkbox' class='physician' name='checkbox' value='value' id='chkSelectAll' onchange='chkSelectAll_Click();' style='display: block;'> Show All";//[0].innerText = "Show All";
         }
         if (report_type == "PRE_SUPERBILL_REPORT") {
+            $(".physicianActive").css({ "display": "none" });
             $(".patientname").css({ "display": "none" });
+            $(".Ephysician").css({ "display": "none" });
             $(".app1").css({ "display": "none" });
             $(".superbill").css({ "display": "block" });
             $("#f8").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -998,18 +1017,33 @@ function Report_Type() {
             $(".facility").attr("disabled", false);
             //$("#f5").removeClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
         }
+        debugger;
         //var subProjectType = "wish"
-        if (report_type == "Appointment_Report" && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+        if ((report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {           
             $(".currentprocess").css({ "display": "block" });
+            if (report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT") {
+                $(".physicianActive").css({ "display": "block" });
+            }
+            $(".Ephysician").css({ "display": "block" });
             $(".currentowner").css({ "display": "none" });
             $(".Insplan").css({ "display": "block" });
             functionPlanCarrier();
             var sReportName = $("#sltReportType option:selected").val();
             var facil = $("#sltFacility option:selected").val();
             FunReportCurrent(sReportName, facil);
-            //("#f8").removeClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
+            //("#f8").removeClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");           
         }
-
+        if (report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
+            if (report_type == "ENCOUNTERREPORT") {
+                $(".physicianActive").css({ "display": "block" });
+            }
+            $(".currentprocess").css({ "display": "block" });
+            $(".currentowner").css({ "display": "none" });
+            $(".Ephysician").css({ "display": "none" });
+            var sReportName = $("#sltReportType option:selected").val();
+            var facil = $("#sltFacility option:selected").val();
+            FunReportCurrent(sReportName, facil);
+        }
     }
     else if (report_type == "eRx_Refill_Report" || report_type == "Icd_Difference_Report" || report_type == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || report_type == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT") {
         $(".outsanding").css({ "display": "none" });
@@ -1024,6 +1058,7 @@ function Report_Type() {
         $(".facility").css({ "display": "block" });
         $(".facility").attr("disabled", true);
         $(".physician").css({ "display": "block" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1031,6 +1066,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1039,6 +1075,7 @@ function Report_Type() {
         $(".ev").css({ "display": "none" });
         if (report_type == "Icd_Difference_Report" || report_type == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || report_type == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT") {
             $(".currentprocess").css({ "display": "block" });
+            $(".Ephysician").css({ "display": "block" });
             $(".facility").attr("disabled", false);
             var sReportName = $("#sltReportType option:selected").val();
             var facil = $("#sltFacility option:selected").val();
@@ -1059,6 +1096,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1066,6 +1104,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "block" });
         $(".showactive").css({ "display": "block" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1086,6 +1125,7 @@ function Report_Type() {
         $(".facility").css({ "display": "block" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "block" });
         $(".currentowner").css({ "display": "block" });
@@ -1093,6 +1133,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1114,6 +1155,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1127,29 +1169,29 @@ function Report_Type() {
         $(".orderby").css({ "display": "none" });
         $(".SortOrder").css({ "display": "none" });
     }
-        //else if (report_type == "OPEN_ENCOUNTER_DUE_FOR_ARC_REPORT") {
-        //    $(".ev").css({ "display": "none" });
-        //    $(".outsanding").css({ "display": "none" });
-        //    $(".MachineTechnician").css({ "display": "none" });
-        //    $(".MachineTechnician1").css({ "display": "none" });
-        //    $(".Ancillary").css({ "display": "none" });
-        //    $(".fromdate").css({ "display": "none" });
-        //    $(".todate").css({ "display": "none" });
-        //    $(".facility").css({ "display": "block" });
-        //    $(".facility").attr("disabled", false);
-        //    $(".physician").css({ "display": "none" });
-        //    $(".currentprocess").css({ "display": "none" });
-        //    $(".CPT").css({ "display": "none" });
-        //    $(".currentowner").css({ "display": "none" });
-        //    $(".reportfor").css({ "display": "none" });
-        //    $(".includevisit").css({ "display": "none" });
-        //    $(".showactive").css({ "display": "none" });
-        //    $(".patientname").css({ "display": "none" });
-        //    $(".runreport").css({ "display": "block" });
-        //    $(".clearall").css({ "display": "block" });
-        //    $(".orderby").css({ "display": "none" });
-        //    $(".SortOrder").css({ "display": "none" });
-        //}
+    //else if (report_type == "OPEN_ENCOUNTER_DUE_FOR_ARC_REPORT") {
+    //    $(".ev").css({ "display": "none" });
+    //    $(".outsanding").css({ "display": "none" });
+    //    $(".MachineTechnician").css({ "display": "none" });
+    //    $(".MachineTechnician1").css({ "display": "none" });
+    //    $(".Ancillary").css({ "display": "none" });
+    //    $(".fromdate").css({ "display": "none" });
+    //    $(".todate").css({ "display": "none" });
+    //    $(".facility").css({ "display": "block" });
+    //    $(".facility").attr("disabled", false);
+    //    $(".physician").css({ "display": "none" });
+    //    $(".currentprocess").css({ "display": "none" });
+    //    $(".CPT").css({ "display": "none" });
+    //    $(".currentowner").css({ "display": "none" });
+    //    $(".reportfor").css({ "display": "none" });
+    //    $(".includevisit").css({ "display": "none" });
+    //    $(".showactive").css({ "display": "none" });
+    //    $(".patientname").css({ "display": "none" });
+    //    $(".runreport").css({ "display": "block" });
+    //    $(".clearall").css({ "display": "block" });
+    //    $(".orderby").css({ "display": "none" });
+    //    $(".SortOrder").css({ "display": "none" });
+    //}
     else if (report_type == "PHONE_ENCOUNTER_REPORT") {
         $(".ev").css({ "display": "none" });
         $(".outsanding").css({ "display": "none" });
@@ -1164,6 +1206,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
         $(".reportfor").css({ "display": "none" });
@@ -1188,6 +1231,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1195,6 +1239,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1215,6 +1260,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1222,6 +1268,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1246,6 +1293,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1253,6 +1301,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1299,6 +1348,7 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "block" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1306,6 +1356,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1325,6 +1376,7 @@ function Report_Type() {
         $(".facility").css({ "display": "block" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "block" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
@@ -1332,6 +1384,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1341,7 +1394,7 @@ function Report_Type() {
         $(".Measure").css({ "display": "none" });
     }
 
-    if (report_type == "Copay_Report" || report_type == "Patient_Financial_Statement_Report") {
+    if (report_type == "Copay_Report" || report_type == "Block_Calendar_Report" || report_type == "Patient_Financial_Statement_Report") {
         $("#lblFromDate").html("Transaction From Date");
         $("#lblToDate").html("Transaction To Date");
     }
@@ -1368,6 +1421,7 @@ function Report_Type() {
         $(".includevisit").css({ "display": "none" });
         $(".showactive").css({ "display": "none" });
         $(".patientname").css({ "display": "none" });
+        $(".Ephysician").css({ "display": "none" });
         $(".app1").css({ "display": "none" });
         $(".runreport").css({ "display": "block" });
         $(".clearall").css({ "display": "block" });
@@ -1378,13 +1432,14 @@ function Report_Type() {
         $(".facility").css({ "display": "none" });
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "none" });
+        $(".physicianActive").css({ "display": "none" });
         $(".CPT").css({ "display": "none" });
         $(".currentprocess").css({ "display": "none" });
         $(".currentowner").css({ "display": "none" });
-        
-        
-       
-        
+
+
+
+
         $("#app").removeClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
         $("#app2").removeClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
         $("#app3").removeClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -1492,8 +1547,10 @@ function Report_Click(event) {
         pPhysician = "Physician Name: " + $("#sltPhysician option:selected").text();
     }
 
-    var senPhysicianID = "%25";
-    if (parseInt($("#sltencPhysician option:selected").val() != null) && parseInt($("#sltencPhysician option:selected").val()) > 0) {
+    var senPhysicianID = "%25"; 
+    //CAP-2217
+    //if (parseInt($("#sltencPhysician option:selected").val() != null) && parseInt($("#sltencPhysician option:selected").val()) > 0) {    
+    if ($("#sltencPhysician option:selected").val() != undefined && $("#sltencPhysician option:selected").val() != 0) {
         senPhysicianID = $("#sltencPhysician option:selected").val();
     }
 
@@ -1707,17 +1764,17 @@ function Report_Click(event) {
         ReportUrl = sBIRTReportUrl + "_" + sReportFor.toUpperCase() + "_REPORT.rptdesign" + sDBConnection;
     }
 
-    if (ReportTempalteName == "Audit_Log_Report" || ReportTempalteName == "Coders_Report" || ReportTempalteName == "CODERS_REPORT_FOR_PATIENTS_SEEN_REPORT" || ReportTempalteName == "Transportation_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report") {
+    if (ReportTempalteName == "Audit_Log_Report" || ReportTempalteName == "Coders_Report" || ReportTempalteName == "CODERS_REPORT_FOR_PATIENTS_SEEN_REPORT" || ReportTempalteName == "Transportation_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report" || ReportTempalteName == "Block_Calendar_Report") {
         sParameters = pFromDate + ", " + pToDate;
         if (ReportTempalteName == "Audit_Log_Report") {
             var rp_SortOrder = $('#sOrderBy').val();
             var SortOrder = $('#sltSortOrder').val();
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&Sort=" + rp_SortOrder + "&SortOrder=" + SortOrder + "&legal_org=" + legal_org + "&PatientID=" + sPatientID + "&__title=" + sReportName;
         }
-        else if (ReportTempalteName == "Coders_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report") {
+        else if (ReportTempalteName == "Coders_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report" || ReportTempalteName == "Block_Calendar_Report") {
             sParameters = "";
             sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician;
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org +  "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
         }
         else if (ReportTempalteName == "CODERS_REPORT_FOR_PATIENTS_SEEN_REPORT") {
             //var Typeofvisit;
@@ -1747,7 +1804,7 @@ function Report_Click(event) {
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&Status=" + vsltStatus + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
 
-    else if (ReportTempalteName == "Appointment_Report" && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+    else if ((ReportTempalteName == "Appointment_Report" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var CreatedBy = "%25";
         var ObjList = "'" + "Encounter" + "','" + "Documentation" + "'";
@@ -1760,16 +1817,71 @@ function Report_Click(event) {
             PlanName = $("#sltInsurancePlan option:selected").val();
         }
         var wishcurrentlist = ApptCurrentProcessList;
-        if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+        //if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        //    if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
 
-            wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
+        //        wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
+        //    }
+        //    else {
+        //        wishcurrentlist = '%25'
+        //    }
+        //}
+        //else if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        //    wishcurrentlist = EncCurrentProcessList;
+        //    if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+
+        //        wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
+        //    }
+        //}
+
+        if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName != "APPOINTMENT_REFERRAL_REPORT") {
+            wishcurrentlist = ApptCurrentProcessList;
+            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+                wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
+            }
         }
+
+
         var PCPID = "%25";
+        var IsActive;
+        if ($("#chkInActive")[0].checked == true) {
+            IsActive = "N"
+        } else {
+            IsActive = "Y"
+        }
+        var sfuture = "";
+        if ($("input[name='optradio']:checked").val() == "Current") {
+            sfuture = 'N';
+        }
+        else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
+            sfuture = 'Y';
+        }
+        //var Encountercurrentlist = '%25';
+        //if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+
+        //    Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
+        //}
+        var vEncountercurrentlist = '%25';
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+                vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
+            }
+            //else {
+            //    vEncountercurrentlist = EncCurrentProcessList;
+            //}
+        }
+
         debugger;
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&__title=" + sReportName;
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+            debugger
+            //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + vEncountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+        }
+        else
+        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&IsActive=" + IsActive + "&__title=" + sReportName;
 
     }
-    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
+    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var sfuture = "";
         if ($("input[name='optradio']:checked").val() == "Current") {
@@ -1778,7 +1890,35 @@ function Report_Click(event) {
         else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
             sfuture = 'Y';
         }
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&__title=" + sReportName;
+        var IsActive;
+        if ($("#chkInActive")[0].checked == true) {
+            IsActive = "N"
+        } else {
+            IsActive = "Y"
+        }
+        //var Encountercurrentlist = '%25';
+        //if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+
+        //    Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
+        //}
+        var vEncountercurrentlist = '%25';
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+            if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
+
+                vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
+            }
+            //else {
+            //    vEncountercurrentlist = EncCurrentProcessList;
+            //}
+        }
+
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+            debugger
+            //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + vEncountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
+        }
+        else
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + ApptCurrentProcessList + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "CHF_Status_Report") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
@@ -1795,8 +1935,11 @@ function Report_Click(event) {
             vsltin = TIN_Id;
         var vslGroup = 1;//$('#slGroup').val();
         if ($('#sltin').val() != "0" && $("#sltPhysician option:selected").val() == "0")
-
-            sPhysicianID = phy_id.replace("|", "%7C");
+            sPhysicianID = "%7C";
+        else if ($('#sltin').val() != "0" && $("#sltPhysician option:selected").val() != "0")
+            sPhysicianID = $("#sltPhysician option:selected").val();
+            //Comment by balaji.tj 2024-03-15
+            //sPhysicianID = phy_id.replace("|", "%7C");
 
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&Stage=" + vstage + "&tin=" + vsltin + "&Group=" + vslGroup + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
@@ -1852,11 +1995,20 @@ function Report_Click(event) {
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
     else if (ReportTempalteName == "Office_Manager_Summary_Report") {
+        /*Temporary*/
+        if (sCurrentProcess == '' || sCurrentProcess == null || sCurrentProcess == undefined) {
+            sCurrentProcess = "'AKIDO_SCRIBE_PROCESS','AKIDO_REVIEW_CODING','BATCHING_COMPLETE','BATCHING_READY','CANCELLED','CODER_REVIEW_CORRECTION','CHECK_OUT_COMPLETE','DOCUMENT_COMPLETE','MA_PROCESS','NO_SHOW','PROVIDER_REVIEW_CORRECTION','PROVIDER_REVIEW','PROVIDER_REVIEW_2','PROVIDER_PROCESS','REVIEW_CODING','REVIEW_CODING_2','RESCHEDULED','SCHEDULED','SCRIBE_PROCESS','SCRIBE_CORRECTION','SCRIBE_REVIEW_CORRECTION','TECHNICIAN_PROCESS','WALKED_AWAY'";
+            //sCurrentProcess = "'BILLING_WAIT','CANCELLED','BILLING_COMPLETE','MA_PROCESS','NO_SHOW','PHYSICIAN_CORRECTION','PROVIDER_PROCESS','PROVIDER_REVIEW','RESCHEDULED','REVIEW_CODING','REVIEW_CODING_2','SCHEDULED','TECHNICIAN_PROCESS','WALKED_AWAY','CHECK_OUT_COMPLETE','DOCUMENT_COMPLETE'";
+        }
         sParameters = pFromDate + ", " + pToDate + ", " + pCurrentProcess + ", " + pCurrentOwner;
         //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentProcess=" + sCurrentProcess + "&CurrentOwner=" + sCurrentOwner + "&UserName=" + UserName + "&__title=" + sReportName;
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentProcess=" + sCurrentProcess + "&CurrentOwner=" + sCurrentOwner + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName + "&FacilityName=" + sFacilityName;
     }
     else if (ReportTempalteName == "Icd_Difference_Report" || ReportTempalteName == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || ReportTempalteName == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT") {
+        /*Temporary*/
+        if (sCurrentProcess == '' || sCurrentProcess == null || sCurrentProcess == undefined) {
+            sCurrentProcess = "'PROVIDER_PROCESS','REVIEW_CODING','PHYSICIAN_CORRECTION','REVIEW_CODING_2','BILLING_WAIT','BILLING_COMPLETE','DOCUMENT_COMPLETE','CHECK_OUT_COMPLETE'";
+        }
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pCurrentProcess;
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&CurrentList=" + sCurrentProcess + "&FacilityName=" + sFacilityName + "&EncProID=" + sPhysicianID + "&UserName=" + UserName + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
@@ -1991,7 +2143,7 @@ function Report_Click(event) {
     else if (ReportTempalteName == "RWT_MEASURE_REPORT") {
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&sYear=" + vYear + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
-    
+
     return false;
 }
 function GetPhysicianbyTIN() {
@@ -2074,6 +2226,7 @@ $(document).ready(function () {
 
     //var UserNames = "PHY_7";
     //ProjectType = "CMG";
+    ////ProjectType = "WC";
     ////ProjectType = "WISH_TEST";
     ////var UserNames = "phy_Well";
     ////ProjectType = "CAREPOINTE";
@@ -2084,7 +2237,7 @@ $(document).ready(function () {
     //var sUserRole = "physician";
     //scurrphyid = "4844";
     //publicsCurrPhyId = "4844";
-    
+
 
     sCurrPhyId = "";
     var UserNames = "";
@@ -2139,6 +2292,7 @@ $(document).ready(function () {
             PhysicianList = ReportLoadList.PhysicianList;
             AllPhysicianList = ReportLoadList.AllPhysicianList;
             ApptCurrentProcessList = ReportLoadList.ApptCurrentProcessList;
+            EncCurrentProcessList = ReportLoadList.EncCurrentProcessList;
             TECHNICIANPhysicianList = ReportLoadList.TECHNICIAN;
             MachineTECHNICIAN = ReportLoadList.MachineTECHNICIAN;
             MeasureList = ReportLoadList.Measure;
@@ -2196,7 +2350,7 @@ $(document).ready(function () {
                         $("#sltReportType").append('<option value="' + arrReportValue + '">' + arrReportName + '</option>');
                     }
                     else {
-                        if (USERACCESS != undefined) {                          
+                        if (USERACCESS != undefined) {
                             for (var M = 0; M < USERACCESS.length; M++) {
                                 if (UserNames == USERACCESS[M].Value) {
                                     var arrReportName = ReportNameList[i].Value;
@@ -2208,11 +2362,11 @@ $(document).ready(function () {
                         }
 
                     }
-                    
+
                 }
 
             }
-            
+
 
             $("#sltFacility option").remove();
             $("#sltFacility").append('<option value="' + '0' + '">' + "--Select Facility --" + '</option>');
@@ -2426,18 +2580,42 @@ $(document).ready(function () {
                 }
             }
 
-            
+
+            //$("#dlYear option").remove();
+            //$("#dlYear").append('<option value="' + '0' + '">' + "--Select Year For--" + '</option>');
+            //if (AllYEARList != undefined) {
+            //    for (i = 0; i < AllYEARList.length; i++) {
+            //        var arrYear = AllYEARList[i].Value;
+            //        $("#dlYear").append('<option value="' + arrYear + '">' + arrYear + '</option>');
+            //    }
+            //    var d = new Date();
+            //    var n = d.getFullYear();
+            //    $('#dlYear').val(n);
+            //}
+
+            for (i = 0; i < 4; i++) {
+                if (i == 0) {
+                    RWTYear = y;
+                } else {
+                    RWTYear -= 1;
+                }
+                RWTYearList.push(RWTYear);
+            }
+            debugger;
             $("#dlYear option").remove();
             $("#dlYear").append('<option value="' + '0' + '">' + "--Select Year For--" + '</option>');
-            if (AllYEARList != undefined) {
-                for (i = 0; i < AllYEARList.length; i++) {
-                    var arrYear = AllYEARList[i].Value;
+            if (RWTYearList != undefined) {
+                for (i = 0; i < RWTYearList.length; i++) {
+                    var arrYear = RWTYearList[i];
                     $("#dlYear").append('<option value="' + arrYear + '">' + arrYear + '</option>');
                 }
                 var d = new Date();
                 var n = d.getFullYear();
                 $('#dlYear').val(n);
             }
+
+
+
             StopLoadingImage()
 
         },
@@ -2621,9 +2799,9 @@ $(document).ready(function () {
             if (item.label != "No matches found.") {
                 var HumanDetails = $.parseJSON(item.val);
                 var list_item = $("<li>")
-                  .attr({ "data-value": item.value, "data-val": item.val }).css({ "border-bottom": "1px solid #ccc", "font-size": "11px", "margin-bottom": "3px", "padding-bottom": "3px" })
-                  .append(item.label)
-                  .appendTo(ul);
+                    .attr({ "data-value": item.value, "data-val": item.val }).css({ "border-bottom": "1px solid #ccc", "font-size": "11px", "margin-bottom": "3px", "padding-bottom": "3px" })
+                    .append(item.label)
+                    .appendTo(ul);
                 if (HumanDetails.Account_Status.toUpperCase() == "INACTIVE")
                     list_item.addClass("inactive");
                 if (HumanDetails.Status.toUpperCase() == "DECEASED")
@@ -2632,13 +2810,13 @@ $(document).ready(function () {
             }
             else
                 return $("<li>")
-                  .attr({ "data-value": item.value, "data-val": item.val }).css({ "border-bottom": "1px solid #ccc", "font-size": "11px", "margin-bottom": "3px", "padding-bottom": "3px" })
-                  .addClass("disabled")
-                  .append(item.label)
-                  .appendTo(ul).on("click", function (e) {
-                      e.preventDefault();
-                      e.stopImmediatePropagation();
-                  });
+                    .attr({ "data-value": item.value, "data-val": item.val }).css({ "border-bottom": "1px solid #ccc", "font-size": "11px", "margin-bottom": "3px", "padding-bottom": "3px" })
+                    .addClass("disabled")
+                    .append(item.label)
+                    .appendTo(ul).on("click", function (e) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                    });
         };
     }
     $("#txtCPT").autocomplete({
@@ -2811,46 +2989,46 @@ $(document).ready(function () {
         emparryUnique = [];
         $(".ui-autocomplete").hide();
     })
-      .on("keydown", function (e) {
+        .on("keydown", function (e) {
 
-          if (e.which == 8) {
-              if ($("#txtCPT").val().length <= 3) {
-                  bBool = false;
+            if (e.which == 8) {
+                if ($("#txtCPT").val().length <= 3) {
+                    bBool = false;
 
-              }
-              else
-                  bBool = true;
-              $("#txtCPT").focus();
-              bcheck = false;
-          }
-          else if (e.which == 46) {
-              bBool = false;
-              bcheck = false;
-          }
-          else {
-              bcheck = true;
-          }
+                }
+                else
+                    bBool = true;
+                $("#txtCPT").focus();
+                bcheck = false;
+            }
+            else if (e.which == 46) {
+                bBool = false;
+                bcheck = false;
+            }
+            else {
+                bcheck = true;
+            }
 
 
-      }).on("input", function (e) {
-          if ($("#txtCPT").val().length >= 1) {
-              if (!bBool) {
-                  intArrLength = 0;
-              }
-          }
-          else if ($("#txtCPT").val().length != 0 && intArrLength != -1) {
-              intArrLength = intArrLength + 1;
-          }
-          if ($("#txtCPT").val().length < 1) {
-              intArrLength = -1;
-              Emparry = [];
-              emparryUnique = [];
-              $(".ui-autocomplete").hide();
-              bBool = false;
+        }).on("input", function (e) {
+            if ($("#txtCPT").val().length >= 1) {
+                if (!bBool) {
+                    intArrLength = 0;
+                }
+            }
+            else if ($("#txtCPT").val().length != 0 && intArrLength != -1) {
+                intArrLength = intArrLength + 1;
+            }
+            if ($("#txtCPT").val().length < 1) {
+                intArrLength = -1;
+                Emparry = [];
+                emparryUnique = [];
+                $(".ui-autocomplete").hide();
+                bBool = false;
 
-          }
+            }
 
-      });
+        });
 
     $.ajax({
         type: "POST",
@@ -2907,7 +3085,7 @@ $(document).ready(function () {
             $("#dtpToDate").prop("disabled", false);
         }
     });
-   
+
 });
 
 function PossibleCombination(array, txtValue) {
@@ -2963,7 +3141,7 @@ function chkSelectAll_Click() {
     //{ sessionStorage.setItem('StartLoading', 'true'); StartLoadFromPatChart(); }
     debugger;
     StartLoadingImage();
-    if ($("#chkSelectAll")[0].checked == true) {
+    if ($("#chkSelectAll")[0].checked == true && $("#chkInActive")[0].checked == false) {
         $("#sltPhysician option").remove();
         $("#sltPhysician").append('<option value="' + '0' + '">' + "--Select Physician--" + '</option>');
         for (i = 0; i < AllPhysicianList.length; i++) {
@@ -2996,8 +3174,15 @@ function chkSelectAll_Click() {
             $("#sltPhysician").append('<option value="' + arrID + '">' + arrName + '</option>');
         }
         if (UserRole == "Physician") {
-            $('#sltPhysician option[value="' + UserID + '"]').prop("selected", true);
+            //$('#sltPhysician option[value="' + UserID + '"]').prop("selected", true);
+            $('#sltPhysician option[value="' + sCurrPhyId + '"]').prop("selected", true);
         }
+    }
+    else if ($("#chkSelectAll")[0].checked == true && $("#chkInActive")[0].checked == true) {
+        chkInActive_Click();
+    }
+    else if ($("#chkSelectAll")[0].checked == false && $("#chkInActive")[0].checked == true) {
+        chkInActive_Click();
     }
     else {
 
@@ -3031,7 +3216,8 @@ function chkSelectAll_Click() {
             $("#sltPhysician").append('<option value="' + arrID + '">' + arrName + '</option>');
         }
         if (UserRole == "Physician") {
-            $('#sltPhysician option[value="' + UserID + '"]').prop("selected", true);
+            //$('#sltPhysician option[value="' + UserID + '"]').prop("selected", true);
+            $('#sltPhysician option[value="' + sCurrPhyId + '"]').prop("selected", true);
         }
     }
     //{ sessionStorage.setItem('StartLoading', 'false'); StopLoadFromPatChart(); }
@@ -3039,6 +3225,7 @@ function chkSelectAll_Click() {
 }
 function Facility() {
     ClearAlert();
+    $("#chkInActive")[0].checked = false;
     //{ sessionStorage.setItem('StartLoading', 'true'); StartLoadFromPatChart(); }
     StartLoadingImage();
     var facil = $("#sltFacility option:selected").val();
@@ -3110,6 +3297,9 @@ function Facility() {
                         //var arrPhyName = PhysicianList1[i].PhyPrefix + " " + PhysicianList1[i].PhyFirstName + " " + PhysicianList1[i].PhyMiddleName + " " + PhysicianList1[i].PhyLastName + " " + PhysicianList1[i].PhySuffix;
                         var arrPhyID = PhysicianList1[i].Id;
                         $("#sltPhysician").append('<option value="' + arrPhyID + '">' + arrPhyName + '</option>');
+                    }
+                    if (UserRole == "Physician") {
+                        $('#sltPhysician option[value="' + sCurrPhyId + '"]').prop("selected", true);
                     }
 
                     $("#sltencPhysician option").remove();
@@ -3219,6 +3409,96 @@ function Facility() {
         //{ sessionStorage.setItem('StartLoading', 'false'); StopLoadFromPatChart(); }
         StopLoadingImage();
     }
+}
+// Modified By balaji.TJ InActijvePhysician
+
+function chkInActive_Click() {
+    ClearAlert();
+    StartLoadingImage();
+    var facil = $("#sltFacility option:selected").val();
+    var sltReportType = $("#sltReportType option:selected").val();
+    
+    //-----Doubt---------------
+    $("#chkSelectAll")[0].checked = false;
+    var bFacilityBasis = false;
+
+    //var bFacilityBasis = true;
+    //if ($("#chkSelectAll")[0].checked == true) {
+    //    bFacilityBasis = false;
+    //}
+    //------------------------
+
+    //var bInActive = false;
+    if ($("#chkInActive")[0].checked == true) {
+        $("#chkSelectAll").attr("disabled", true);
+
+        //bInActive = true;
+        debugger
+        $.ajax({
+            type: "POST",
+            url: "WebServices/ReportService.asmx/InActivePhysicaianNameList",
+            data: JSON.stringify({
+                "sFacilityName": facil,
+                "ProjectType": ProjectType,
+                "ReportType": sltReportType,
+                "bFacilityBasis": bFacilityBasis               
+            }),
+            contentType: "application/json;charset=utf-8",
+            datatype: "json",
+            success: function success(data) {
+                var ReportLoadList = JSON.parse(data.d);
+                PhysicianList1 = ReportLoadList.PhysicianList;
+
+                $("#sltPhysician option").remove();
+                $("#sltPhysician").append('<option value="' + '0' + '">' + "--Select Physician --" + '</option>');
+                for (i = 0; i < PhysicianList1.length; i++) {
+                    var arrPhyName;
+
+                    if (PhysicianList1[i].PhyLastName != '' && PhysicianList1[i].PhyFirstName != '') {
+                        arrPhyName = PhysicianList1[i].PhyLastName + ',' + PhysicianList1[i].PhyFirstName;
+                    }
+                    if (PhysicianList1[i].PhyLastName != '' && PhysicianList1[i].PhyFirstName == '') {
+                        arrPhyName = PhysicianList1[i].PhyLastName;
+                    }
+                    if (PhysicianList1[i].PhyLastName == '' && PhysicianList1[i].PhyFirstName != '') {
+                        arrPhyName = PhysicianList1[i].PhyFirstName;
+                    }
+                    if (PhysicianList1[i].PhyMiddleName != '') {
+                        if (arrPhyName != '')
+                            arrPhyName += ' ' + PhysicianList1[i].PhyMiddleName;
+                        else
+                            arrPhyName += PhysicianList1[i].PhyMiddleName;
+                    }
+                    if (PhysicianList1[i].PhySuffix != '') {
+                        arrPhyName += ',' + PhysicianList1[i].PhySuffix
+                    }
+
+                    var arrPhyID = PhysicianList1[i].Id;
+                    $("#sltPhysician").append('<option value="' + arrPhyID + '">' + arrPhyName + '</option>');
+                }
+
+
+                StopLoadingImage();
+            },
+            error: function onerror(xhr) {
+                if (xhr.status == 999)
+                    window.location = xhr.statusText;
+                else {
+                    var log = JSON.parse(xhr.responseText);
+                    console.log(log);
+                    alert("USER MESSAGE:\n" + xhr.status + "-" + xhr.statusText +
+                        ". \nCannot process request. Please Login again and retry. If issue persists, Please contact Support.\n\nEXCEPTION DETAILS: \nException Type" +
+                        log.ExceptionType + " \nMessage: " + log.Message);
+                }
+                StopLoadingImage();
+            }
+        });
+    }
+    else {
+        $("#chkSelectAll").attr("disabled", false);
+        chkSelectAll_Click();
+    }
+
 }
 
 function chkencSelectAll_Click() {
@@ -3495,6 +3775,8 @@ function slGroupChange() {
 }
 function FunReportCurrent(sReportName, facil) {
     //var facil = $("#sltFacility option:selected").val();
+    //url: "WebServices/ReportService.asmx /GetReportCurrentProcess",
+    StartLoadingImage();
     $.ajax({
         type: "POST",
         url: "WebServices/ReportService.asmx/ReportCurrentProcess",
@@ -3505,13 +3787,13 @@ function FunReportCurrent(sReportName, facil) {
             "ProjectType": ProjectType,
         }),
         datatype: "json",
-        success: function success(data) {
-            //
+        success: function success(data) {            
             var ReportLoadList = JSON.parse(data.d);
             CurrentProcessList = ReportLoadList.CurrentProcessList;
             $("#sltCurrentProcess option").remove();
             sAllCurrentProcess = "";
             $("#sltCurrentProcess").append('<option value="' + '0' + '">' + "--Select Current Process --" + '</option>');
+            debugger;
             for (i = 0; i < CurrentProcessList.length; i++) {
                 var arrCPName = CurrentProcessList[i].Description;
                 $("#sltCurrentProcess").append('<option value="' + arrCPName + '">' + arrCPName + '</option>');
@@ -3531,6 +3813,7 @@ function FunReportCurrent(sReportName, facil) {
             //}
 
             sAllCurrentProcess = sAllCurrentProcess.slice(0, -1);
+            StopLoadingImage();
 
         },
         error: function onerror(xhr) {
