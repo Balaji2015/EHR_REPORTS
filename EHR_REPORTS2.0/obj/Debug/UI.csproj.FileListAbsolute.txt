@@ -132,3 +132,4 @@ E:\Development\MIGRATION- 33\EHR_REPORTS2.0\EHR_REPORTS2.0\obj\Debug\UI.csproj.C
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\EHR_REPORTS2.0\obj\Debug\UI.csproj.CopyComplete
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\EHR_REPORTS2.0\obj\Debug\Acurus.Capella.UI.dll
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\EHR_REPORTS2.0\obj\Debug\Acurus.Capella.UI.pdb
+E:\Development\MIGRATION- 33\EHR_REPORTS2.0\EHR_REPORTS2.0\bin\System.Runtime.CompilerServices.Unsafe.xml
