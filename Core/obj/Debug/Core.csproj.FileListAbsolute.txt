@@ -10,3 +10,9 @@ E:\Acurus_Web\Solutions\BRANCH\GIT\EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_202403
 E:\Acurus_Web\Solutions\BRANCH\GIT\EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\obj\Debug\Core.csproj.CoreCompileInputs.cache
 E:\Acurus_Web\Solutions\BRANCH\GIT\EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\obj\Debug\Acurus.Capella.Core.dll
 E:\Acurus_Web\Solutions\BRANCH\GIT\EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\obj\Debug\Acurus.Capella.Core.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-15 - EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\bin\Debug\Acurus.Capella.Core.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-15 - EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\bin\Debug\Acurus.Capella.Core.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-15 - EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\obj\Debug\Core.csproj.AssemblyReference.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-15 - EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\obj\Debug\Core.csproj.CoreCompileInputs.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-15 - EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\obj\Debug\Acurus.Capella.Core.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-04-15 - EHR_REPORTS2.0 -BRANCH_EHR_REPORTS_2_0_20240308\Core\obj\Debug\Acurus.Capella.Core.pdb

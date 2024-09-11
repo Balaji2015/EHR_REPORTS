@@ -1835,7 +1835,8 @@ function Report_Click(event) {
         //}
 
         if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName != "APPOINTMENT_REFERRAL_REPORT") {
-            wishcurrentlist = ApptCurrentProcessList;
+            //wishcurrentlist = ApptCurrentProcessList;
+            wishcurrentlist = "%25";
             if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
                 wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
             }
@@ -1851,7 +1852,9 @@ function Report_Click(event) {
         }
         var sfuture = "";
         if ($("input[name='optradio']:checked").val() == "Current") {
-            sfuture = 'N';
+            //CAP-2215
+            //sfuture = 'N';
+            sfuture = 'Y';
         }
         else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
             sfuture = 'Y';
@@ -1878,7 +1881,7 @@ function Report_Click(event) {
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + vEncountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
         }
         else
-        document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&IsActive=" + IsActive + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&future=" + sfuture + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&IsActive=" + IsActive + "&__title=" + sReportName;
 
     }
     else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
@@ -2232,11 +2235,13 @@ $(document).ready(function () {
     ////ProjectType = "CAREPOINTE";
     //////projecttype = "wish";
     //////projecttype = "cmg_hit";RJ 1866 N OG AVE # 102
-    //FacilityName = "TEST FACILITY";
+    //FacilityName = "TEST FACILITY";    
     ////FacilityName = "1904 N OG AVE";
     //var sUserRole = "physician";
     //scurrphyid = "4844";
     //publicsCurrPhyId = "4844";
+    
+    
 
 
     sCurrPhyId = "";

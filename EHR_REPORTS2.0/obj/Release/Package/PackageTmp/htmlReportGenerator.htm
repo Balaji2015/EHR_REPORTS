@@ -16,7 +16,7 @@
     <!--<script src="Scripts/jsMessage.js"></script>-->
     <script type="text/javascript">
 
-        sessionStorage.setItem("ScriptVersion", "v50.0");
+        //sessionStorage.setItem("ScriptVersion", "v102.0");
         //var JSFiles = ["JScripts/JSReport.js", "jsMessage.js"];
         //var JSFiles = ["jsMessage.js"];
         //for (var i = 0; i < JSFiles.length; i++) {
@@ -224,7 +224,9 @@
                 <input type="text" style="display:none;" id="txtCPT" class="form-control CPT" placeholder="Type your CPT Code here .." />
 
             </div>
-
+            <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1 physicianActive">
+                <label class="checkbox-inline physicianActive" id="labActive" style="display: none; padding-left: 60px"><input type="checkbox" class="physicianActive" name="checkbox" value="value" id="chkInActive" onchange="chkInActive_Click();" style="display:none;">Inactive Physician</label>
+            </div>
         </div>
         <div class="row outsanding">
             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 outsanding">
@@ -253,15 +255,15 @@
             </div>
 
             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 physician">
-                <span class="physician" style="display:none;">Enc Physician Name</span>
+                <span class="Ephysician" style="display:none;">Enc Physician Name</span>
             </div>
             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 physician">
-                <select class="form-control physician" id="sltencPhysician" style="display:none;"></select>
+                <select class="form-control Ephysician" id="sltencPhysician" style="display:none;"></select>
             </div>
 
             <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1 physician">
 
-                <label class="checkbox-inline physician" id="labenshowall" style="display:none;"><input type="checkbox" class="physician" name="checkbox" value="value" id="chkencSelectAll" onchange="chkencSelectAll_Click();" style="display:none;"> Show All Physicians</label>
+                <label class="checkbox-inline Ephysician" id="labenshowall" style="display:none;"><input type="checkbox" class="physician" name="checkbox" value="value" id="chkencSelectAll" onchange="chkencSelectAll_Click();" style="display:none;"> Show All Physicians</label>
             </div>
         </div>
         <div class="row Insplan">
@@ -269,14 +271,14 @@
                 <span class="Insplan" style="display:none;font-size:12px">Insurance Plan</span>
             </div>
             <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
-                <select class="form-control Insplan"  id="sltInsurancePlan" style="display:none;"></select>
+                <select class="form-control Insplan" id="sltInsurancePlan" style="display:none;"></select>
             </div>
             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 Insplan">
                 <span class="Insplan" style="display:none;">Carrier</span>
             </div>
             <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 Insplan">
                 <select class="form-control Insplan" id="sltCarrier" style="display:none;"></select>
-            </div>          
+            </div>
         </div>
 
         <div class="row reportfor">
@@ -646,7 +648,13 @@
             </div>
         </div>
     </div>
-    <script src="JScripts/jsMessage.js?v=v62.0"></script>
-    <script src="JScripts/JSReport.js?v=v62.0"></script>
+    <!--CAP-2181-->    
+        <script>
+            //sessionStorage.setItem("ScriptVersion", window.location.href.split('version=')[1].split('&')[0]);
+            sessionStorage.setItem("ScriptVersion","2.0");
+            ["jsMessage.js", "JSReport.js"].forEach(script => document.write(`<script src="JScripts/${script}?version=${sessionStorage.getItem("ScriptVersion") }"><\/script>`));
+    </script>
+    <!--<script src="JScripts/jsMessage.js?v=v102.0"></script>
+    <script src="JScripts/JSReport.js?v=v102.0"></script>-->
 </body>
 </html>
