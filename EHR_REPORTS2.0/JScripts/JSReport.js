@@ -506,7 +506,7 @@ function Report_Type() {
             $('#sltPhysician option[value="' + sCurrPhyId + '"]').prop("selected", true);
         }
     }
-    debugger;
+    
     if (report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
         $(".app").css({ "display": "block" });
         $(".comapp").css({ "display": "block" });
@@ -1838,7 +1838,8 @@ function Report_Click(event) {
             //wishcurrentlist = ApptCurrentProcessList;
             wishcurrentlist = "%25";
             if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
-                wishcurrentlist = "'" + $("#sltCurrentProcess option:selected").val() + "'";
+                //CAP-2220
+                wishcurrentlist = "" + $("#sltCurrentProcess option:selected").val() + "";
             }
         }
 
