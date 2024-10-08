@@ -1814,7 +1814,7 @@ function Report_Click(event) {
             else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
                 sfuture = 'Y';
             }
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&Sort=" + rp_SortOrder + "&SortOrder=" + SortOrder + "&legal_org=" + legal_org + "&PatientID=" + sPatientID + "&future=" + future + "&__title=" + sReportName;
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&Sort=" + rp_SortOrder + "&SortOrder=" + SortOrder + "&legal_org=" + legal_org + "&PatientID=" + sPatientID + "&future=" + sfuture + "&__title=" + sReportName;
         }
         else if (ReportTempalteName == "Coders_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report" || ReportTempalteName == "Block_Calendar_Report") {
             sParameters = "";
