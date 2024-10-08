@@ -534,7 +534,7 @@ function Report_Type() {
             $('#dtpToDate')[0].value = date;
             debugger;
             $("#lbcurrent")[0].innerHTML = "";
-            $("#lbcurrent")[0].innerHTML = "<input type='radio'' id='optcur'' name='optradio'' value='Current' checked>Past Date";
+            $("#lbcurrent")[0].innerHTML = "<input type='radio'' id='optcur'' name='optradio'' value='Current' checked>Past Month";
             $("#dtpFromDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
             //$("input[name='optradio']:checked").val()
             //$('#lbcurrent')[0].innerText='Past Date';
