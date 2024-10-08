@@ -11,6 +11,8 @@ var y = duedate.getFullYear();
 var arr = new Array("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec");
 var date = d + "-" + arr[m] + "-" + y;
 var ddate = dd + "-" + arr[m] + "-" + y;
+var Auditdate = d + "-" + arr[m - 1] + "-" + y;
+
 var phy_id;
 
 var ALLGenderList;
@@ -429,7 +431,9 @@ function Date_Change() {
 }
 function Report_Type() {
     ClearAlert();
+    $("#dtpFromDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y', onSelectDate: function (dateText, inst) { Date_Change(); } });
     debugger;
+    //$("#optcur").attr('checked', true);
     $(".clyeartx").css({ "display": "none" });
     $(".clyear").css({ "display": "none" });
     $("#appyeartx").removeClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
@@ -506,7 +510,7 @@ function Report_Type() {
             $('#sltPhysician option[value="' + sCurrPhyId + '"]').prop("selected", true);
         }
     }
-    
+
     if (report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
         $(".app").css({ "display": "block" });
         $(".comapp").css({ "display": "block" });
@@ -520,9 +524,36 @@ function Report_Type() {
         $("#dtpFromDate").prop("disabled", true);
         $("#dtpToDate").prop("disabled", true);
 
-
     }
     else {
+        if (report_type == "Audit_Log_Report") {
+            $("input[name='optradio'][value='Current']").prop('checked', true);
+            $("#dtpFromDate").prop("disabled", false);
+            $("#dtpToDate").prop("disabled", false);
+            $('#dtpFromDate')[0].value = Auditdate;
+            $('#dtpToDate')[0].value = date;
+            debugger;
+            $("#lbcurrent")[0].innerHTML = "";
+            $("#lbcurrent")[0].innerHTML = "<input type='radio'' id='optcur'' name='optradio'' value='Current' checked>Past Date";
+            $("#dtpFromDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
+            //$("input[name='optradio']:checked").val()
+            //$('#lbcurrent')[0].innerText='Past Date';
+            //$(".optcur").css({ "display": "none" });
+            //$(".optpast").css({ "display": "block" });
+            
+            //$('#dtpFromDate').datepicker('destroy');
+            //$('#dtpFromDate').datetimepicker('option', {
+            //    minDate: new Date(Auditdate),
+            //   /* maxDate: new Date(date),*/
+            //    maxDate: "+1m"
+            //});
+            //maxDate: new Date(new Date(Auditdate).setMonth(new Date(Auditdate).getMonth() + 2))
+            //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: '0m', , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
+            //$("#dtpFromDate").datetimepicker({ minDate: '1M',  closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
+            //$("#dtpFromDate").datetimepicker({ minDate: new Date(Auditdate),  defaultDate: Auditdate, closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
+            //$("#dtpToDate").datetimepicker({  closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
+
+        }
         $(".app").css({ "display": "none" });
         $(".comapp").css({ "display": "block" });
         $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -840,6 +871,13 @@ function Report_Type() {
             $(".app1").css({ "display": "block" });
             $(".orderby").css({ "display": "block" });
             $(".SortOrder").css({ "display": "block" });
+            $(".app").css({ "display": "block" });
+            $(".comapp").css({ "display": "block" });
+            $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
+            $("#app2").addClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
+            $("#app3").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
+            $("#app4").addClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
+            $("#app5").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
         }
         else {
             $(".orderby").css({ "display": "none" });
@@ -1019,7 +1057,7 @@ function Report_Type() {
         }
         debugger;
         //var subProjectType = "wish"
-        if ((report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {           
+        if ((report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
             $(".currentprocess").css({ "display": "block" });
             if (report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT") {
                 $(".physicianActive").css({ "display": "block" });
@@ -1547,7 +1585,7 @@ function Report_Click(event) {
         pPhysician = "Physician Name: " + $("#sltPhysician option:selected").text();
     }
 
-    var senPhysicianID = "%25"; 
+    var senPhysicianID = "%25";
     //CAP-2217
     //if (parseInt($("#sltencPhysician option:selected").val() != null) && parseInt($("#sltencPhysician option:selected").val()) > 0) {    
     if ($("#sltencPhysician option:selected").val() != undefined && $("#sltencPhysician option:selected").val() != 0) {
@@ -1769,7 +1807,14 @@ function Report_Click(event) {
         if (ReportTempalteName == "Audit_Log_Report") {
             var rp_SortOrder = $('#sOrderBy').val();
             var SortOrder = $('#sltSortOrder').val();
-            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&Sort=" + rp_SortOrder + "&SortOrder=" + SortOrder + "&legal_org=" + legal_org + "&PatientID=" + sPatientID + "&__title=" + sReportName;
+            var sfuture = "";
+            if ($("input[name='optradio']:checked").val() == "Current") {
+                sfuture = 'Y';
+            }
+            else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
+                sfuture = 'Y';
+            }
+            document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&UserName=" + UserName + "&Sort=" + rp_SortOrder + "&SortOrder=" + SortOrder + "&legal_org=" + legal_org + "&PatientID=" + sPatientID + "&future=" + future + "&__title=" + sReportName;
         }
         else if (ReportTempalteName == "Coders_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report" || ReportTempalteName == "Block_Calendar_Report") {
             sParameters = "";
@@ -1942,8 +1987,8 @@ function Report_Click(event) {
             sPhysicianID = "%7C";
         else if ($('#sltin').val() != "0" && $("#sltPhysician option:selected").val() != "0")
             sPhysicianID = $("#sltPhysician option:selected").val();
-            //Comment by balaji.tj 2024-03-15
-            //sPhysicianID = phy_id.replace("|", "%7C");
+        //Comment by balaji.tj 2024-03-15
+        //sPhysicianID = phy_id.replace("|", "%7C");
 
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&Stage=" + vstage + "&tin=" + vsltin + "&Group=" + vslGroup + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
@@ -2211,7 +2256,7 @@ function GetPhysicianbyTIN() {
 
 $(document).ready(function () {
     debugger;
-
+    
     ////var UserNames = "CO_WELL";
     ////ProjectType = "CMG";
     //ProjectType = "WC";
@@ -2236,13 +2281,13 @@ $(document).ready(function () {
     ////ProjectType = "CAREPOINTE";
     //////projecttype = "wish";
     //////projecttype = "cmg_hit";RJ 1866 N OG AVE # 102
-    //FacilityName = "TEST FACILITY";    
+    //FacilityName = "TEST FACILITY";
     ////FacilityName = "1904 N OG AVE";
     //var sUserRole = "physician";
     //scurrphyid = "4844";
     //publicsCurrPhyId = "4844";
-    
-    
+
+
 
 
     sCurrPhyId = "";
@@ -2516,9 +2561,9 @@ $(document).ready(function () {
                     $("#sltCurrentOwner").append('<option value="' + arrCOName + '">' + arrCOName + '</option>');
                 }
             }
-
+            debugger;
+            //$("#dtpFromDate").datetimepicker({ minDate: Auditdate, maxDate: "+1m", closeOnDateSelect: true, timepicker: false, format: 'd-M-Y', onSelectDate: function (dateText, inst) { Date_Change(); } });
             $("#dtpFromDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y', onSelectDate: function (dateText, inst) { Date_Change(); } });
-
             $("#dtpToDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y', onSelectDate: function (dateText, inst) { Date_Change(); } })
             $('#dtpFromDate')[0].value = date;
             $('#dtpToDate')[0].value = date;
@@ -3036,53 +3081,65 @@ $(document).ready(function () {
 
         });
 
-    $.ajax({
-        type: "POST",
-        url: "WebServices/ReportService.asmx/GetBatchIDByDate",
-        contentType: "application/json;charset=utf-8",
-        async: false,
-        data: JSON.stringify({
-            "ProjectType": ProjectType,
-            "FromDate": date,
-            "ToDate": date
+    //CAP-2392
+    //$.ajax({
+    //    type: "POST",
+    //    url: "WebServices/ReportService.asmx/GetBatchIDByDate",
+    //    contentType: "application/json;charset=utf-8",
+    //    async: false,
+    //    data: JSON.stringify({
+    //        "ProjectType": ProjectType,
+    //        "FromDate": date,
+    //        "ToDate": date
 
-        }),
-        datatype: "json",
-        success: function success(data) {
-            var ReportLoadList = JSON.parse(data.d);
+    //    }),
+    //    datatype: "json",
+    //    success: function success(data) {
+    //        var ReportLoadList = JSON.parse(data.d);
 
-            BatchIDValList = ReportLoadList.BatchIDValList;
-            $("#slbatchid option").remove();
-            $("#slbatchid").append('<option value="">' + "--Select Batch ID--" + '</option>');
-            for (var i = 0; i < BatchIDValList.length; i++) {
-                BatchID_Val = BatchIDValList[i].Batch_ID;
-                $("#slbatchid").append('<option value="' + BatchID_Val + '">' + BatchID_Val + '</option>');
-            }
+    //        BatchIDValList = ReportLoadList.BatchIDValList;
+    //        $("#slbatchid option").remove();
+    //        $("#slbatchid").append('<option value="">' + "--Select Batch ID--" + '</option>');
+    //        for (var i = 0; i < BatchIDValList.length; i++) {
+    //            BatchID_Val = BatchIDValList[i].Batch_ID;
+    //            $("#slbatchid").append('<option value="' + BatchID_Val + '">' + BatchID_Val + '</option>');
+    //        }
 
-            return false;
-        },
-        error: function onerror(xhr) {
-            if (xhr.status == 999)
-                window.location = xhr.statusText;
-            else {
-                var log = JSON.parse(xhr.responseText);
-                console.log(log);
-                alert("USER MESSAGE:\n" + xhr.status + "-" + xhr.statusText +
-                    ". \nCannot process request. Please Login again and retry. If issue persists, Please contact Support.\n\nEXCEPTION DETAILS: \nException Type" +
-                    log.ExceptionType + " \nMessage: " + log.Message);
-            }
-            // { sessionStorage.setItem('StartLoading', 'false'); StopLoadFromPatChart(); }
-            StopLoadingImage()
-        }
-    });
+    //        return false;
+    //    },
+    //    error: function onerror(xhr) {
+    //        if (xhr.status == 999)
+    //            window.location = xhr.statusText;
+    //        else {
+    //            var log = JSON.parse(xhr.responseText);
+    //            console.log(log);
+    //            alert("USER MESSAGE:\n" + xhr.status + "-" + xhr.statusText +
+    //                ". \nCannot process request. Please Login again and retry. If issue persists, Please contact Support.\n\nEXCEPTION DETAILS: \nException Type" +
+    //                log.ExceptionType + " \nMessage: " + log.Message);
+    //        }
+    //        // { sessionStorage.setItem('StartLoading', 'false'); StopLoadFromPatChart(); }
+    //        StopLoadingImage()
+    //    }
+    //});
 
     $("input[name='optradio']").change(function () {
         //alert('ole');
         if ($("input[name='optradio']:checked").val() == "Current") {
-            $('#dtpFromDate')[0].value = date;
-            $('#dtpToDate')[0].value = date;
-            $("#dtpFromDate").prop("disabled", true);
-            $("#dtpToDate").prop("disabled", true);
+            if ($('#sltReportType').val() != "Audit_Log_Report") {
+                $('#dtpFromDate')[0].value = date;
+                $('#dtpToDate')[0].value = date;
+                $("#dtpFromDate").prop("disabled", true);
+                $("#dtpToDate").prop("disabled", true);
+            }
+            else {
+                $('#dtpFromDate')[0].value = Auditdate;
+                $('#dtpToDate')[0].value = date;
+                $("#dtpFromDate").prop("disabled", false);
+                $("#dtpToDate").prop("disabled", false);
+               //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: '+1M' , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
+               //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: Auditdate , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
+            }
+
         }
         else {
             $('#dtpFromDate')[0].value = date;
@@ -3423,7 +3480,7 @@ function chkInActive_Click() {
     StartLoadingImage();
     var facil = $("#sltFacility option:selected").val();
     var sltReportType = $("#sltReportType option:selected").val();
-    
+
     //-----Doubt---------------
     $("#chkSelectAll")[0].checked = false;
     var bFacilityBasis = false;
@@ -3447,7 +3504,7 @@ function chkInActive_Click() {
                 "sFacilityName": facil,
                 "ProjectType": ProjectType,
                 "ReportType": sltReportType,
-                "bFacilityBasis": bFacilityBasis               
+                "bFacilityBasis": bFacilityBasis
             }),
             contentType: "application/json;charset=utf-8",
             datatype: "json",
@@ -3693,6 +3750,14 @@ function ClearAlert() {
     $('#dvAlerts').hide(300).empty();
     $('#mainHolder').css('margin-top', '5%');
     $("#sltAncillary").val("0");
+    //if ($('#lbcurrent').text() == 'Past Date') {
+    //    //$('#lbcurrent').innerText('Current Date');
+    //    //$('#lbcurrent')[0].innerText = 'Current Date';
+    //}
+    //$(".optcur").css({ "display": "block" });
+    //$(".optpast").css({ "display": "none" });
+    $("#lbcurrent")[0].innerHTML = "";
+    $("#lbcurrent")[0].innerHTML = "<input type='radio'' id='optcur'' name='optradio'' value='Current' checked>Current Date";
 }
 
 function getMessage(number) {
@@ -3793,7 +3858,7 @@ function FunReportCurrent(sReportName, facil) {
             "ProjectType": ProjectType,
         }),
         datatype: "json",
-        success: function success(data) {            
+        success: function success(data) {
             var ReportLoadList = JSON.parse(data.d);
             CurrentProcessList = ReportLoadList.CurrentProcessList;
             $("#sltCurrentProcess option").remove();

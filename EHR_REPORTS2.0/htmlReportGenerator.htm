@@ -109,29 +109,38 @@
                 <select class="form-control" id="sltReportType" onchange="Report_Type()"></select>
             </div>
             <div id="app" class="app" style="display:none;padding:0px">
-                <label class="radio-inline"><input type="radio" name="optradio" value="Current" checked>Current Date</label>
+                <label class="radio-inline" id="lbcurrent"><input type="radio" id="optcur" name="optradio" value="Current" checked>Current Date</label>
                 <label class="radio-inline" style="margin-left:1px"><input type="radio" name="optradio" value="Range">Date Range: </label>
+                <!--<div class="optcur">
+        <label class="radio-inline" id="lbcurrent"><input type="radio" id="optcur" name="optradio" value="Current" checked>Current Date</label>
+        <label class="radio-inline" style="margin-left:1px"><input type="radio" name="optradio" value="Range">Date Range: </label>
+    </div>
+    <div class="optpast" style="display:none">
+        <label class="radio-inline" id="lbcurrent"><input type="radio" name="optradio" value="Current" checked>Past Date</label>
+        <label class="radio-inline" style="margin-left:1px"><input type="radio" name="optradio" value="Range">Date Range: </label>
+    </div>-->
+
             </div>
-            <div id="app2" class="comapp" style="display:none;">
-                <span id="lblFromDate" class="fromdate" style="display:none;">From Date</span>
+                <div id="app2" class="comapp" style="display:none;">
+                    <span id="lblFromDate" class="fromdate" style="display:none;">From Date</span>
+                </div>
+                <div id="app3" class="comapp" style="display:none;">
+                    <input type="text" id="dtpFromDate" autocomplete="off" class="form-control fromdate" style="display:none;" />
+                </div>
+                <div id="app4" class="comapp" style="display:none;">
+                    <span id="lblToDate" class="todate" style="display:none;">To Date</span>
+                </div>
+                <div id="app5" class="comapp" style="display:none;">
+                    <input type="text" id="dtpToDate" autocomplete="off" class="form-control todate" style="display:none;" />
+                </div>
+                <div id="appyeartx" class="clyeartx" style="display:none;">
+                    <span id="lblyear" class="clyeartx" style="display:none;">Year</span>
+                </div>
+                <div id="appyear" class="clyear" style="display:none;">
+                    <!--<input type="text" id="dtpyear" autocomplete="off" class="form-control todate" style="display:none;" />-->
+                    <select class="form-control clyear" onchange="ClearAlert();" id="dlYear" style="display:none;"></select>
+                </div>
             </div>
-            <div id="app3" class="comapp" style="display:none;">
-                <input type="text" id="dtpFromDate" autocomplete="off" class="form-control fromdate" style="display:none;" />
-            </div>
-            <div id="app4" class="comapp" style="display:none;">
-                <span id="lblToDate" class="todate" style="display:none;">To Date</span>
-            </div>
-            <div id="app5" class="comapp" style="display:none;">
-                <input type="text" id="dtpToDate" autocomplete="off" class="form-control todate" style="display:none;" />
-            </div>
-            <div id="appyeartx" class="clyeartx" style="display:none;">
-                <span id="lblyear" class="clyeartx" style="display:none;">Year</span>
-            </div>
-            <div id="appyear" class="clyear" style="display:none;">
-                <!--<input type="text" id="dtpyear" autocomplete="off" class="form-control todate" style="display:none;" />-->
-                <select class="form-control clyear" onchange="ClearAlert();" id="dlYear" style="display:none;"></select>
-            </div>
-        </div>
         <div class="row orderby">
             <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1">
                 <span class="orderby" style="display:none;">Order By</span>
@@ -650,10 +659,10 @@
     </div>
     <!--CAP-2181-->    
         <script>
-            sessionStorage.setItem("ScriptVersion", window.location.href.split('version=')[1].split('&')[0]);
-            ["jsMessage.js", "JSReport.js"].forEach(script => document.write(`<script src="JScripts/${script}?version=${sessionStorage.getItem("ScriptVersion") }"><\/script>`));
+            //sessionStorage.setItem("ScriptVersion", window.location.href.split('version=')[1].split('&')[0]);
+            //["jsMessage.js", "JSReport.js"].forEach(script => document.write(`<script src="JScripts/${script}?version=${sessionStorage.getItem("ScriptVersion") }"><\/script>`));
     </script>
-    <!--<script src="JScripts/jsMessage.js?v=v102.0"></script>
-    <script src="JScripts/JSReport.js?v=v102.0"></script>-->
+    <script src="JScripts/jsMessage.js?v=v106.0"></script>
+    <script src="JScripts/JSReport.js?v=v106.0"></script>
 </body>
 </html>
