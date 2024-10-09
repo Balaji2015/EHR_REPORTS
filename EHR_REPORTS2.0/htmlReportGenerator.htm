@@ -109,7 +109,7 @@
                 <select class="form-control" id="sltReportType" onchange="Report_Type()"></select>
             </div>
             <div id="app" class="app" style="display:none;padding:0px">
-                <label class="radio-inline" id="lbcurrent"><input type="radio" id="optcur" name="optradio" value="Current" checked>Current Date</label>
+                <label class="radio-inline" id="lbcurrent"><input type="radio"  name="optradio" value="Current" checked>Current Date</label>
                 <label class="radio-inline" style="margin-left:1px"><input type="radio" name="optradio" value="Range">Date Range: </label>
                 <!--<div class="optcur">
         <label class="radio-inline" id="lbcurrent"><input type="radio" id="optcur" name="optradio" value="Current" checked>Current Date</label>
@@ -662,7 +662,7 @@
             sessionStorage.setItem("ScriptVersion", window.location.href.split('version=')[1].split('&')[0]);
             ["jsMessage.js", "JSReport.js"].forEach(script => document.write(`<script src="JScripts/${script}?version=${sessionStorage.getItem("ScriptVersion") }"><\/script>`));
     </script>
-    <!--<script src="JScripts/jsMessage.js?v=v106.0"></script>
-    <script src="JScripts/JSReport.js?v=v106.0"></script>-->
+    <!--<script src="JScripts/jsMessage.js?v=v107.0"></script>
+    <script src="JScripts/JSReport.js?v=v107.0"></script>-->
 </body>
 </html>
