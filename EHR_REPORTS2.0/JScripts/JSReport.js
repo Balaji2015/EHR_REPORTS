@@ -526,34 +526,7 @@ function Report_Type() {
 
     }
     else {
-        if (report_type == "Audit_Log_Report") {
-            $("input[name='optradio'][value='Current']").prop('checked', true);
-            $("#dtpFromDate").prop("disabled", false);
-            $("#dtpToDate").prop("disabled", false);
-            $('#dtpFromDate')[0].value = Auditdate;
-            $('#dtpToDate')[0].value = date;
-            debugger;
-            $("#lbcurrent")[0].innerHTML = "";
-            $("#lbcurrent")[0].innerHTML = "<input type='radio'' id='optcur'' name='optradio'' value='Current' checked>Past Month";
-            $("#dtpFromDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
-            //$("input[name='optradio']:checked").val()
-            //$('#lbcurrent')[0].innerText='Past Date';
-            //$(".optcur").css({ "display": "none" });
-            //$(".optpast").css({ "display": "block" });
-            
-            //$('#dtpFromDate').datepicker('destroy');
-            //$('#dtpFromDate').datetimepicker('option', {
-            //    minDate: new Date(Auditdate),
-            //   /* maxDate: new Date(date),*/
-            //    maxDate: "+1m"
-            //});
-            //maxDate: new Date(new Date(Auditdate).setMonth(new Date(Auditdate).getMonth() + 2))
-            //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: '0m', , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
-            //$("#dtpFromDate").datetimepicker({ minDate: '1M',  closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
-            //$("#dtpFromDate").datetimepicker({ minDate: new Date(Auditdate),  defaultDate: Auditdate, closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
-            //$("#dtpToDate").datetimepicker({  closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
-
-        }
+        
         $(".app").css({ "display": "none" });
         $(".comapp").css({ "display": "block" });
         $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -565,6 +538,17 @@ function Report_Type() {
         $("#dtpFromDate").prop("disabled", false);
         $("#dtpToDate").prop("disabled", false);
         $("input[name='optradio'][value='Current']").prop('checked', true);
+        if (report_type == "Audit_Log_Report") {
+            $("input[name='optradio'][value='Current']").prop('checked', true);
+            $("#dtpFromDate").prop("disabled", true);
+            $("#dtpToDate").prop("disabled", true);
+            $('#dtpFromDate')[0].value = Auditdate;
+            $('#dtpToDate')[0].value = date;
+            debugger;
+            $("#lbcurrent")[0].innerHTML = "";
+            $("#lbcurrent")[0].innerHTML = "<input type='radio'  name='optradio' value='Current' checked onchange='funcurrent();'>Past Month";
+
+        }
     }
     if (report_type == "ELIGIBILITY_VERIFICATION_REPORT") {
         $(".evc").css({ "display": "block" });
@@ -1081,6 +1065,17 @@ function Report_Type() {
             var sReportName = $("#sltReportType option:selected").val();
             var facil = $("#sltFacility option:selected").val();
             FunReportCurrent(sReportName, facil);
+        }
+        debugger;
+        if (report_type == "Provider's_Appointment_Report") {
+            $(".app").css({ "display": "block" });
+            $("#dtpFromDate").prop("disabled", true);
+            $("#dtpToDate").prop("disabled", true);
+            $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
+            $("#app2").addClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
+            $("#app3").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
+            $("#app4").addClass("col-xs-1 col-sm-1 col-md-1 col-lg-1");
+            $("#app5").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
         }
     }
     else if (report_type == "eRx_Refill_Report" || report_type == "Icd_Difference_Report" || report_type == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || report_type == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT") {
@@ -1939,6 +1934,11 @@ function Report_Click(event) {
         else if (new Date($('#dtpFromDate').val()) >= new Date(ddate)) {
             sfuture = 'Y';
         }
+        if (ReportTempalteName == "Provider's_Appointment_Report") {
+            if ($("input[name='optradio']:checked").val() == "Current") {
+                sfuture = 'Y';
+            }
+        }
         var IsActive;
         if ($("#chkInActive")[0].checked == true) {
             IsActive = "N"
@@ -2273,48 +2273,48 @@ $(document).ready(function () {
     //UserCarrier = 0;
     ////UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
 
-    //var UserNames = "PHY_7";
-    //ProjectType = "CMG";
-    ////ProjectType = "WC";
-    ////ProjectType = "WISH_TEST";
-    ////var UserNames = "phy_Well";
-    ////ProjectType = "CAREPOINTE";
-    //////projecttype = "wish";
-    //////projecttype = "cmg_hit";RJ 1866 N OG AVE # 102
-    //FacilityName = "TEST FACILITY";
-    ////FacilityName = "1904 N OG AVE";
-    //var sUserRole = "physician";
-    //scurrphyid = "4844";
-    //publicsCurrPhyId = "4844";
+    var UserNames = "PHY_7";
+    ProjectType = "CMG";
+    //ProjectType = "WC";
+    //ProjectType = "WISH_TEST";
+    //var UserNames = "phy_Well";
+    //ProjectType = "CAREPOINTE";
+    ////projecttype = "wish";
+    ////projecttype = "cmg_hit";RJ 1866 N OG AVE # 102
+    FacilityName = "TEST FACILITY";
+    //FacilityName = "1904 N OG AVE";
+    var sUserRole = "physician";
+    scurrphyid = "4844";
+    publicsCurrPhyId = "4844";
 
 
 
 
-    sCurrPhyId = "";
-    var UserNames = "";
-    var FacilityName = "";
-    var sUserRole = "";
-    var re = /%20/gi;
-    var vlocation = window.location.href.split('&');
-    window.location.href.split('&')[1].indexOf("CUserRole=")
-    for (var l = 0; l < vlocation.length; l++) {
-        if (vlocation[l].indexOf("CUserRole=") > -1)
-            sUserRole = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("CUserName=") > -1)
-            UserNames = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("CFacilityName=") > -1)
-            FacilityName = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("ProjectType=") > -1)
-            ProjectType = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("UserCarrier=") > -1)
-            UserCarrier = vlocation[l].split("=")[1];
-        if (vlocation[l].indexOf("CurrPhyId=") > -1) {
-            sCurrPhyId = vlocation[l].split("=")[1];
-            publicsCurrPhyId = vlocation[l].split("=")[1];
-        }
+    //sCurrPhyId = "";
+    //var UserNames = "";
+    //var FacilityName = "";
+    //var sUserRole = "";
+    //var re = /%20/gi;
+    //var vlocation = window.location.href.split('&');
+    //window.location.href.split('&')[1].indexOf("CUserRole=")
+    //for (var l = 0; l < vlocation.length; l++) {
+    //    if (vlocation[l].indexOf("CUserRole=") > -1)
+    //        sUserRole = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("CUserName=") > -1)
+    //        UserNames = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("CFacilityName=") > -1)
+    //        FacilityName = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("ProjectType=") > -1)
+    //        ProjectType = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("UserCarrier=") > -1)
+    //        UserCarrier = vlocation[l].split("=")[1];
+    //    if (vlocation[l].indexOf("CurrPhyId=") > -1) {
+    //        sCurrPhyId = vlocation[l].split("=")[1];
+    //        publicsCurrPhyId = vlocation[l].split("=")[1];
+    //    }
 
-    }
-    FacilityName = FacilityName.replace(re, ' ');
+    //}
+    //FacilityName = FacilityName.replace(re, ' ');
     FacilityName2 = FacilityName
     legal_org = ProjectType;
 
@@ -3134,8 +3134,8 @@ $(document).ready(function () {
             else {
                 $('#dtpFromDate')[0].value = Auditdate;
                 $('#dtpToDate')[0].value = date;
-                $("#dtpFromDate").prop("disabled", false);
-                $("#dtpToDate").prop("disabled", false);
+                $("#dtpFromDate").prop("disabled", true);
+                $("#dtpToDate").prop("disabled", true);
                //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: '+1M' , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
                //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: Auditdate , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
             }
@@ -3146,6 +3146,10 @@ $(document).ready(function () {
             $('#dtpToDate')[0].value = date;
             $("#dtpFromDate").prop("disabled", false);
             $("#dtpToDate").prop("disabled", false);
+            if ($('#sltReportType').val() == "Audit_Log_Report") {
+                $('#dtpFromDate')[0].value = Auditdate;
+                $('#dtpToDate')[0].value = date;
+            }
         }
     });
 
@@ -3757,7 +3761,7 @@ function ClearAlert() {
     //$(".optcur").css({ "display": "block" });
     //$(".optpast").css({ "display": "none" });
     $("#lbcurrent")[0].innerHTML = "";
-    $("#lbcurrent")[0].innerHTML = "<input type='radio'' id='optcur'' name='optradio'' value='Current' checked>Current Date";
+    $("#lbcurrent")[0].innerHTML = "<input type='radio'  name='optradio' value='Current' checked onchange='funcurrent();'>Current Date";
 }
 
 function getMessage(number) {
@@ -4332,11 +4336,41 @@ function currentowner() {
     var facil = $("#sltFacility option:selected").val();
 
 }
-
+$('.pnradio').click(function () {
+    alert()
+});
 //function download() {
 //    $(top.window.document).find('#ReportFrame')[0].src = "download.aspx?ProjectType=" + ProjectType + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PatientID=" + sPatientID + "&PhysicianID=" + sPhysicianID + "&future=" + sfuture;
 //    //var vroot = "download.aspx?Environment=" + CEnvironment + "&Product=" + CProduct + "&Type=" + CType + "&Role=" + CRole + "&Refere=" + CRefere;"ProjectType": ProjectType,
 
 //}
+
+function funcurrent() {    
+    if ($("input[name='optradio']:checked").val() == "Current") {
+        if ($('#sltReportType').val() != "Audit_Log_Report") {
+            $('#dtpFromDate')[0].value = date;
+            $('#dtpToDate')[0].value = date;
+            $("#dtpFromDate").prop("disabled", true);
+            $("#dtpToDate").prop("disabled", true);
+        }
+        else {
+            $('#dtpFromDate')[0].value = Auditdate;
+            $('#dtpToDate')[0].value = date;
+            $("#dtpFromDate").prop("disabled", true);
+            $("#dtpToDate").prop("disabled", true);            
+        }
+
+    }
+    else {
+        $('#dtpFromDate')[0].value = date;
+        $('#dtpToDate')[0].value = date;
+        $("#dtpFromDate").prop("disabled", false);
+        $("#dtpToDate").prop("disabled", false);
+        if ($('#sltReportType').val() == "Audit_Log_Report") {
+            $('#dtpFromDate')[0].value = Auditdate;
+            $('#dtpToDate')[0].value = date;
+        }
+    }
+}
 
 
