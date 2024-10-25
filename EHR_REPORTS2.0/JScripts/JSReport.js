@@ -431,6 +431,9 @@ function Date_Change() {
 }
 function Report_Type() {
     ClearAlert();
+    //CAP-2628
+    $("#lbcurrent")[0].innerHTML = "";    
+    $("#lbcurrent")[0].innerHTML = "<input type='radio'  name='optradio' value='Current' checked onchange='funcurrent();'>Current Date";
     $("#dtpFromDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y', onSelectDate: function (dateText, inst) { Date_Change(); } });
     debugger;
     //$("#optcur").attr('checked', true);
@@ -3753,15 +3756,7 @@ function ShowAlert(sAlertText, sAlertType) {
 function ClearAlert() {
     $('#dvAlerts').hide(300).empty();
     $('#mainHolder').css('margin-top', '5%');
-    $("#sltAncillary").val("0");
-    //if ($('#lbcurrent').text() == 'Past Date') {
-    //    //$('#lbcurrent').innerText('Current Date');
-    //    //$('#lbcurrent')[0].innerText = 'Current Date';
-    //}
-    //$(".optcur").css({ "display": "block" });
-    //$(".optpast").css({ "display": "none" });
-    $("#lbcurrent")[0].innerHTML = "";
-    $("#lbcurrent")[0].innerHTML = "<input type='radio'  name='optradio' value='Current' checked onchange='funcurrent();'>Current Date";
+    $("#sltAncillary").val("0");   
 }
 
 function getMessage(number) {
