@@ -567,13 +567,17 @@ namespace Acurus.Capella.UI.WebServices
             IList<StaticLookup> sessionProcess = new List<StaticLookup>();
             if (sReportName == "Icd_Difference_Report" || sReportName == "ICD_DIFFERENCE_ASSESSMENT_VS_SERVICE_PROCEDURE_REPORT" || sReportName == "ICD_DIFFERENCE_SERVICE_PROCEDURE_VS_ASSESSMENT_REPORT" && HttpContext.Current.Session["ICDDIFFERENCE"] != null)
             {
-                sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ICDDIFFERENCE"]);
+                StaticLookupManager StaticLookupMngr = new StaticLookupManager();
+                //sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ICDDIFFERENCE"]);
+                sessionProcess = StaticLookupMngr.GetlistStaticLookupByFieldName(ProjectType, "ICD DIFFERENCE");
             }
             if (sReportName == "Office_Manager_Summary_Report" && HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"] != null)
             {
-                sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"]);
+                StaticLookupManager StaticLookupMngr = new StaticLookupManager();
+                sessionProcess = StaticLookupMngr.GetlistStaticLookupByFieldName(ProjectType, "OFFICE MANGER SUMMARY REPORT");
+                //sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"]);
             }
-            
+
             if (sReportName == "Appointment_Report")
             {
                 StaticLookupManager StaticLookupMngr = new StaticLookupManager();
