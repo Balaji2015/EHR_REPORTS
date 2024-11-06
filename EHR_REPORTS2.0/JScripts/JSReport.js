@@ -64,6 +64,9 @@ var UserCarrier;
 var USERACCESS;
 var RWTYear;
 var RWTYearList = [];
+//CAP-2648 - CAP-2658
+var sDBConnection_DOM;
+var REPORTS_DOM;
 //function RadWindowClose() {
 //    var oWindow = null;
 //    if (window.radWindow)
@@ -1791,13 +1794,35 @@ function Report_Click(event) {
         if (window.location.ancestorOrigins[0].split(':')[0] != "https")
             sBIRTReportUrl = sBIRTHTTPUrl + sBIRTReportUrl.split('/birt')[1];
     }
-
-
-    if (ReportTempalteName != "Patient_Seen_and_Not_Seen_Report") {
-        ReportUrl = sBIRTReportUrl + "_" + ReportTempalteName.toUpperCase() + ".rptdesign" + sDBConnection;
+    //CAP-2648
+    debugger;
+    var bdom = false;
+    var vREPORTS_DOM = REPORTS_DOM.toUpperCase().split(',');
+    if (vREPORTS_DOM != null) {
+        for (var i = 0; i < vREPORTS_DOM.length; i++) {
+            if (ReportTempalteName.toUpperCase() == vREPORTS_DOM[i]) {
+                bdom = true;
+                break;
+            }
+        }
+    }
+    var vdbconnection;
+    if (bdom == false) {
+        vdbconnection = sDBConnection;
     }
     else {
-        ReportUrl = sBIRTReportUrl + "_" + sReportFor.toUpperCase() + "_REPORT.rptdesign" + sDBConnection;
+        vdbconnection = sDBConnection_DOM;
+    }
+    //========
+    if (ReportTempalteName != "Patient_Seen_and_Not_Seen_Report") {
+        //CAP-2648
+        //ReportUrl = sBIRTReportUrl + "_" + ReportTempalteName.toUpperCase() + ".rptdesign" + sDBConnection;
+        ReportUrl = sBIRTReportUrl + "_" + ReportTempalteName.toUpperCase() + ".rptdesign" + vdbconnection;
+    }
+    else {
+        //CAP-2648
+        //ReportUrl = sBIRTReportUrl + "_" + sReportFor.toUpperCase() + "_REPORT.rptdesign" + sDBConnection;
+        ReportUrl = sBIRTReportUrl + "_" + sReportFor.toUpperCase() + "_REPORT.rptdesign" + vdbconnection;
     }
 
     if (ReportTempalteName == "Audit_Log_Report" || ReportTempalteName == "Coders_Report" || ReportTempalteName == "CODERS_REPORT_FOR_PATIENTS_SEEN_REPORT" || ReportTempalteName == "Transportation_Report" || ReportTempalteName == "APPOINTMENTS_SCHEDULED_REPORT" || ReportTempalteName == "Copay_Report" || ReportTempalteName == "Block_Calendar_Report") {
@@ -2371,6 +2396,9 @@ $(document).ready(function () {
 
             sBIRTReportUrl = ReportLoadList.BIRTUrl;
             sDBConnection = ReportLoadList.DBConnection;
+            //CAP-2648 - CAP-2658
+            sDBConnection_DOM = ReportLoadList.DBConnection_DOM;
+            REPORTS_DOM = ReportLoadList.REPORTS_DOM;
             sBIRTHTTPUrl = ReportLoadList.BIRTHTTPUrl;
             $("#sltin option").remove();
             $("#sltin").append('<option value="0">' + "--Select Tin--" + '</option>');

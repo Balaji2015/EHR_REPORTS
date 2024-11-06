@@ -158,8 +158,7 @@ namespace Acurus.Capella.UI.WebServices
                 sPSFacilityList += "'" + PatientSeenFacilityName[iFac].Fac_Name + "',";
             }
             //string connectionString = string.Empty;
-            string[] conString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + ProjectType.ToUpper()].ToString().Split(';');
-
+            string[] conString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + ProjectType.ToUpper()].ToString().Split(';');                        
             //string sProjectType = System.Configuration.ConfigurationManager.AppSettings["ProjectType"].ToString();
             string sBIRTReportUrl = string.Empty;
             sBIRTReportUrl = System.Configuration.ConfigurationManager.AppSettings["BIRTReportUrl_" + ProjectType].ToString() + "CAPELLA_" + ProjectType;
@@ -170,8 +169,8 @@ namespace Acurus.Capella.UI.WebServices
             NHibernate.Cfg.Configuration cfg = new NHibernate.Cfg.Configuration().Configure();
             //string[] conString = cfg.GetProperty(NHibernate.Cfg.Environment.ConnectionString).ToString().Split(';');
 
-            string sDataBase = string.Empty;
-            string sDataSource = string.Empty;
+            string sDataBase = string.Empty;           
+            string sDataSource = string.Empty;           
             string sUserId = string.Empty;
             string sPassword = string.Empty;
             string sPort = "3306";
@@ -183,7 +182,7 @@ namespace Acurus.Capella.UI.WebServices
                 }
                 if (conString[i].ToString().ToUpper().Contains("DATA SOURCE=") == true)
                 {
-                    sDataSource = conString[i].ToString().Split('=')[1];
+                    sDataSource = conString[i].ToString().Split('=')[1];                    
                 }
                 if (conString[i].ToString().ToUpper().Contains("USER ID=") == true)
                 {
@@ -198,18 +197,56 @@ namespace Acurus.Capella.UI.WebServices
                     sPort = conString[i].ToString().Split('=')[1];
                 }
             }
+            //CAP-2648 - CAP-2658            
+            //sDataSource_DOM = System.Configuration.ConfigurationManager.AppSettings["DOM_DATASOURCE"].ToString(); 
+            string sDOMREPORTS = System.Configuration.ConfigurationManager.AppSettings["DOM_REPORTS"].ToString();
+            string[] conString_DOM = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_DOM_" + ProjectType.ToUpper()].ToString().Split(';');
+            string sDataBase_DOM = string.Empty;            
+            string sDataSource_DOM = string.Empty;
+            string sUserId_DOM = string.Empty;
+            string sPassword_DOM = string.Empty;
+            string sPort_DOM = "3306";
+            for (int i = 0; i < conString_DOM.Length; i++)
+            {
+                if (conString_DOM[i].ToString().ToUpper().Contains("DATABASE=") == true)
+                    sDataBase_DOM = conString_DOM[i].ToString().Split('=')[1];
+                if (conString_DOM[i].ToString().ToUpper().Contains("DATA SOURCE=") == true)
+                    sDataSource_DOM = conString_DOM[i].ToString().Split('=')[1];                              
+                if (conString_DOM[i].ToString().ToUpper().Contains("USER ID=") == true)
+                    sUserId_DOM = conString_DOM[i].ToString().Split('=')[1];
+                if (conString_DOM[i].ToString().ToUpper().Contains("PASSWORD=") == true)
+                    sPassword_DOM = conString_DOM[i].ToString().Split('=')[1];
+                if (conString_DOM[i].ToString().ToUpper().Contains("PORT=") == true)
+                    sPort_DOM = conString_DOM[i].ToString().Split('=')[1];
+            }
+            //============
+
             string sodaURL = string.Empty;
+            string sodaURL_DOM = string.Empty;
             string sAzure = System.Configuration.ConfigurationManager.AppSettings["Azure"].ToString();
             if (sAzure == "Y")
+            {
                 sodaURL = "jdbc:mysql://" + sDataSource + ":" + sPort + "/" + sDataBase + "?useSSL=true&requireSSL=false";
+                //CAP-2648 - CAP-2658
+                sodaURL_DOM = "jdbc:mysql://" + sDataSource_DOM + ":" + sPort_DOM + "/" + sDataBase_DOM + "?useSSL=true&requireSSL=false";
+            }
             else
+            {
                 sodaURL = "jdbc:mysql://" + sDataSource + ":" + sPort + "/" + sDataBase;
+                //CAP-2648 - CAP-2658
+                sodaURL_DOM = "jdbc:mysql://" + sDataSource_DOM + ":" + sPort_DOM + "/" + sDataBase_DOM;
+            }
+                
 
             string sodaUser = sUserId;
             string sodaPassword = sPassword;
             string sDBConnection = "&odaURL=" + sodaURL + "&odaUser=" + sodaUser + "&odaPassword=" + sodaPassword;
+            //CAP-2648 - CAP-2658
+            string sodaUser_DOM = sUserId_DOM;
+            string sodaPassword_DOM = sPassword_DOM;
+            string sDBConnection_DOM = "&odaURL=" + sodaURL_DOM + "&odaUser=" + sodaUser_DOM + "&odaPassword=" + sodaPassword_DOM;
 
-            var result = new { ReportNameList = ReportNameList, FacilityList = FacilityList, PhysicianList = PhyUserList.PhyList, AllPhysicianList = AllPhyUserList.PhyList, FacilityName = sFacilityName, UserRole = ClientSession.UserRole, UserID = ClientSession.PhysicianId, UserName = ClientSession.UserName, CurrentOwnerList = CurrentOwnerList, CurrentProcessList = CurrentProcessList, BIRTUrl = sBIRTReportUrl, DBConnection = sDBConnection, sPSFacilityList = sPSFacilityList.TrimEnd(','), ApptCurrentProcessList = sApptCPName.TrimEnd(','), EncCurrentProcessList = sEncCPName.TrimEnd(','), Gender = GenderList, Age = AGEList, Year = YEARList, Insurance = INSURANCESList, MapTinGroupList = StaticLookUpTINList, MachineTECHNICIAN = MachineTechnicianList, TECHNICIAN = TECHNICIANphylist, Carrier = LCarrier, Measure = LMEASURES, BIRTHTTPUrl = sBIRTHTTPUrl, USERACCESS = LUSERACCESS }; //, 
+            var result = new { ReportNameList = ReportNameList, FacilityList = FacilityList, PhysicianList = PhyUserList.PhyList, AllPhysicianList = AllPhyUserList.PhyList, FacilityName = sFacilityName, UserRole = ClientSession.UserRole, UserID = ClientSession.PhysicianId, UserName = ClientSession.UserName, CurrentOwnerList = CurrentOwnerList, CurrentProcessList = CurrentProcessList, BIRTUrl = sBIRTReportUrl, DBConnection = sDBConnection, sPSFacilityList = sPSFacilityList.TrimEnd(','), ApptCurrentProcessList = sApptCPName.TrimEnd(','), EncCurrentProcessList = sEncCPName.TrimEnd(','), Gender = GenderList, Age = AGEList, Year = YEARList, Insurance = INSURANCESList, MapTinGroupList = StaticLookUpTINList, MachineTECHNICIAN = MachineTechnicianList, TECHNICIAN = TECHNICIANphylist, Carrier = LCarrier, Measure = LMEASURES, BIRTHTTPUrl = sBIRTHTTPUrl, USERACCESS = LUSERACCESS, DBConnection_DOM = sDBConnection_DOM, REPORTS_DOM = sDOMREPORTS }; //, 
             return JsonConvert.SerializeObject(result);
         }
         [WebMethod(EnableSession = true)]
