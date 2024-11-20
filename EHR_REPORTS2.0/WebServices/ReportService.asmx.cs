@@ -671,11 +671,12 @@ namespace Acurus.Capella.UI.WebServices
             PhysicianPOVManager pvMngr = new PhysicianPOVManager();
             IList<PhysicianPOV> lstPlanname = new List<PhysicianPOV>();
             IList<PhysicianPOV> lstcarriername = new List<PhysicianPOV>();
-            lstPlanname = pvMngr.GetInsurancePlan(ProjectType);
+            //CAP-2627
+            //lstPlanname = pvMngr.GetInsurancePlan(ProjectType);
             lstcarriername = pvMngr.GetCarriername(ProjectType);
-            var result = new { LPlan = lstPlanname, Lcarriername = lstcarriername };
+            //var result = new { LPlan = lstPlanname, Lcarriername = lstcarriername };
+            var result = new { Lcarriername = lstcarriername };
             return JsonConvert.SerializeObject(result);
-
 
         }
 
