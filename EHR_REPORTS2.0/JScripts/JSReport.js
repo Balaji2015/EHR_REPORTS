@@ -1786,6 +1786,12 @@ function Report_Click(event) {
     if (parseInt($("#dlYear option:selected").val()) != 0) {
         vYear = $("#dlYear option:selected").val();
     }
+    //CAP-2703
+    if ($("#sltReportType option:selected").val() == "RWT_MEASURE_REPORT") {
+        if ($("#dlYear option:selected").val() == "0")
+            ShowAlert(getMessage("107"), "danger");
+        return false;
+    }
     //var subProjectType = "wish"
     var ReportUrl;
     debugger;
@@ -1881,9 +1887,10 @@ function Report_Click(event) {
         if ($("#sltCarrier option:selected").val() != null && $("#sltCarrier option:selected").val() != "0") {
             Carrier = $("#sltCarrier option:selected").val();
         }
-        if ($("#sltInsurancePlan option:selected").val() != null && $("#sltInsurancePlan option:selected").val() != "0") {
-            PlanName = $("#sltInsurancePlan option:selected").val();
-        }
+        //CAP-2627
+        //if ($("#sltInsurancePlan option:selected").val() != null && $("#sltInsurancePlan option:selected").val() != "0") {
+        //    PlanName = $("#sltInsurancePlan option:selected").val();
+        //}
         var wishcurrentlist = ApptCurrentProcessList;
         //if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
         //    if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
@@ -4111,12 +4118,12 @@ function functionPlanCarrier() {
                 var planList = ReportLoadList.LPlan;
                 var carrierList = ReportLoadList.Lcarriername;
 
-                $("#sltInsurancePlan option").remove();
-                $("#sltInsurancePlan").append('<option value="' + '0' + '">' + "--Select Plan --" + '</option>');
-                for (i = 0; i < planList.length; i++) {
-                    var arrtypeName = planList[i].Insurance_plan_name;
-                    $("#sltInsurancePlan").append('<option value="' + arrtypeName + '">' + arrtypeName + '</option>');
-                }
+                //$("#sltInsurancePlan option").remove();
+                //$("#sltInsurancePlan").append('<option value="' + '0' + '">' + "--Select Plan --" + '</option>');
+                //for (i = 0; i < planList.length; i++) {
+                //    var arrtypeName = planList[i].Insurance_plan_name;
+                //    $("#sltInsurancePlan").append('<option value="' + arrtypeName + '">' + arrtypeName + '</option>');
+                //}
 
                 $("#sltCarrier option").remove();
                 $("#sltCarrier").append('<option value="' + '0' + '">' + "--Select carrier name --" + '</option>');
