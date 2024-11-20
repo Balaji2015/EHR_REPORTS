@@ -32,3 +32,17 @@ E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Debug\DataAccess.cspr
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Debug\DataAccess.csproj.CopyComplete
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Debug\Acurus.Capella.DataAccess.dll
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Debug\Acurus.Capella.DataAccess.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\hibernate.cfg.xml
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\Acurus.Capella.DataAccess.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\Acurus.Capella.DataAccess.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\Acurus.Capella.Core.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\System.Memory.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\System.Numerics.Vectors.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\System.Buffers.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Debug\Acurus.Capella.Core.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Debug\DataAccess.csproj.AssemblyReference.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Debug\DataAccess.csproj.CoreCompileInputs.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Debug\DataAccess.csproj.CopyComplete
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Debug\Acurus.Capella.DataAccess.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Debug\Acurus.Capella.DataAccess.pdb

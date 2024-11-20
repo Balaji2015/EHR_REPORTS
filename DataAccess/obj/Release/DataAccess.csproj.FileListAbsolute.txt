@@ -28,3 +28,20 @@ E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Release\DataAccess.cs
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Release\DataAccess.csproj.CopyComplete
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Release\Acurus.Capella.DataAccess.dll
 E:\Development\MIGRATION- 33\EHR_REPORTS2.0\DataAccess\obj\Release\Acurus.Capella.DataAccess.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\hibernate.cfg.xml
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\Acurus.Capella.DataAccess.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\Acurus.Capella.DataAccess.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\Acurus.Capella.Core.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\mysql.data.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\NHibernate.ByteCode.LinFu.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\NHibernate.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\System.Memory.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\System.Threading.Tasks.Extensions.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\System.Numerics.Vectors.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\System.Buffers.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\bin\Release\Acurus.Capella.Core.pdb
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Release\DataAccess.csproj.AssemblyReference.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Release\DataAccess.csproj.CoreCompileInputs.cache
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Release\DataAccess.csproj.CopyComplete
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Release\Acurus.Capella.DataAccess.dll
+E:\Acurus_Web\Solutions\Capella2.0\2024-11-29 - BRANCH_EHR_REPORTS_2_0_20241129\DataAccess\obj\Release\Acurus.Capella.DataAccess.pdb

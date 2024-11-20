@@ -4,210 +4,226 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 -->
 <Project>
   <PropertyGroup>
-    <_PublishTargetUrl>E:\builds\Reports_publish</_PublishTargetUrl>
-    <History>True|2022-10-18T07:16:57.3663401Z;True|2022-10-18T11:38:33.5360930+05:30;True|2022-10-13T14:56:15.1383956+05:30;True|2022-10-07T15:22:02.4379392+05:30;True|2022-10-07T15:17:58.8869497+05:30;True|2022-10-07T12:45:57.1349921+05:30;True|2022-10-03T12:56:42.6844038+05:30;True|2022-09-27T17:21:38.9233453+05:30;True|2022-09-02T16:07:26.6527067+05:30;</History>
+    <_PublishTargetUrl>C:\Users\BalajiT\Desktop\Publish\REPORT - PUBLISH</_PublishTargetUrl>
+    <History>True|2024-08-31T05:38:18.9825506Z;True|2022-10-18T12:46:57.3663401+05:30;True|2022-10-18T11:38:33.5360930+05:30;True|2022-10-13T14:56:15.1383956+05:30;True|2022-10-07T15:22:02.4379392+05:30;True|2022-10-07T15:17:58.8869497+05:30;True|2022-10-07T12:45:57.1349921+05:30;True|2022-10-03T12:56:42.6844038+05:30;True|2022-09-27T17:21:38.9233453+05:30;True|2022-09-02T16:07:26.6527067+05:30;</History>
+    <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/Acurus.Capella.Core.dll">
-      <publishTime>10/18/2022 11:38:25</publishTime>
+      <publishTime>08/31/2024 11:08:16</publishTime>
     </File>
     <File Include="bin/Acurus.Capella.Core.pdb">
-      <publishTime>10/18/2022 11:38:25</publishTime>
+      <publishTime>08/31/2024 11:08:16</publishTime>
     </File>
     <File Include="bin/Acurus.Capella.DataAccess.dll">
-      <publishTime>10/18/2022 12:46:54</publishTime>
+      <publishTime>08/31/2024 11:08:17</publishTime>
     </File>
     <File Include="bin/Acurus.Capella.DataAccess.pdb">
-      <publishTime>10/18/2022 12:46:54</publishTime>
+      <publishTime>08/31/2024 11:08:17</publishTime>
     </File>
     <File Include="bin/Acurus.Capella.UI.dll">
-      <publishTime>10/19/2022 10:48:28</publishTime>
+      <publishTime>08/31/2024 11:08:17</publishTime>
     </File>
     <File Include="bin/Acurus.Capella.UI.dll.config">
-      <publishTime>07/15/2022 14:24:57</publishTime>
+      <publishTime>08/31/2024 11:06:59</publishTime>
     </File>
     <File Include="bin/Acurus.Capella.UI.pdb">
-      <publishTime>10/19/2022 10:48:28</publishTime>
+      <publishTime>08/31/2024 11:08:17</publishTime>
     </File>
     <File Include="bin/Iesi.Collections.dll">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="bin/itextsharp.dll">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="bin/log4net.dll">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
-      <publishTime>04/18/2022 15:09:13</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="bin/mysql.data.dll">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/29/2024 12:21:13</publishTime>
     </File>
     <File Include="bin/Newtonsoft.Json.dll">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="bin/NHibernate.ByteCode.LinFu.dll">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="bin/NHibernate.dll">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
-      <publishTime>05/19/2020 07:21:56</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe.config">
-      <publishTime>05/19/2020 07:21:56</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/csc.rsp">
-      <publishTime>05/19/2020 07:10:20</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/csi.exe">
-      <publishTime>05/19/2020 07:22:16</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/csi.exe.config">
-      <publishTime>05/19/2020 07:22:16</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/csi.rsp">
-      <publishTime>05/19/2020 07:10:40</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
-      <publishTime>05/19/2020 07:17:18</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
-      <publishTime>05/19/2020 07:21:40</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
-      <publishTime>05/19/2020 07:21:58</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
-      <publishTime>05/19/2020 07:19:16</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
-      <publishTime>05/19/2020 07:19:32</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
-      <publishTime>05/19/2020 07:20:04</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
-      <publishTime>05/19/2020 07:10:20</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
-      <publishTime>05/12/2017 07:06:44</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
-      <publishTime>05/12/2017 07:06:44</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.Managed.Core.targets">
-      <publishTime>05/19/2020 07:10:20</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
-      <publishTime>05/19/2020 07:10:20</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Buffers.dll">
-      <publishTime>07/19/2017 22:31:28</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Collections.Immutable.dll">
-      <publishTime>05/16/2018 01:59:34</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Memory.dll">
-      <publishTime>04/18/2019 04:54:34</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Numerics.Vectors.dll">
-      <publishTime>07/19/2017 22:31:36</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Reflection.Metadata.dll">
-      <publishTime>05/16/2018 01:59:44</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Runtime.CompilerServices.Unsafe.dll">
-      <publishTime>11/15/2019 22:07:58</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Text.Encoding.CodePages.dll">
-      <publishTime>11/30/2018 05:09:18</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/System.Threading.Tasks.Extensions.dll">
-      <publishTime>06/19/2019 00:38:48</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/vbc.exe">
-      <publishTime>05/19/2020 07:20:06</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/vbc.exe.config">
-      <publishTime>05/19/2020 07:20:06</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/vbc.rsp">
-      <publishTime>05/19/2020 07:10:26</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/VBCSCompiler.exe">
-      <publishTime>05/19/2020 07:22:02</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
     </File>
     <File Include="bin/roslyn/VBCSCompiler.exe.config">
-      <publishTime>05/19/2020 07:22:02</publishTime>
+      <publishTime>08/31/2024 10:55:09</publishTime>
+    </File>
+    <File Include="bin/System.Buffers.dll">
+      <publishTime>03/01/2023 14:36:18</publishTime>
+    </File>
+    <File Include="bin/System.Memory.dll">
+      <publishTime>03/01/2023 14:36:19</publishTime>
+    </File>
+    <File Include="bin/System.Numerics.Vectors.dll">
+      <publishTime>03/01/2023 14:36:19</publishTime>
+    </File>
+    <File Include="bin/System.Runtime.CompilerServices.Unsafe.dll">
+      <publishTime>03/01/2023 14:36:19</publishTime>
+    </File>
+    <File Include="bin/System.Threading.Tasks.Extensions.dll">
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="download.aspx">
-      <publishTime>07/26/2022 15:17:40</publishTime>
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="ErrorMessage.xml">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:06</publishTime>
     </File>
     <File Include="frmReportHome.aspx">
-      <publishTime>07/26/2022 15:17:40</publishTime>
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="Global.asax">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="htmlReportGenerator.htm">
-      <publishTime>10/18/2022 11:40:11</publishTime>
+      <publishTime>08/31/2024 10:55:08</publishTime>
     </File>
     <File Include="JScripts/bootstrap.min.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/jquery-1.11.3.min.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/jquery-1.12.2.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/jquery-2.1.3.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/jquery-2.2.3.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/jquery.datetimepicker.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/JSErrorMessage.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/jsMessage.js">
-      <publishTime>04/18/2022 15:09:04</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="JScripts/JSReport.js">
-      <publishTime>10/19/2022 10:48:14</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="Properties/PublishProfiles/CVS/Entries">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="Properties/PublishProfiles/CVS/Entries.Extra">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="Properties/PublishProfiles/CVS/Entries.Extra.Old">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="Properties/PublishProfiles/CVS/Entries.Old">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="Properties/PublishProfiles/CVS/Repository">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="Properties/PublishProfiles/CVS/Root">
-      <publishTime>07/26/2022 15:17:39</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="Properties/PublishProfiles/FolderProfile.pubxml.user">
-      <publishTime>10/19/2022 10:43:43</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
     <File Include="WebServices/ReportService.asmx">
-      <publishTime>04/18/2022 15:09:10</publishTime>
+      <publishTime>08/31/2024 10:55:07</publishTime>
     </File>
   </ItemGroup>
 </Project>
