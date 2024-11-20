@@ -2293,21 +2293,21 @@ function GetPhysicianbyTIN() {
 $(document).ready(function () {
     debugger;
     
-    //var UserNames = "CO_WELL";
-    //ProjectType = "CMG";
-    ProjectType = "WC";
-    //var UserNames = "PHY_WELL";
-    var UserNames = "BFOYE";
-    //var UserNames = "CO_WELL";
-    //ProjectType = "CAREPOINTE";
-    ////projecttype = "wish";
-    ////projecttype = "cmg_hit";
-    FacilityName = "WC TEST FACILITY";
-    var sUserRole = "Physician";
-    scurrphyid = "515";
-    publicsCurrPhyId = "515";
-    UserCarrier = 0;
-    //UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
+    ////var UserNames = "CO_WELL";
+    ////ProjectType = "CMG";
+    //ProjectType = "WC";
+    ////var UserNames = "PHY_WELL";
+    //var UserNames = "BFOYE";
+    ////var UserNames = "CO_WELL";
+    ////ProjectType = "CAREPOINTE";
+    //////projecttype = "wish";
+    //////projecttype = "cmg_hit";
+    //FacilityName = "WC TEST FACILITY";
+    //var sUserRole = "Physician";
+    //scurrphyid = "515";
+    //publicsCurrPhyId = "515";
+    //UserCarrier = 0;
+    ////UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
 
     //var UserNames = "PHY_7";
     //ProjectType = "CMG";
@@ -2326,31 +2326,31 @@ $(document).ready(function () {
 
 
 
-    //sCurrPhyId = "";
-    //var UserNames = "";
-    //var FacilityName = "";
-    //var sUserRole = "";
-    //var re = /%20/gi;
-    //var vlocation = window.location.href.split('&');
-    //window.location.href.split('&')[1].indexOf("CUserRole=")
-    //for (var l = 0; l < vlocation.length; l++) {
-    //    if (vlocation[l].indexOf("CUserRole=") > -1)
-    //        sUserRole = vlocation[l].split("=")[1];
-    //    if (vlocation[l].indexOf("CUserName=") > -1)
-    //        UserNames = vlocation[l].split("=")[1];
-    //    if (vlocation[l].indexOf("CFacilityName=") > -1)
-    //        FacilityName = vlocation[l].split("=")[1];
-    //    if (vlocation[l].indexOf("ProjectType=") > -1)
-    //        ProjectType = vlocation[l].split("=")[1];
-    //    if (vlocation[l].indexOf("UserCarrier=") > -1)
-    //        UserCarrier = vlocation[l].split("=")[1];
-    //    if (vlocation[l].indexOf("CurrPhyId=") > -1) {
-    //        sCurrPhyId = vlocation[l].split("=")[1];
-    //        publicsCurrPhyId = vlocation[l].split("=")[1];
-    //    }
+    sCurrPhyId = "";
+    var UserNames = "";
+    var FacilityName = "";
+    var sUserRole = "";
+    var re = /%20/gi;
+    var vlocation = window.location.href.split('&');
+    window.location.href.split('&')[1].indexOf("CUserRole=")
+    for (var l = 0; l < vlocation.length; l++) {
+        if (vlocation[l].indexOf("CUserRole=") > -1)
+            sUserRole = vlocation[l].split("=")[1];
+        if (vlocation[l].indexOf("CUserName=") > -1)
+            UserNames = vlocation[l].split("=")[1];
+        if (vlocation[l].indexOf("CFacilityName=") > -1)
+            FacilityName = vlocation[l].split("=")[1];
+        if (vlocation[l].indexOf("ProjectType=") > -1)
+            ProjectType = vlocation[l].split("=")[1];
+        if (vlocation[l].indexOf("UserCarrier=") > -1)
+            UserCarrier = vlocation[l].split("=")[1];
+        if (vlocation[l].indexOf("CurrPhyId=") > -1) {
+            sCurrPhyId = vlocation[l].split("=")[1];
+            publicsCurrPhyId = vlocation[l].split("=")[1];
+        }
 
-    //}
-    //FacilityName = FacilityName.replace(re, ' ');
+    }
+    FacilityName = FacilityName.replace(re, ' ');
     FacilityName2 = FacilityName
     legal_org = ProjectType;
 
