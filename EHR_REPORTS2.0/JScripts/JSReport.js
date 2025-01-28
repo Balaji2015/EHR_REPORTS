@@ -11,7 +11,15 @@ var y = duedate.getFullYear();
 var arr = new Array("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec");
 var date = d + "-" + arr[m] + "-" + y;
 var ddate = dd + "-" + arr[m] + "-" + y;
-var Auditdate = d + "-" + arr[m - 1] + "-" + y;
+//CAP-2889
+var Auditdate;
+if (m == 0) {
+    var m = 11;
+    var yearaudit = y - 1;
+    Auditdate = d + "-" + arr[m] + "-" + yearaudit;
+}    
+else
+    Auditdate = d + "-" + arr[m - 1] + "-" + y;
 
 var phy_id;
 
