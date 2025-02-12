@@ -275,12 +275,17 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
             watch.Start();
             string sQuery = string.Empty;
             //CAP-950
-            if (UserCarrier =="0")
+            if (UserCarrier == "0")
+            {
+                //sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='"+ sApplication + "' and  ";
                 sQuery = "select human_id,result,Patient_Status,account_status from human_token where   ";
-            //sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='"+ sApplication + "' and  ";
+            }
             else
+            {
+                //sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='" + sApplication + "' and Primary_Carrier_ID in (" + UserCarrier + ") and  ";
                 sQuery = "select human_id,result,Patient_Status,account_status from human_token where Primary_Carrier_ID in (" + UserCarrier + ") and  ";
-            //sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='" + sApplication + "' and Primary_Carrier_ID in (" + UserCarrier + ") and  ";
+            }            
+            
 
             if (patient_type != "REGULAR")
             {
