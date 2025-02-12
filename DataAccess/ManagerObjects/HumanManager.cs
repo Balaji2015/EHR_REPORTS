@@ -274,10 +274,13 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
             Stopwatch watch = new Stopwatch();
             watch.Start();
             string sQuery = string.Empty;
-            if(UserCarrier =="0")
-            sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='"+ sApplication + "' and  ";
+            //CAP-950
+            if (UserCarrier =="0")
+                sQuery = "select human_id,result,Patient_Status,account_status from human_token where   ";
+            //sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='"+ sApplication + "' and  ";
             else
-                sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='" + sApplication + "' and Primary_Carrier_ID in (" + UserCarrier + ") and  ";
+                sQuery = "select human_id,result,Patient_Status,account_status from human_token where Primary_Carrier_ID in (" + UserCarrier + ") and  ";
+            //sQuery = "select human_id,result,Patient_Status,account_status from human_token where Legal_Org ='" + sApplication + "' and Primary_Carrier_ID in (" + UserCarrier + ") and  ";
 
             if (patient_type != "REGULAR")
             {
@@ -323,7 +326,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
             //    sQuery += " and legal_org ='" + legal_org + "'  order by result";
             //}
 
-            sQuery += "group by human_id";
+            sQuery += " and Legal_Org ='" + sApplication + "' group by human_id";
             string connectionString = string.Empty;
             connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_" + sApplication.ToUpper()].ToString();
             try
