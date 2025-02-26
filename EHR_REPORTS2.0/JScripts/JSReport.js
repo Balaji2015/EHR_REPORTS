@@ -979,7 +979,7 @@ function Report_Type() {
                 $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         }
     }
-    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT") {
+    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_PROCEDURE_AUDIT_LOG_REPORT") {
         $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         //Facility();
         $(".app1").css({ "display": "block" });
@@ -2036,7 +2036,7 @@ function Report_Click(event) {
 
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&Stage=" + vstage + "&tin=" + vsltin + "&Group=" + vslGroup + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
-    else if (ReportTempalteName == "COPD_Report" || ReportTempalteName == "PHONE_ENCOUNTER_REPORT") {
+    else if (ReportTempalteName == "COPD_Report" || ReportTempalteName == "PHONE_ENCOUNTER_REPORT" || ReportTempalteName == "SERVICE_PROCEDURE_AUDIT_LOG_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&PatientID=" + sPatientID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
@@ -2317,7 +2317,7 @@ $(document).ready(function () {
     //UserCarrier = 0;
     ////UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
 
-    //var UserNames = "PHY_7";
+    //var UserNames = "PHY_5";
     //ProjectType = "CMG";
     ////ProjectType = "WC";
     ////ProjectType = "WISH_TEST";
@@ -2330,6 +2330,7 @@ $(document).ready(function () {
     //var sUserRole = "physician";
     //scurrphyid = "4844";
     //publicsCurrPhyId = "4844";
+    //UserCarrier = 0;
 
 
 
@@ -2436,33 +2437,45 @@ $(document).ready(function () {
             //    // $("#slGroup").append('<option value="' + arrReportGroup_ID + '">' + arrReportGroup_ID + '</option>');
             //}
 
+             //CAP-3006
+            //$("#sltReportType option").remove();
+            //$("#sltReportType").append('<option value="0">' + "--Select Report Name--" + '</option>');
+            //if (ReportNameList != undefined) {
+
+            //    for (i = 0; i < ReportNameList.length; i++) {
+            //        if (ReportNameList[i].Value != "RWT MEASURE REPORT") {
+            //            var arrReportName = ReportNameList[i].Value;
+            //            var arrReportValue = ReportNameList[i].Description;
+            //            $("#sltReportType").append('<option value="' + arrReportValue + '">' + arrReportName + '</option>');
+            //        }
+            //        else {
+            //            if (USERACCESS != undefined) {
+            //                for (var M = 0; M < USERACCESS.length; M++) {
+            //                    if (UserNames == USERACCESS[M].Value) {
+            //                        var arrReportName = ReportNameList[i].Value;
+            //                        var arrReportValue = ReportNameList[i].Description;
+            //                        $("#sltReportType").append('<option value="' + arrReportValue + '">' + arrReportName + '</option>');
+            //                        break;
+            //                    }
+            //                }
+            //            }
+            //        }
+            //    }
+            //}
 
             $("#sltReportType option").remove();
             $("#sltReportType").append('<option value="0">' + "--Select Report Name--" + '</option>');
             if (ReportNameList != undefined) {
-
                 for (i = 0; i < ReportNameList.length; i++) {
-                    if (ReportNameList[i].Value != "RWT MEASURE REPORT") {
-                        var arrReportName = ReportNameList[i].Value;
-                        var arrReportValue = ReportNameList[i].Description;
-                        $("#sltReportType").append('<option value="' + arrReportValue + '">' + arrReportName + '</option>');
-                    }
-                    else {
-                        if (USERACCESS != undefined) {
-                            for (var M = 0; M < USERACCESS.length; M++) {
-                                if (UserNames == USERACCESS[M].Value) {
-                                    var arrReportName = ReportNameList[i].Value;
-                                    var arrReportValue = ReportNameList[i].Description;
-                                    $("#sltReportType").append('<option value="' + arrReportValue + '">' + arrReportName + '</option>');
-                                    break;
-                                }
-                            }
-                        }
-
-                    }
-
+                    var arrReportName = ReportNameList[i].Value;
+                    var arrReportValue = ReportNameList[i].Description;
+                    $("#sltReportType").append('<option value="' + arrReportValue + '">' + arrReportName + '</option>');
                 }
-
+            }
+            if (USERACCESS != undefined && USERACCESS.length > 0) {
+                for (var M = 0; M < USERACCESS.length; M++) {
+                    $("#sltReportType option[value=" + USERACCESS[M].Description + "]").hide();
+                }
             }
 
 

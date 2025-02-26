@@ -99,7 +99,9 @@ namespace Acurus.Capella.UI.WebServices
             HttpContext.Current.Session["OFFICEMANGERSUMMARYREPORT"] = offcList;
             ICDList = StaticLookUpList.Where(a => a.Field_Name == "ICD DIFFERENCE").OrderBy(a => a.Sort_Order).ToList();
             HttpContext.Current.Session["ICDDIFFERENCE"] = ICDList;
-            LUSERACCESS = StaticLookUpList.Where(a => a.Field_Name == "USER-ACCESS-" + ProjectType).OrderBy(a => a.Sort_Order).ToList();
+            //CAP-3006
+            //LUSERACCESS = StaticLookUpList.Where(a => a.Field_Name == "USER-ACCESS-" + ProjectType).OrderBy(a => a.Sort_Order).ToList();
+            LUSERACCESS = StaticLookUpList.Where(a => a.Field_Name == "USER-ACCESS-" + ProjectType && !a.Value.Contains(UserName)).OrderBy(a => a.Sort_Order).ToList();
             //HttpContext.Current.Session["ICDDIFFERENCE"] = ICDList;
 
             string sApptCPName = string.Empty;
