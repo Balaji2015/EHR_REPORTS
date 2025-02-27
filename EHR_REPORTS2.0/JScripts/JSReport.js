@@ -979,7 +979,7 @@ function Report_Type() {
                 $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         }
     }
-    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_PROCEDURE_AUDIT_LOG_REPORT") {
+    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_CODE_TRACKING_REPORT") {
         $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         //Facility();
         $(".app1").css({ "display": "block" });
@@ -2036,7 +2036,7 @@ function Report_Click(event) {
 
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&PhysicianID=" + sPhysicianID + "&Stage=" + vstage + "&tin=" + vsltin + "&Group=" + vslGroup + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
-    else if (ReportTempalteName == "COPD_Report" || ReportTempalteName == "PHONE_ENCOUNTER_REPORT" || ReportTempalteName == "SERVICE_PROCEDURE_AUDIT_LOG_REPORT") {
+    else if (ReportTempalteName == "COPD_Report" || ReportTempalteName == "PHONE_ENCOUNTER_REPORT" || ReportTempalteName == "SERVICE_CODE_TRACKING_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&PatientID=" + sPatientID + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
