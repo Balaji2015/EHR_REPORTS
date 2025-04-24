@@ -17,7 +17,7 @@ if (m == 0) {
     var m = 11;
     var yearaudit = y - 1;
     Auditdate = d + "-" + arr[m] + "-" + yearaudit;
-}    
+}
 else
     Auditdate = d + "-" + arr[m - 1] + "-" + y;
 
@@ -443,7 +443,7 @@ function Date_Change() {
 function Report_Type() {
     ClearAlert();
     //CAP-2628
-    $("#lbcurrent")[0].innerHTML = "";    
+    $("#lbcurrent")[0].innerHTML = "";
     $("#lbcurrent")[0].innerHTML = "<input type='radio'  name='optradio' value='Current' checked onchange='funcurrent();'>Current Date";
     $("#dtpFromDate").datetimepicker({ closeOnDateSelect: true, timepicker: false, format: 'd-M-Y', onSelectDate: function (dateText, inst) { Date_Change(); } });
     debugger;
@@ -525,7 +525,7 @@ function Report_Type() {
         }
     }
 
-    if (report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
+    if (report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
         $(".app").css({ "display": "block" });
         $(".comapp").css({ "display": "block" });
         $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -540,7 +540,7 @@ function Report_Type() {
 
     }
     else {
-        
+
         $(".app").css({ "display": "none" });
         $(".comapp").css({ "display": "block" });
         $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -979,7 +979,7 @@ function Report_Type() {
                 $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         }
     }
-    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_CODE_TRACKING_REPORT") {
+    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_CODE_TRACKING_REPORT") {
         $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         //Facility();
         $(".app1").css({ "display": "block" });
@@ -992,7 +992,7 @@ function Report_Type() {
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "block" });
         $(".physicianActive").css({ "display": "none" });
-        if (report_type == "Appointment_Report") {
+        if (report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT") {
             $(".physicianActive").css({ "display": "block" });
         }
         $(".CPT").css({ "display": "none" });
@@ -1055,9 +1055,9 @@ function Report_Type() {
         }
         debugger;
         //var subProjectType = "wish"
-        if ((report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+        if ((report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
             $(".currentprocess").css({ "display": "block" });
-            if (report_type == "Appointment_Report" || report_type == "ENCOUNTERREPORT") {
+            if (report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT") {
                 $(".physicianActive").css({ "display": "block" });
             }
             $(".Ephysician").css({ "display": "block" });
@@ -1887,7 +1887,7 @@ function Report_Click(event) {
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&Status=" + vsltStatus + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
 
-    else if ((ReportTempalteName == "Appointment_Report" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+    else if ((ReportTempalteName == "Appointment_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var CreatedBy = "%25";
         var ObjList = "'" + "Encounter" + "','" + "Documentation" + "'";
@@ -1969,7 +1969,7 @@ function Report_Click(event) {
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&future=" + sfuture + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&IsActive=" + IsActive + "&__title=" + sReportName;
 
     }
-    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
+    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var sfuture = "";
         if ($("input[name='optradio']:checked").val() == "Current") {
@@ -2300,7 +2300,7 @@ function GetPhysicianbyTIN() {
 
 $(document).ready(function () {
     debugger;
-    
+
     ////var UserNames = "CO_WELL";
     ////ProjectType = "CMG";
     //ProjectType = "WC";
@@ -2437,7 +2437,7 @@ $(document).ready(function () {
             //    // $("#slGroup").append('<option value="' + arrReportGroup_ID + '">' + arrReportGroup_ID + '</option>');
             //}
 
-             //CAP-3006
+            //CAP-3006
             //$("#sltReportType option").remove();
             //$("#sltReportType").append('<option value="0">' + "--Select Report Name--" + '</option>');
             //if (ReportNameList != undefined) {
@@ -3196,8 +3196,8 @@ $(document).ready(function () {
                 $('#dtpToDate')[0].value = date;
                 $("#dtpFromDate").prop("disabled", true);
                 $("#dtpToDate").prop("disabled", true);
-               //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: '+1M' , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
-               //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: Auditdate , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
+                //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: '+1M' , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' });
+                //$("#dtpFromDate").datetimepicker({ maxDate: '+1M', minDate: Auditdate , closeOnDateSelect: true, timepicker: false, format: 'd-M-Y' }); 
             }
 
         }
@@ -3813,7 +3813,7 @@ function ShowAlert(sAlertText, sAlertType) {
 function ClearAlert() {
     $('#dvAlerts').hide(300).empty();
     $('#mainHolder').css('margin-top', '5%');
-    $("#sltAncillary").val("0");   
+    $("#sltAncillary").val("0");
 }
 
 function getMessage(number) {
@@ -4397,7 +4397,7 @@ $('.pnradio').click(function () {
 
 //}
 
-function funcurrent() {    
+function funcurrent() {
     if ($("input[name='optradio']:checked").val() == "Current") {
         if ($('#sltReportType').val() != "Audit_Log_Report") {
             $('#dtpFromDate')[0].value = date;
@@ -4409,7 +4409,7 @@ function funcurrent() {
             $('#dtpFromDate')[0].value = Auditdate;
             $('#dtpToDate')[0].value = date;
             $("#dtpFromDate").prop("disabled", true);
-            $("#dtpToDate").prop("disabled", true);            
+            $("#dtpToDate").prop("disabled", true);
         }
 
     }
