@@ -75,6 +75,7 @@ var RWTYearList = [];
 //CAP-2648 - CAP-2658
 var sDBConnection_DOM;
 var REPORTS_DOM;
+var UserNames;
 //function RadWindowClose() {
 //    var oWindow = null;
 //    if (window.radWindow)
@@ -525,7 +526,7 @@ function Report_Type() {
         }
     }
 
-    if (report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
+    if (report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
         $(".app").css({ "display": "block" });
         $(".comapp").css({ "display": "block" });
         $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -979,7 +980,7 @@ function Report_Type() {
                 $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         }
     }
-    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_CODE_TRACKING_REPORT") {
+    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_CODE_TRACKING_REPORT") {
         $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         //Facility();
         $(".app1").css({ "display": "block" });
@@ -992,7 +993,7 @@ function Report_Type() {
         $(".facility").attr("disabled", false);
         $(".physician").css({ "display": "block" });
         $(".physicianActive").css({ "display": "none" });
-        if (report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT") {
+        if (report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT") {
             $(".physicianActive").css({ "display": "block" });
         }
         $(".CPT").css({ "display": "none" });
@@ -1055,9 +1056,9 @@ function Report_Type() {
         }
         debugger;
         //var subProjectType = "wish"
-        if ((report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+        if ((report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
             $(".currentprocess").css({ "display": "block" });
-            if (report_type == "Appointment_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT") {
+            if (report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT") {
                 $(".physicianActive").css({ "display": "block" });
             }
             $(".Ephysician").css({ "display": "block" });
@@ -1756,7 +1757,9 @@ function Report_Click(event) {
                     data: JSON.stringify({
                         "ProjectType": ProjectType,
                         "Facility": $("#sltFacility option:selected").val(),
-                        "PhyID": $("#sltPhysician option:selected").val()
+                        "PhyID": $("#sltPhysician option:selected").val(),
+                        "sReportName": $("#sltReportType option:selected").text(),
+                        "Username": UserNames
 
                     }),
                     datatype: "json",
@@ -1829,6 +1832,41 @@ function Report_Click(event) {
         vdbconnection = sDBConnection_DOM;
     }
     //========
+     //---------CAP-3242-----------
+    if ($("#sltReportType option:selected").val() != "EHR_Measure_Calculation") {
+
+        $.ajax({
+            type: "POST",
+            url: "WebServices/ReportService.asmx/InsertReportLog",
+            contentType: "application/json;charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                "Application": ProjectType,
+                "sReportName": $("#sltReportType option:selected").text(),
+                "Username": UserNames
+
+            }),
+            datatype: "json",
+            success: function success(data) {
+                var ReportLoadList = JSON.parse(data.d);
+
+
+                StopLoadingImage();
+            },
+            error: function onerror(xhr) {
+                if (xhr.status == 999)
+                    window.location = xhr.statusText;
+                else {
+                    var log = JSON.parse(xhr.responseText);
+                    console.log(log);
+                    alert("USER MESSAGE:\n" + xhr.status + "-" + xhr.statusText +
+                        ". \nCannot process request. Please Login again and retry. If issue persists, Please contact Support.\n\nEXCEPTION DETAILS: \nException Type" +
+                        log.ExceptionType + " \nMessage: " + log.Message);
+                }
+            }
+        });
+    }
+     //------------------
     if (ReportTempalteName != "Patient_Seen_and_Not_Seen_Report") {
         //CAP-2648
         //ReportUrl = sBIRTReportUrl + "_" + ReportTempalteName.toUpperCase() + ".rptdesign" + sDBConnection;
@@ -1887,7 +1925,7 @@ function Report_Click(event) {
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&Status=" + vsltStatus + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
 
-    else if ((ReportTempalteName == "Appointment_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+    else if ((ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Appointment_Auth_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var CreatedBy = "%25";
         var ObjList = "'" + "Encounter" + "','" + "Documentation" + "'";
@@ -1969,7 +2007,7 @@ function Report_Click(event) {
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&future=" + sfuture + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&IsActive=" + IsActive + "&__title=" + sReportName;
 
     }
-    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
+    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Appointment_Auth_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var sfuture = "";
         if ($("input[name='optradio']:checked").val() == "Current") {
@@ -2317,7 +2355,7 @@ $(document).ready(function () {
     //UserCarrier = 0;
     ////UserCarrier = "3,41,5,12,10000,10001,4,7,1,10,11,8,9,14,13,6,2";
 
-    //var UserNames = "PHY_5";
+    //UserNames = "PHY_5";
     //ProjectType = "CMG";
     ////ProjectType = "WC";
     ////ProjectType = "WISH_TEST";
@@ -2336,7 +2374,7 @@ $(document).ready(function () {
 
 
     sCurrPhyId = "";
-    var UserNames = "";
+    UserNames = "";
     var FacilityName = "";
     var sUserRole = "";
     var re = /%20/gi;

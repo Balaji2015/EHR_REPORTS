@@ -15,6 +15,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
         IList<StaticLookup> getStaticLookupByFieldName(string sApplication);
         IList<StaticLookup> getUserLookupByFieldName(string sApplication, string Username);
         IList<StaticLookup> GetlistStaticLookupByFieldName(string sApplication, string FieldName);
+        void InsertReportLog(string Application, string ReportName, string Username);
     }
     public partial class StaticLookupManager : ManagerBase<StaticLookup, ulong>, IStaticLookupManager
     {
@@ -184,6 +185,42 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
             }
             return staticList;
         }
+        public void InsertReportLog(string Application, string ReportName, string Username)
+        {
+            string sConnectionString = string.Empty;
+            sConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["connectEHR_DOM_" + Application.ToUpper()].ConnectionString;
+            var builder = new MySqlConnectionStringBuilder(sConnectionString);
 
+            try
+            {
+                using (MySqlConnection DBConnection = new MySqlConnection(builder.ConnectionString))
+                {
+                    DBConnection.Open();
+                    using (MySqlTransaction DBTransaction = DBConnection.BeginTransaction())
+                    {
+                        string sQuery = "insert into report_log (Report_Name,Legal_Org,Created_By,Created_Date_and_Time,Version) values('" + ReportName.ToString() + "','" + Application + "','" + Username + "','" + DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss") + "','1');";
+                        using (MySqlCommand cmdInsert = new MySqlCommand(sQuery, DBConnection, DBTransaction))
+                        {
+                            cmdInsert.CommandText = sQuery;
+                            cmdInsert.CommandType = System.Data.CommandType.Text;
+                            try
+                            {
+                                cmdInsert.ExecuteNonQuery();
+                                DBTransaction.Commit();
+
+                            }
+                            catch (Exception e)
+                            {
+                                DBTransaction.Rollback();
+                                throw;
+                            }
+                            finally { }
+                        }
+                    }
+                }
+            }
+            catch (Exception e) { throw; }
+
+        }
     }
 }

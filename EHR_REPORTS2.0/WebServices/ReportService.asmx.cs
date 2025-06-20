@@ -252,9 +252,9 @@ namespace Acurus.Capella.UI.WebServices
             return JsonConvert.SerializeObject(result);
         }
         [WebMethod(EnableSession = true)]
-        public string GetTINByfacility(string ProjectType, string Facility, string PhyID)
+        public string GetTINByfacility(string ProjectType, string Facility, string PhyID, string sReportName, string Username)
         {
-
+            ReportLog(ProjectType, sReportName, Username);
             IList<Map_Tin_Group> lst = new List<Map_Tin_Group>();
             MapTinGroupManager obj = new MapTinGroupManager();
 
@@ -744,6 +744,19 @@ namespace Acurus.Capella.UI.WebServices
             var CurrentOwnerList = userlist.Select(h => new { h.user_name }).ToList();
             var result = new { CurrentOwnerList = CurrentOwnerList };
             return JsonConvert.SerializeObject(result);
+        }
+        [WebMethod(EnableSession = true)]
+        public string InsertReportLog(string Application, string sReportName, string Username)
+        {
+            ReportLog(Application, sReportName, Username);
+            var result = new { Log = "" };
+            return JsonConvert.SerializeObject(result);
+        }
+
+        public void ReportLog(string Application, string ReportName, string Username)
+        {
+            StaticLookupManager objsm = new StaticLookupManager();
+            objsm.InsertReportLog(Application, ReportName, Username);
         }
     }
 }
