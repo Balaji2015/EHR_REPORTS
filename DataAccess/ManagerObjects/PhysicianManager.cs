@@ -60,8 +60,10 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                      string query =string.Empty;
                      if (bFacilityBasis == false)
                         //query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'A' and u.Legal_Org='" + sApplication + "'  order by p.Physician_Last_Name asc";
-                          query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'A' and u.Legal_Org='" + sApplication + "' and u.Role not in ('Technician','Machine')  order by p.Physician_Last_Name asc";
-                     else
+                        //CAP-3534
+                        //query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u where p.Physician_Library_ID=u.Physician_Library_ID and u.status = 'A' and u.Legal_Org='" + sApplication + "' and u.Role not in ('Technician','Machine')  order by p.Physician_Last_Name asc";
+                        query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix   FROM physician_library p inner join user u on (p.Physician_Library_ID=u.Physician_Library_ID ) left join map_facility_physician m on (m.Physician_ID=p.Physician_Library_ID  ) where (u.status = 'A' || m.status ='Y') and u.Legal_Org='" + sApplication + "' and u.Role not in ('Technician','Machine') group by p.Physician_Library_ID order by p.Physician_Last_Name asc ;";
+                    else
                      {
                          if (ReportType == "outstanding_orders_report")
                          {
@@ -69,7 +71,8 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                          }
                          else
                          {
-                             query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u,map_facility_physician m where  p.Physician_Library_ID=u.Physician_Library_ID and m.Physician_ID=p.Physician_Library_ID and u.status = 'A' and m.Facility_Name = '" + sFacName + "' and u.Legal_Org='" + sApplication + "'  and m.Legal_Org='" + sApplication + "'   order by p.Physician_Last_Name asc";
+                            //CAP-3534
+                             query = "SELECT p.Physician_Library_ID as Physician_Library_ID,p.Physician_Prefix as Physician_Prefix,p.Physician_First_Name as Physician_First_Name,p.Physician_Middle_Name as Physician_Middle_Name,p.Physician_Last_Name as Physician_Last_Name,p.Physician_Suffix as Physician_Suffix  FROM physician_library p,user u,map_facility_physician m where  p.Physician_Library_ID=u.Physician_Library_ID and m.Physician_ID=p.Physician_Library_ID and (u.status = 'A' || m.status ='Y') and m.Facility_Name = '" + sFacName + "' and u.Legal_Org='" + sApplication + "'  and m.Legal_Org='" + sApplication + "'   order by p.Physician_Last_Name asc";
                          }
                      }
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
