@@ -342,6 +342,7 @@ namespace Acurus.Capella.DataAccess.ManagerObjects
                    
                     using (MySqlCommand cmd = new MySqlCommand(sQuery, con))
                     {
+                        cmd.CommandTimeout = 60;
                         cmd.CommandText = sQuery;
                         cmd.CommandType = System.Data.CommandType.Text;
                         try
