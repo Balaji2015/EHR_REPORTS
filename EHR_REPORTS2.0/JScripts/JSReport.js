@@ -526,7 +526,7 @@ function Report_Type() {
         }
     }
 
-    if (report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
+    if (report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "ENCOUNTER_BATCH_REPORT" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
         $(".app").css({ "display": "block" });
         $(".comapp").css({ "display": "block" });
         $("#app").addClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");
@@ -980,7 +980,7 @@ function Report_Type() {
                 $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         }
     }
-    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_CODE_TRACKING_REPORT") {
+    else if (report_type == "Summarized_Appointment_Report" || report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "ENCOUNTER_BATCH_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT" || report_type == "COPD_Report" || report_type == "PHONE_ENCOUNTER_REPORT" || report_type == "EHR_Measure_Calculation" || report_type == "Internal_Appointment_Report" || report_type == "CPT_Report" || report_type == "test_performed_report" || report_type.toUpperCase() == "CHF_STATUS_REPORT" || report_type == "Provider's_Appointment_Report" || report_type == "PRE_SUPERBILL_REPORT" || report_type == "SERVICE_CODE_TRACKING_REPORT") {
         $('#sltFacility option[value="' + FacilityName2 + '"]').prop("selected", true);
         //Facility();
         $(".app1").css({ "display": "block" });
@@ -1056,9 +1056,9 @@ function Report_Type() {
         }
         debugger;
         //var subProjectType = "wish"
-        if ((report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+        if ((report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "ENCOUNTER_BATCH_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
             $(".currentprocess").css({ "display": "block" });
-            if (report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT") {
+            if (report_type == "Appointment_Report" || report_type == "Appointment_Auth_Report" || report_type == "CALL_CENTER_SCHEDULING_QA_REPORT" || report_type == "ENCOUNTERREPORT" || report_type == "ENCOUNTER_BATCH_REPORT") {
                 $(".physicianActive").css({ "display": "block" });
             }
             $(".Ephysician").css({ "display": "block" });
@@ -1070,8 +1070,8 @@ function Report_Type() {
             FunReportCurrent(sReportName, facil);
             //("#f8").removeClass("col-xs-2 col-sm-2 col-md-2 col-lg-2");           
         }
-        if (report_type == "ENCOUNTERREPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
-            if (report_type == "ENCOUNTERREPORT") {
+        if (report_type == "ENCOUNTERREPORT" || report_type == "ENCOUNTER_BATCH_REPORT" || report_type == "APPOINTMENT_REFERRAL_REPORT") {
+            if (report_type == "ENCOUNTERREPORT" || report_type == "ENCOUNTER_BATCH_REPORT") {
                 $(".physicianActive").css({ "display": "block" });
             }
             $(".currentprocess").css({ "display": "block" });
@@ -1925,7 +1925,7 @@ function Report_Click(event) {
         document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&Status=" + vsltStatus + "&legal_org=" + legal_org + "&__title=" + sReportName;
     }
 
-    else if ((ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Appointment_Auth_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
+    else if ((ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Appointment_Auth_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "ENCOUNTER_BATCH_REPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") && ProjectType.toUpperCase().includes(subProjectType.toUpperCase())) {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var CreatedBy = "%25";
         var ObjList = "'" + "Encounter" + "','" + "Documentation" + "'";
@@ -1956,7 +1956,7 @@ function Report_Click(event) {
         //    }
         //}
 
-        if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName != "APPOINTMENT_REFERRAL_REPORT") {
+        if (ReportTempalteName != "ENCOUNTERREPORT" || ReportTempalteName != "ENCOUNTER_BATCH_REPORT" || ReportTempalteName != "APPOINTMENT_REFERRAL_REPORT") {
             //wishcurrentlist = ApptCurrentProcessList;
             wishcurrentlist = "%25";
             if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
@@ -1988,7 +1988,7 @@ function Report_Click(event) {
         //    Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
         //}
         var vEncountercurrentlist = '%25';
-        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "ENCOUNTER_BATCH_REPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
             if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
                 vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
             }
@@ -1998,7 +1998,7 @@ function Report_Click(event) {
         }
 
         debugger;
-        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "ENCOUNTER_BATCH_REPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
             debugger
             //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + vEncountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
@@ -2007,7 +2007,7 @@ function Report_Click(event) {
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameter=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&ApptProID=" + sPhysicianID + "&EncProID=" + senPhysicianID + "&CreatedBy=" + CreatedBy + "&ObjList=" + ObjList + "&CurrentList=" + wishcurrentlist + "&PatientID=" + sPatientID + "&PlanName=" + PlanName + "&Carrier=" + Carrier + "&PCPID=" + PCPID + "&future=" + sfuture + "&legal_org=" + legal_org + "&UserCarrier=" + UserCarrier + "&IsActive=" + IsActive + "&__title=" + sReportName;
 
     }
-    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Appointment_Auth_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
+    else if (ReportTempalteName == "Appointment_Report" || ReportTempalteName == "Appointment_Auth_Report" || ReportTempalteName == "CALL_CENTER_SCHEDULING_QA_REPORT" || ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "ENCOUNTER_BATCH_REPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT" || ReportTempalteName == "Summarized_Appointment_Report" || ReportTempalteName == "Provider's_Appointment_Report" || ReportTempalteName == "PRE_SUPERBILL_REPORT") {
         sParameters = pFromDate + ", " + pToDate + ", " + pFacility + ", " + pPhysician + ", " + pPatientName;
         var sfuture = "";
         if ($("input[name='optradio']:checked").val() == "Current") {
@@ -2033,7 +2033,7 @@ function Report_Click(event) {
         //    Encountercurrentlist = $("#sltCurrentProcess option:selected").val();
         //}
         var vEncountercurrentlist = '%25';
-        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "ENCOUNTER_BATCH_REPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
             if ($("#sltCurrentProcess option:selected").val() != null && $("#sltCurrentProcess option:selected").val() != "0") {
 
                 vEncountercurrentlist = $("#sltCurrentProcess option:selected").val();
@@ -2043,7 +2043,7 @@ function Report_Click(event) {
             //}
         }
 
-        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
+        if (ReportTempalteName == "ENCOUNTERREPORT" || ReportTempalteName == "ENCOUNTER_BATCH_REPORT" || ReportTempalteName == "APPOINTMENT_REFERRAL_REPORT") {
             debugger
             //document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + Encountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;
             document.getElementById("iReportFrame").src = ReportUrl + "&ReportName=" + sReportName + "&Parameters=" + sParameters + "&FromDate=" + sFromDate + "&ToDate=" + sToDate + "&FacilityName=" + sFacilityName + "&PhysicianID=" + sPhysicianID + "&UserName=" + UserName + "&CurrentList=" + vEncountercurrentlist + "&PatientID=" + sPatientID + "&future=" + sfuture + "&legal_org=" + legal_org + "&IsActive=" + IsActive + "&__title=" + sReportName;

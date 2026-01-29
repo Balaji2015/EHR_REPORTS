@@ -625,7 +625,7 @@ namespace Acurus.Capella.UI.WebServices
                 sessionProcess = StaticLookupMngr.GetlistStaticLookupByFieldName(ProjectType, "APPOINTMENTSREPORT");
                 //sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["APPOINTMENTSREPORT"]);
             }
-            if (sReportName == "ENCOUNTERREPORT")
+            if (sReportName == "ENCOUNTERREPORT" || sReportName == "ENCOUNTER_BATCH_REPORT")
             {
                 //sessionProcess = ((IList<StaticLookup>)HttpContext.Current.Session["ENCOUNTERCURRENTPROCESS"]);
                 StaticLookupManager StaticLookupMngr = new StaticLookupManager();
