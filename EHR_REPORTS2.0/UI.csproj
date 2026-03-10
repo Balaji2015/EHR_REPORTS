@@ -159,6 +159,7 @@
     <Content Include="img\ACURUS_Logo.png" />
     <Content Include="img\Superbill.png" />
     <Content Include="JScripts\bootstrap.min.js" />
+    <Content Include="JScripts\jquery-1.11.4.min.js" />
     <Content Include="JScripts\jquery-1.11.3.min.js" />
     <Content Include="JScripts\jquery-1.12.2.js" />
     <Content Include="JScripts\jquery-2.1.3.js" />

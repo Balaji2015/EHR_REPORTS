@@ -1,0 +1,643 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Users\BalajiT\Desktop\Publish</_PublishTargetUrl>
+    <History>True|2026-01-28T09:07:27.8616968Z;True|2026-01-28T12:42:09.3729867+05:30;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/Acurus.Capella.Core.dll">
+      <publishTime>01/28/2026 14:37:26</publishTime>
+    </File>
+    <File Include="bin/Acurus.Capella.Core.pdb">
+      <publishTime>01/28/2026 14:37:26</publishTime>
+    </File>
+    <File Include="bin/Acurus.Capella.DataAccess.dll">
+      <publishTime>01/28/2026 14:37:26</publishTime>
+    </File>
+    <File Include="bin/Acurus.Capella.DataAccess.pdb">
+      <publishTime>01/28/2026 14:37:26</publishTime>
+    </File>
+    <File Include="bin/Acurus.Capella.UI.dll">
+      <publishTime>01/28/2026 14:37:26</publishTime>
+    </File>
+    <File Include="bin/Acurus.Capella.UI.dll.config">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="bin/Acurus.Capella.UI.pdb">
+      <publishTime>01/28/2026 14:37:26</publishTime>
+    </File>
+    <File Include="bin/hibernate.cfg.xml">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/Iesi.Collections.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/itextsharp.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/log4net.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/mysql.data.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/NHibernate.ByteCode.LinFu.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/NHibernate.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe.config">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.rsp">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe.config">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.rsp">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Managed.Core.targets">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Buffers.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Memory.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Numerics.Vectors.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Runtime.CompilerServices.Unsafe.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Text.Encoding.CodePages.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Threading.Tasks.Extensions.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe.config">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.rsp">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/System.Buffers.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/System.Memory.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/System.Numerics.Vectors.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="bin/System.Runtime.CompilerServices.Unsafe.dll">
+      <publishTime>01/27/2026 17:25:16</publishTime>
+    </File>
+    <File Include="bin/System.Threading.Tasks.Extensions.dll">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="CSS/bootstrap-datetimepicker.min.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/bootstrap.min.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/bootstrap.min.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/DatePicker.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/datetimepicker.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/datetimepicker.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/ElementStyles.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/font-awesome.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/images/ui-icons_444444_256x240.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/images/ui-icons_555555_256x240.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/images/ui-icons_777620_256x240.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/images/ui-icons_777777_256x240.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/images/ui-icons_cc0000_256x240.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/images/ui-icons_ffffff_256x240.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/jquery-ui.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/jquery-ui.min.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/jquerySmoothness.min.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/jqx.base.min.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/metro.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/moment.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/numericUpDown.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/ScanningAndIndexing.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="CSS/style.css">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="download.aspx">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="ErrorMessage.xml">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="frmReportHome.aspx">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="hibernate.cfg.xml">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="htmlReportGenerator.htm">
+      <publishTime>01/28/2026 14:19:15</publishTime>
+    </File>
+    <File Include="img/ACURUS_Logo.png">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="img/Superbill.png">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+    <File Include="JScripts/bootstrap.min.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/jquery-1.11.3.min.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/jquery-1.12.2.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/jquery-2.1.3.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/jquery-2.2.3.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/jquery.datetimepicker.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/JSErrorMessage.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/jsMessage.js">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="JScripts/JSReport.js">
+      <publishTime>01/28/2026 14:37:00</publishTime>
+    </File>
+    <File Include="Properties/PublishProfiles/CVS/Entries">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Properties/PublishProfiles/CVS/Entries.Extra">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Properties/PublishProfiles/CVS/Entries.Extra.Old">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Properties/PublishProfiles/CVS/Entries.Old">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Properties/PublishProfiles/CVS/Repository">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Properties/PublishProfiles/CVS/Root">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Properties/PublishProfiles/FolderProfile.pubxml.user">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/1286960053_resultset_first.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/16_16.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Arrow Down.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Arrow Up.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/blue_open.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Border.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/calenda2.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/calenda2_Disabled.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/calendar_icon.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Callout.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Callout_cursor.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/cancel1.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Capella 5.0 Login.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Chaparral.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/close_disabled.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/close_small_pressed.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/cms_1500_%2808-05%29.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Copy Previous.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Copy.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Copy2.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/cross.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Database Disable.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Database Inactive.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Default_Icon.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Delete-Blue.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Delete-Grey.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Delete.PNG">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/delete_cursor.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Despeckle.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Down.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Down_Disabled.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Dropdownimg.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Dropdownimg.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/edit disabled.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/edit.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Editcopy.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Filter.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Fit-Best.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Fit-Width.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/graph.JPG">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/GridSortDown.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/GridUpSort.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/hand_cursor.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/HolePunches.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/icon_search.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Image-Crop.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Image-Greyscale.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/image-resize.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Letter-P-blue-icon_16.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Letter-T-blue.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Letter-T-blue.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/loadimage.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/minus_new.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/NCQADiabetes.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/NextImage.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Notes.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/other image.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Page Number.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Page-Next.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Page-Previous.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Page-ZoomFull.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Page-ZoomIn.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Page-ZoomOut.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Palliative Care.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/pbAdd.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/pbclear.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/pbminus.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Pen-Grey.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Pen.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Person.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/person.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/plus_new.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/plus_new_disabled.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/ppt.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/PreviousImage.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Print.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Print.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Printreduced.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/PrintReq.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/PrintReq_Disabled.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/RadButton.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/RadButton_Hover.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Reset.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/resize-actual.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/result_next.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/result_previous.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Rotate-180.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Rotate-Left.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Rotate-Right.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/rotate_anticlockwise.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/rotate_clockwise.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Save.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/SearchIcon.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Show_Image_Disable.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Skewed.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/sprite.gif">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/summary.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Text-Grey.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Text.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Thumbs.db">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/trash.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Undo.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Undo_disable.bmp">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/unknown-person.jpg">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/update3.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/wait.ico">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/White.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Word.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Zoom-In-icon.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Resources/Zoom-Out-icon.png">
+      <publishTime>01/27/2026 17:25:14</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>01/28/2026 12:42:07</publishTime>
+    </File>
+    <File Include="WebServices/ReportService.asmx">
+      <publishTime>01/27/2026 17:25:15</publishTime>
+    </File>
+  </ItemGroup>
+</Project>
