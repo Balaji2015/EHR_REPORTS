@@ -108,7 +108,7 @@ deploy_testing_job_4:
 
     - echo "Deploy started"
 
-    - xcopy /y /s "$env:PUBLISH_PATH\*.*" "F:\Acurus_Web\capella_cmg_project\capella_ehr_reports\"
+    - xcopy /y /s "$env:PUBLISH_PATH\*.*" "F:\Acurus_Web\capella_cmg_project\capella_ehr_reports1\"
 
     - echo "Deploy completed"
 
