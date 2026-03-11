@@ -90,7 +90,7 @@ build_job_23:
 deploy_testing_job_4:
   stage: deploy_testing_4
   tags:
-    - Azure_testing_4
+    - Azure_test_4
 
   rules:
     - if: '$SERVER_TESTING_4 == "10.0.0.4"'
