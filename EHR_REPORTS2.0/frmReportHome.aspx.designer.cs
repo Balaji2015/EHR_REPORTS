@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Acurus.Capella.UI {
-    
-    
-    public partial class frmReportHome {
-        
+namespace Acurus.Capella.UI
+{
+
+
+    public partial class frmReportHome
+    {
+
         /// <summary>
         /// iReportFrame control.
         /// </summary>
@@ -19,6 +21,6 @@ namespace Acurus.Capella.UI {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl iReportFrame;
+        protected global::System.Web.UI.HtmlControls.HtmlIframe iReportFrame;
     }
 }
