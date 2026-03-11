@@ -1,0 +1,74 @@
+﻿<?xml version="1.0"?>
+<configuration>
+
+  <!--<test></test>-->
+  <configSections>
+    <section name="hibernate-configuration" type="NHibernate.Cfg.ConfigurationSectionHandler, NHibernate" />
+    <!--<section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler, log4net" />-->
+  </configSections>
+
+
+  <!-- 
+		hibernate-configuration section
+
+		You don't need to change this section for your own use.
+		You can write your own hibernate.cfg.xml to override all session-factory configuration.
+		Templates are available in NHibernate.Config.Templates folder.
+	-->
+  <hibernate-configuration xmlns="urn:nhibernate-configuration-2.2">
+    <bytecode-provider type="lcg"/>
+    <reflection-optimizer use="false"/>
+    <session-factory name="NHibernate.Test">
+      <property name="connection.isolation">ReadCommitted</property>
+      <property name="hbm2ddl.keywords">none</property>
+      <property name="format_sql">false</property>
+
+      <!--
+      <property name="hibernate.cache.use_query_cache">false</property>
+      <property name="hibernate.cache.use_second_level_cache">false</property>
+      <property name="hibernate.connection.aggressive_release">false</property>
+      -->
+      <!-- This is the System.Data.dll provider for MSSQL Server -->
+
+      <property name="connection.driver_class">NHibernate.Driver.MySqlDataDriver</property>
+      <property name="dialect">NHibernate.Dialect.MySQLDialect</property>
+
+		<!--<property name="connection.connection_string">Database=capella_cmg_test;Server=capellapoc.mysql.database.azure.com; User ID=dbadmin@capellapoc;Password=KoU6Vty25bdufJeTOBVO;Port=3306;SslMode=Required;Connection Timeout=30;</property>-->
+      <!--<property name="connection.connection_string">Database=capella_5_0_muehr_final;Data Source=192.168.101.8;User Id=dbuser;Password=c@P3la;Allow Zero Datetime=True;Connect Timeout=120;</property>-->
+      <!--<property name="connection.connection_string">Database=capella_5_0_muehr_test;Data Source=172.18.0.13;User Id=dbtest;Password=capell@20!3;Allow Zero Datetime=True;Connect Timeout=120;</property>-->
+      <!--<property name="connection.connection_string">Database=capella_cmg_5_8_test;Data Source=192.168.101.5;User Id=dbpro;Password=Cap@curus2;Allow Zero Datetime=True;Connect Timeout=120;Port=3308;</property>-->
+      <!--<property name="connection.connection_string">Database=capella_cmg_deve;Data Source=172.18.0.11;User Id=dbdeve;Password=acurus;Allow Zero Datetime=True;Connect Timeout=120;Port=3308;</property>-->
+      <!--<property name="connection.connection_string">Database=capella_cmg_deve;Data Source=172.18.0.11;User Id=dbdeve;Password=acurus;Allow Zero Datetime=True;Connect Timeout=120;Port=3308;</property>-->
+      <!--<property name="connection.connection_string">Database=capella_5_0_ehr_rcm_deve_backup;Data Source=172.18.0.13;User Id=dbdeve;Password=acurus;Allow Zero Datetime=True;Connect Timeout=120;</property>-->
+
+
+      <property name="command_timeout">10000</property>
+      <property name="show_sql">false</property>
+      <property name="proxyfactory.factory_class">NHibernate.ByteCode.LinFu.ProxyFactoryFactory, NHibernate.ByteCode.LinFu</property>
+      <!-- HBM Mapping Files -->
+    
+      <mapping resource="Acurus.Capella.Core.HbmMaps.Human.hbm.xml" assembly="Acurus.Capella.Core" />
+      <!--<mapping resource="Acurus.Capella.Core.HbmMaps.HqlQueries.hbm.xml" assembly="Acurus.Capella.Core" />-->
+      <mapping resource="Acurus.Capella.Core.HbmMaps.Encounter.hbm.xml" assembly="Acurus.Capella.Core" />      
+      <mapping resource="Acurus.Capella.Core.HbmMaps.FacilityLibrary.hbm.xml" assembly="Acurus.Capella.Core" />
+      <mapping resource="Acurus.Capella.Core.HbmMaps.User.hbm.xml" assembly="Acurus.Capella.Core" />
+      <mapping resource="Acurus.Capella.Core.HbmMaps.user_scn_tab.hbm.xml" assembly="Acurus.Capella.Core" />      
+      <mapping resource="Acurus.Capella.Core.HbmMaps.WorkFlow.hbm.xml" assembly="Acurus.Capella.Core" />
+      <mapping resource="Acurus.Capella.Core.HbmMaps.ProcessMaster.hbm.xml" assembly="Acurus.Capella.Core" />          
+      <mapping resource="Acurus.Capella.Core.HbmMaps.ProcUser.hbm.xml" assembly="Acurus.Capella.Core" />     
+      <mapping resource="Acurus.Capella.Core.HbmMaps.ScnTab.hbm.xml" assembly="Acurus.Capella.Core" />      
+      <mapping resource="Acurus.Capella.Core.HbmMaps.StaticLookup.hbm.xml" assembly="Acurus.Capella.Core" />     
+      <mapping resource="Acurus.Capella.Core.HbmMaps.ProcessScnTab.hbm.xml" assembly="Acurus.Capella.Core" />
+      <mapping resource="Acurus.Capella.Core.HbmMaps.Map_Tin_Group.hbm.xml" assembly="Acurus.Capella.Core" />
+    
+    </session-factory>
+  </hibernate-configuration>
+
+  <appSettings>
+    <add key="DeadlockExceptionNumber" value="1213"/>
+    <add key="RCopiaUploadAddress" value="https://updatecert.drfirst.com/servlet/rcopia.servlet.EngineServlet?xml="/>
+  </appSettings>
+
+
+
+</configuration>

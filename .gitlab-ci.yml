@@ -1,0 +1,142 @@
+variables:
+  NUGET_PATH: 'C:\Program Files\Nuget\nuget.exe'
+  MSBUILD_PATH: 'C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Current\Bin\MSBuild.exe'
+  PUBLISH_PATH: 'F:\Acurus_Web\Deployee\builds\Capella_Reports_publish\'
+
+stages:
+  - build_4
+  - build_23
+  - deploy_testing_4
+  - deploy_production_23
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: never
+    - when: always
+
+before_script:
+  - echo "Nuget restore started"
+  - '& "$env:NUGET_PATH" restore EHR_REPORTS2.0.sln'
+  - echo "Nuget restore completed"
+
+# ------------------------------------------------
+# BUILD SERVER 10.0.0.4
+# ------------------------------------------------
+build_job_4:
+  stage: build_4
+  tags:
+    - Azure_test_4
+
+  rules:
+    - if: '$SERVER_TESTING_4 == "10.0.0.4"'
+
+  script:
+    - echo "Build started"
+
+    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln
+      /p:DeployOnBuild=true
+      /p:Configuration=Release
+      /p:DeleteExistingFiles=True
+      /p:Platform="Any CPU"
+      /p:PublishProfile=FolderProfile.pubxml
+      /p:publishUrl=$env:PUBLISH_PATH
+      /p:IgnoreDeployManagedRuntimeVersion=True'
+
+    - echo "Build completed"
+
+  artifacts:
+    paths:
+      - $PUBLISH_PATH
+    expire_in: 365 days
+
+
+# ------------------------------------------------
+# BUILD SERVER 10.1.0.23
+# ------------------------------------------------
+build_job_23:
+  stage: build_23
+  tags:
+    - Azure_Production_23
+
+  rules:
+    - if: '$SERVER_PRODUCTION_23 == "10.1.0.23"'
+
+  script:
+    - echo "Build started"
+
+    - '& "$env:MSBUILD_PATH" EHR_REPORTS2.0.sln
+      /p:DeployOnBuild=true
+      /p:Configuration=Release
+      /p:DeleteExistingFiles=True
+      /p:Platform="Any CPU"
+      /p:PublishProfile=FolderProfile.pubxml
+      /p:publishUrl=$env:PUBLISH_PATH
+      /p:IgnoreDeployManagedRuntimeVersion=True'
+
+    - echo "Build completed"
+
+  artifacts:
+    paths:
+      - $PUBLISH_PATH
+    expire_in: 365 days
+
+
+# ------------------------------------------------
+# DEPLOY TESTING (10.0.0.4)
+# ------------------------------------------------
+deploy_testing_job_4:
+  stage: deploy_testing_4
+  tags:
+    - Azure_test_4
+
+  rules:
+    - if: '$SERVER_TESTING_4 == "10.0.0.4"'
+
+  environment:
+    name: Capella_Test
+    url: https://cmg.capellaehr.com/frmlogin.aspx
+
+  script:
+    - echo "Backup Testing site started"
+
+    - xcopy /y /s "F:\Acurus_Web\capella_cmg_project\capella_ehr_reports\*.*" "F:\Acurus_Web\Deployee\Backup-do not delete\Git\capella_ehr_reports"
+
+    - echo "Backup completed"
+
+    - echo "Deploy started"
+
+    - xcopy /y /s "$env:PUBLISH_PATH\*.*" "F:\Acurus_Web\capella_cmg_project\capella_ehr_reports1\"
+
+    - echo "Deploy completed"
+
+
+# ------------------------------------------------
+# DEPLOY PRODUCTION (10.1.0.23)
+# ------------------------------------------------
+deploy_production_job_23:
+  stage: deploy_production_23
+  tags:
+    - Azure_Prod_23
+
+  rules:
+    - if: '$SERVER_PRODUCTION_23 == "10.1.0.23"'
+
+  environment:
+    name: Capella_Production
+    url: https://cmg.capellaehr.com/frmlogin.aspx
+
+  script:
+    - echo "Backup Production site started"
+
+    - xcopy /y /s "F:\Acurus_Web\capella_cmg_project\capella_ehr_reports\*.*" "F:\Acurus_Web\Deployee\Backup-do not delete\Git\capella_ehr_reports"
+
+    - echo "Backup completed"
+
+    - echo "Deploy started"
+
+    - xcopy /y /s "$env:PUBLISH_PATH\*.*" "F:\Acurus_Web\capella_cmg_project\capella_ehr_reports\"
+
+    - echo "Deploy completed"

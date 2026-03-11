@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0679DE85-2528-42D8-B807-0BFC950F411E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Acurus.Capella.Core</RootNamespace>
+    <AssemblyName>Acurus.Capella.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessBase.cs" />
+    <Compile Include="DomainObjects\ActivityLog.cs" />
+    <Compile Include="DomainObjects\AuditLog.cs" />
+    <Compile Include="DomainObjects\ClinicalDecisionSupport.cs" />
+    <Compile Include="DomainObjects\Encounter.cs" />
+    <Compile Include="DomainObjects\Encounter_Arc.cs" />
+    <Compile Include="DomainObjects\FacilityLibrary.cs" />
+    <Compile Include="DomainObjects\FieldLookup.cs" />
+    <Compile Include="DomainObjects\Human.cs" />
+    <Compile Include="DomainObjects\Human_Token.cs" />
+    <Compile Include="DomainObjects\Lab.cs" />
+    <Compile Include="DomainObjects\MachineTechnicianLibrary.cs" />
+    <Compile Include="DomainObjects\MapFacilityPhysician.cs" />
+    <Compile Include="DomainObjects\Map_Tin_Group.cs" />
+    <Compile Include="DomainObjects\MasterTableList.cs" />
+    <Compile Include="DomainObjects\PhysicianLibrary.cs" />
+    <Compile Include="DomainObjects\PhysicianPOV.cs" />
+    <Compile Include="DomainObjects\ProcedureCodeLibrary.cs" />
+    <Compile Include="DomainObjects\ProcessMaster.cs" />
+    <Compile Include="DomainObjects\ProcessScnTab.cs" />
+    <Compile Include="DomainObjects\ProcUser.cs" />
+    <Compile Include="DomainObjects\ScnTab.cs" />
+    <Compile Include="DomainObjects\StaticLookup.cs" />
+    <Compile Include="DomainObjects\User.cs" />
+    <Compile Include="DomainObjects\UserSession.cs" />
+    <Compile Include="DomainObjects\user_scn_tab.cs" />
+    <Compile Include="DomainObjects\WorkFlow.cs" />
+    <Compile Include="DTO\FillLogin.cs" />
+    <Compile Include="DTO\FillPhysicianUser.cs" />
+    <Compile Include="DTO\UserPermissionDTO.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Debug\Acurus.Capella.Core.dll" />
+    <Content Include="bin\Debug\Acurus.Capella.Core.pdb" />
+    <Content Include="bin\Release\Acurus.Capella.Core.dll" />
+    <Content Include="bin\Release\Acurus.Capella.Core.pdb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="HbmMaps\Encounter.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\Encounter_Arc.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\FacilityLibrary.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\Healthcare_Questionnaire.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\HqlQueries.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\Human.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\Human_Token.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\MachineTechnicianLibrary.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\Map_Tin_Group.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\ProcedureCodeLibrary.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\ProcessMaster.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\ProcessScnTab.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\ProcUser.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\ScnTab.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\StaticLookup.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\User.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\user_scn_tab.hbm.xml" />
+    <EmbeddedResource Include="HbmMaps\WorkFlow.hbm.xml" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
