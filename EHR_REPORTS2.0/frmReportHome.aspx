@@ -5,7 +5,6 @@
     <title>Report Generator</title>
     <%--jira branch2--%>
     <%--jira branch3--%>
-    <%--jira branch 4--%>
     <link href="CSS/jquery-ui.css" rel="stylesheet" type="text/css" />
     <link href="CSS/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <link href="CSS/font-awesome.css" rel="stylesheet" type="text/css" />
