@@ -2,9 +2,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-    <title>Report Generator</title>
-    <%--jira branch2--%>
-    <%--jira branch3--%>
+    <title>Report Generator</title>    
     <link href="CSS/jquery-ui.css" rel="stylesheet" type="text/css" />
     <link href="CSS/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <link href="CSS/font-awesome.css" rel="stylesheet" type="text/css" />
